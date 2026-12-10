@@ -1,5 +1,5 @@
 {
-  "updated_tw": "2026-12-10 13:32",
+  "updated_tw": "2026-12-10 19:49",
   "us_close_date": "2026-12-09",
   "level": "YELLOW",
   "label_tw": "🟡 Y1 黃燈警戒",
@@ -30,6 +30,7 @@
     "us10y_10d_bps": 3.3,
     "net_liq_20d_b": 46.3,
     "sofr_dff_bps": 2.0,
+    "t10y3m": 0.69,
     "wti_oil": 82.01
   }
 }
