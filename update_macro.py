@@ -1,6 +1,6 @@
 # ==============================================================================
-# 【目的】Project 2 自動化核心引擎 (抗超時強化版)：抓取總經與股市數據，計算 Y1 黃燈與 H2 紅燈
-# 【用途】每日由 GitHub Actions 執行，含 curl/瀏覽器偽裝、NY Fed 官方備援與防當機機制
+# 【目的】Project 2 自動化核心引擎 (多重官方API備援版)：確保第4格淨流動性不漏抓並輸出實際點位
+# 【用途】每日由 GitHub Actions 執行，產出 macro_data.json 與 macro_status.json
 # ==============================================================================
 
 import io
@@ -44,16 +44,11 @@ def fetch_yf_close(ticker: str, start_str: str, retries: int = 3) -> pd.Series:
 
 
 def fetch_fred_series(series_id: str, start_str: str) -> pd.Series:
-    """優先用 curl (帶 cosd 縮減資料量 + 真實 Chrome 標頭)，失敗則改用 requests"""
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}&cosd={start_str}"
-
-    # 方法 1：系統 curl（繞過 Python requests TLS 指紋限速）
-    for attempt in range(1, 3):
+    for extra_flag in ([], ["--http1.1"]):
         try:
-            res = subprocess.run(
-                ["curl", "-fsSL", "--max-time", "25", "-A", BROWSER_UA, url],
-                capture_output=True, text=True, check=True
-            )
+            cmd = ["curl", "-fsSL", "--max-time", "25", "-A", BROWSER_UA] + extra_flag + [url]
+            res = subprocess.run(cmd, capture_output=True, text=True, check=True)
             df = pd.read_csv(io.StringIO(res.stdout))
             df.columns = ["Date", series_id]
             df["Date"] = pd.to_datetime(df["Date"])
@@ -61,13 +56,10 @@ def fetch_fred_series(series_id: str, start_str: str) -> pd.Series:
             s = df.dropna().set_index("Date")[series_id]
             if len(s) > 0:
                 return s
-        except Exception as e:
-            print(f"  [重試 curl] {series_id} 第{attempt}次: {e}")
-            time.sleep(2)
-
-    # 方法 2：requests 備援
+        except Exception:
+            pass
     try:
-        resp = requests.get(url, headers={"User-Agent": BROWSER_UA}, timeout=35)
+        resp = requests.get(url, headers={"User-Agent": BROWSER_UA}, timeout=30)
         resp.raise_for_status()
         df = pd.read_csv(io.StringIO(resp.text))
         df.columns = ["Date", series_id]
@@ -78,12 +70,10 @@ def fetch_fred_series(series_id: str, start_str: str) -> pd.Series:
             return s
     except Exception as e:
         print(f"  [WARN] FRED 無法取得 {series_id}: {e}")
-
     return pd.Series(dtype=float)
 
 
 def fetch_nyfed_rate(rate_type: str, start_str: str) -> pd.Series:
-    """紐約聯準會官方 API 備援 (rate_type: 'secured/sofr' 或 'unsecured/effr')"""
     url = f"https://markets.newyorkfed.org/api/rates/{rate_type}/search.json?startDate={start_str}"
     try:
         resp = requests.get(url, headers={"User-Agent": BROWSER_UA}, timeout=25)
@@ -98,6 +88,99 @@ def fetch_nyfed_rate(rate_type: str, start_str: str) -> pd.Series:
     except Exception as e:
         print(f"  [WARN] NY Fed API ({rate_type}) 失敗: {e}")
         return pd.Series(dtype=float)
+
+
+def fetch_nyfed_soma(start_str: str) -> pd.Series:
+    """紐約聯準會官方 SOMA 持倉總額 (替代 WALCL 的高可靠官方法定通道)"""
+    url = "https://markets.newyorkfed.org/api/soma/summary.json"
+    try:
+        resp = requests.get(url, headers={"User-Agent": BROWSER_UA}, timeout=25)
+        resp.raise_for_status()
+        rows = resp.json().get("soma", {}).get("summary", [])
+        if not rows:
+            return pd.Series(dtype=float)
+        df = pd.DataFrame(rows)
+        df["Date"] = pd.to_datetime(df["asOfDate"])
+        df["val"] = pd.to_numeric(df["total"], errors="coerce")
+        s = df.dropna(subset=["val"]).set_index("Date")["val"].sort_index()
+        return s[s.index >= pd.to_datetime(start_str)]
+    except Exception as e:
+        print(f"  [WARN] NY Fed SOMA API 失敗: {e}")
+        return pd.Series(dtype=float)
+
+
+def fetch_nyfed_onrrp(start_str: str) -> pd.Series:
+    """紐約聯準會官方隔夜逆回購 ON RRP API"""
+    url = f"https://markets.newyorkfed.org/api/rp/reverserepo/propositions/search.json?startDate={start_str}"
+    try:
+        resp = requests.get(url, headers={"User-Agent": BROWSER_UA}, timeout=25)
+        resp.raise_for_status()
+        ops = resp.json().get("repo", {}).get("operations", [])
+        if not ops:
+            return pd.Series(dtype=float)
+        records = []
+        for op in ops:
+            op_type = str(op.get("operationType", "")).lower()
+            term = str(op.get("term", "")).lower()
+            if "reverse" in op_type and (term == "" or "overnight" in term):
+                amt = pd.to_numeric(op.get("totalAmtAccepted"), errors="coerce")
+                dt = pd.to_datetime(op.get("operationDate"), errors="coerce")
+                if pd.notna(amt) and pd.notna(dt):
+                    records.append((dt, float(amt)))
+        if not records:
+            return pd.Series(dtype=float)
+        s = pd.DataFrame(records, columns=["Date", "val"]).groupby("Date")["val"].sum().sort_index()
+        return s
+    except Exception as e:
+        print(f"  [WARN] NY Fed ON RRP API 失敗: {e}")
+        return pd.Series(dtype=float)
+
+
+def fetch_treasury_tga(start_str: str) -> pd.Series:
+    """美國財政部官方 Fiscal Data API：每日 TGA 國庫現金餘額"""
+    url = (
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/"
+        f"v1/accounting/dts/operating_cash_balance?filter=record_date:gte:{start_str}&page[size]=5000"
+    )
+    try:
+        resp = requests.get(url, headers={"User-Agent": BROWSER_UA}, timeout=30)
+        resp.raise_for_status()
+        data = resp.json().get("data", [])
+        if not data:
+            return pd.Series(dtype=float)
+        records = []
+        for row in data:
+            acc = str(row.get("account_type", ""))
+            if "TGA" in acc or "Federal Reserve Account" in acc:
+                if "Opening" in acc and "Closing" not in acc:
+                    continue
+                val = pd.to_numeric(row.get("close_today_bal"), errors="coerce")
+                if pd.isna(val):
+                    val = pd.to_numeric(row.get("open_today_bal"), errors="coerce")
+                dt = pd.to_datetime(row.get("record_date"), errors="coerce")
+                if pd.notna(val) and pd.notna(dt) and val > 0:
+                    records.append((dt, float(val)))
+        if not records:
+            return pd.Series(dtype=float)
+        s = pd.DataFrame(records, columns=["Date", "val"]).groupby("Date")["val"].last().sort_index()
+        return s
+    except Exception as e:
+        print(f"  [WARN] 美國財政部 TGA API 失敗: {e}")
+        return pd.Series(dtype=float)
+
+
+def to_billions(s: pd.Series, name: str) -> pd.Series:
+    med = s.dropna().median()
+    if pd.isna(med) or med == 0:
+        return s
+    if med > 1e8:
+        out = s / 1e9
+    elif med > 1e4:
+        out = s / 1e3
+    else:
+        out = s
+    print(f"    • {name} 轉換十億美元完成 (中位數={out.median():.1f} B)")
+    return out
 
 
 def safe_round(val, decimals: int = 2):
@@ -115,7 +198,7 @@ def main():
     start_str = (now_tw - timedelta(days=LOOKBACK_DAYS)).strftime("%Y-%m-%d")
     print(f"[{now_tw.strftime('%Y-%m-%d %H:%M TW')}] 開始更新 Project 2 總經數據 (起點: {start_str})...")
 
-    # 1. 抓取 Yahoo Finance 核心市場數據
+    # 1. Yahoo Finance 即時市場數據
     sox = fetch_yf_close("^SOX", start_str)
     taiex = fetch_yf_close("^TWII", start_str)
     vix = fetch_yf_close("^VIX", start_str)
@@ -124,24 +207,36 @@ def main():
     hyg = fetch_yf_close("HYG", start_str)
     ief = fetch_yf_close("IEF", start_str)
     wti = fetch_yf_close("CL=F", start_str)
-    print("  ✔ Yahoo Finance 8 項市場數據抓取完成")
+    print("  ✔ Yahoo Finance 8 項市場數據完成")
 
-    # 2. 抓取 FRED 數據（SOFR/DFF 若超時自動切換 NY Fed 官方備援）
+    # 2. SOFR & DFF (FRED 優先，超時改走 NY Fed 官方)
     sofr = fetch_fred_series("SOFR", start_str)
     if sofr.empty:
-        print("  ↪ 切換 NY Fed 官方 API 抓取 SOFR...")
         sofr = fetch_nyfed_rate("secured/sofr", start_str)
-
     dff = fetch_fred_series("DFF", start_str)
     if dff.empty:
-        print("  ↪ 切換 NY Fed 官方 API 抓取 EFFR (DFF)...")
         dff = fetch_nyfed_rate("unsecured/effr", start_str)
 
+    # 3. 美元淨流動性三水庫 (各自備有美國政府官方 API 備援)
     walcl = fetch_fred_series("WALCL", start_str)
-    tga = fetch_fred_series("WTREGEN", start_str)
-    on_rrp = fetch_fred_series("RRPONTSYD", start_str)
+    fed_src = "FRED WALCL"
+    if walcl.empty:
+        print("  ↪ 切換紐約聯準會官方 SOMA 持倉 API...")
+        walcl = fetch_nyfed_soma(start_str)
+        fed_src = "NY Fed SOMA"
 
-    # 3. 以費半交易日為主軸對齊
+    tga = fetch_treasury_tga(start_str)
+    tga_src = "US Treasury Official API"
+    if tga.empty:
+        print("  ↪ 財政部 API 無資料，嘗試 FRED WTREGEN...")
+        tga = fetch_fred_series("WTREGEN", start_str)
+        tga_src = "FRED WTREGEN"
+
+    on_rrp = fetch_nyfed_onrrp(start_str)
+    if on_rrp.empty:
+        on_rrp = fetch_fred_series("RRPONTSYD", start_str)
+
+    # 4. 以費半交易日為主軸對齊
     us_days = sox.index
     df = pd.DataFrame(index=us_days)
     df["SOX"] = sox
@@ -156,20 +251,19 @@ def main():
     df["DFF"] = dff.reindex(us_days, method="ffill") if not dff.empty else np.nan
 
     if not walcl.empty and not tga.empty:
-        walcl_s = walcl.reindex(us_days, method="ffill")
-        tga_s = tga.reindex(us_days, method="ffill")
-        rrp_s = on_rrp.reindex(us_days, method="ffill").fillna(0.0) if not on_rrp.empty else pd.Series(0.0, index=us_days)
-
-        walcl_b = walcl_s / 1000.0 if walcl_s.median() > 100000 else walcl_s
-        tga_b = tga_s / 1000.0 if tga_s.median() > 10000 else tga_s
-        rrp_b = rrp_s / 1000.0 if rrp_s.max() > 10000 else rrp_s
+        walcl_b = to_billions(walcl.reindex(us_days, method="ffill"), fed_src)
+        tga_b = to_billions(tga.reindex(us_days, method="ffill"), tga_src)
+        if not on_rrp.empty:
+            rrp_b = to_billions(on_rrp.reindex(us_days, method="ffill").fillna(0.0), "ON RRP")
+        else:
+            rrp_b = pd.Series(0.0, index=us_days)
         df["NET_LIQ_B"] = walcl_b - tga_b - rrp_b
-        print("  ✔ FRED 淨流動性數據抓取完成")
+        print(f"  ✔ 美元淨流動性建構完成 ({fed_src} - {tga_src} - ON RRP)")
     else:
         df["NET_LIQ_B"] = np.nan
-        print("  ⚠ FRED 淨流動性暫缺，先以市場即時指標運轉")
+        print("  ⚠ 淨流動性資料不足")
 
-    # 4. 計算核心指標
+    # 5. 核心指標計算
     df["SOX_60MA"] = df["SOX"].rolling(60).mean()
     df["SOX_VS_60D"] = (df["SOX"] / df["SOX_60MA"] - 1.0) * 100.0
     df["SOX_5D_PCT"] = df["SOX"].pct_change(5) * 100.0
@@ -186,7 +280,7 @@ def main():
     tw_1y_pk = taiex.rolling(252, min_periods=1).max()
     df["TW_DD"] = ((taiex / tw_1y_pk - 1.0) * 100.0).reindex(us_days, method="ffill")
 
-    # 5. 判定每日「黃燈 Y1」與「紅燈 H2」（含 NaN 安全保護）
+    # 6. 黃燈 Y1 與紅燈 H2
     net_liq_neg = (df["NET_LIQ_20D_B"] < 0).fillna(False)
     df["IS_Y1"] = (df["SOX_VS_60D"] < 0) & ((df["HYG_IEF_VS_60D"] < 0) | net_liq_neg)
     pipe_shock = (
@@ -202,7 +296,6 @@ def main():
         (df["VIX"] < 30.0)
     )
 
-    # 6. 擷取近 2 年視窗
     view = df.iloc[-DISPLAY_DAYS:].copy()
     view["SOX_NORM_PCT"] = (view["SOX"] / view["SOX"].iloc[0] - 1.0) * 100.0
     view["TW_NORM_PCT"] = (view["TAIEX"] / view["TAIEX"].iloc[0] - 1.0) * 100.0
@@ -214,7 +307,6 @@ def main():
             h2_dates.append(view.index[idx_i].strftime("%Y-%m-%d"))
             last_pos = idx_i
 
-    # 7. 組裝狀態總結
     latest = view.iloc[-1]
     latest_us_date = view.index[-1].strftime("%Y-%m-%d")
 
@@ -222,16 +314,13 @@ def main():
     is_yellow_today = bool(latest["IS_Y1"])
 
     if is_red_today:
-        level = "RED"
-        label_tw = "🔴 H2 紅燈狙擊"
+        level, label_tw = "RED", "🔴 H2 紅燈狙擊"
         action_tw = "月選 Put 視窗開啟！請至兩層作戰室確認籌碼"
     elif is_yellow_today:
-        level = "YELLOW"
-        label_tw = "🟡 Y1 黃燈警戒"
+        level, label_tw = "YELLOW", "🟡 Y1 黃燈警戒"
         action_tw = "費半弱於季線＋總經偏緊，建議現貨減碼轉現金"
     else:
-        level = "GREEN"
-        label_tw = "🟢 總經綠燈正常"
+        level, label_tw = "GREEN", "🟢 總經綠燈正常"
         action_tw = "無系統性警報，多頭現貨依常態操作"
 
     active_pipes = []
@@ -298,10 +387,14 @@ def main():
         "y1_flags": [bool(x) for x in view["IS_Y1"]],
         "h2_trigger_dates": h2_dates,
         "series": {
+            "sox_raw": to_json_list(view["SOX"], 1),
+            "tw_raw": to_json_list(view["TAIEX"], 0),
             "sox_norm_pct": to_json_list(view["SOX_NORM_PCT"], 2),
             "tw_norm_pct": to_json_list(view["TW_NORM_PCT"], 2),
             "hyg_ief_vs_60d": to_json_list(view["HYG_IEF_VS_60D"], 2),
+            "usdjpy_raw": to_json_list(view["USDJPY"], 2),
             "jpy_5d_pct": to_json_list(view["JPY_5D_PCT"], 2),
+            "us10y_raw": to_json_list(view["US10Y"], 2),
             "us10y_10d_bps": to_json_list(view["US10Y_10D_BPS"], 1),
             "net_liq_20d_b": to_json_list(view["NET_LIQ_20D_B"], 1),
             "sofr_dff_bps": to_json_list(view["SOFR_DFF_BPS"], 1),
