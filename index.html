@@ -1,3 +1,7 @@
+<!-- ===========================================================================
+  【目的】Project 2 Macro-radar 改版介面（A/B/C水管排序 + H2/A3雙色 + 抽屜手冊 + 月選跳轉）
+  【用途】部署於 harpyggg.github.io/Macro-radar/index.html
+=========================================================================== -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -13,8 +17,9 @@
       --text-main: #f3f4f6;
       --text-sub: #9ca3af;
       --green: #22c55e;
-      --cyan: #06b6d4;
+      --cyan: #22d3ee;
       --yellow: #facc15;
+      --orange: #fb923c;
       --red: #ef4444;
     }
     * { box-sizing: border-box; }
@@ -39,8 +44,9 @@
       transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
     .main-frame.level-GREEN { border-color: var(--green); box-shadow: 0 0 18px rgba(34, 197, 94, 0.18); }
-    .main-frame.level-BULL_C3 { border-color: var(--cyan); box-shadow: 0 0 26px rgba(6, 182, 212, 0.34); }
+    .main-frame.level-BULL_C3 { border-color: var(--cyan); box-shadow: 0 0 26px rgba(34, 211, 238, 0.34); }
     .main-frame.level-YELLOW { border-color: var(--yellow); box-shadow: 0 0 24px rgba(250, 204, 21, 0.28); }
+    .main-frame.level-ORANGE { border-color: var(--orange); box-shadow: 0 0 26px rgba(251, 146, 60, 0.34); }
     .main-frame.level-RED { border-color: var(--red); box-shadow: 0 0 28px rgba(239, 68, 68, 0.38); }
 
     .top-bar {
@@ -53,7 +59,25 @@
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border-muted);
     }
-    .title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+    /* 左上角抽屜按鈕 */
+    .drawer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid #3b4b6b;
+      background: #1a2438;
+      color: #e2e8f0;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .drawer-btn:hover { background: #24324d; border-color: #60a5fa; color: #fff; }
+
     .status-pill {
       font-size: 20px;
       font-weight: 800;
@@ -63,22 +87,69 @@
       background: rgba(255, 255, 255, 0.05);
     }
     .level-GREEN .status-pill { color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.5); }
-    .level-BULL_C3 .status-pill { color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.65); }
+    .level-BULL_C3 .status-pill { color: #22d3ee; border: 1px solid rgba(34, 211, 238, 0.65); }
     .level-YELLOW .status-pill { color: #fde047; border: 1px solid rgba(250, 204, 21, 0.6); }
+    .level-ORANGE .status-pill { color: #fb923c; border: 1px solid rgba(251, 146, 60, 0.7); }
     .level-RED .status-pill { color: #f87171; border: 1px solid rgba(239, 68, 68, 0.7); }
 
-    .action-text { font-size: 18px; font-weight: 600; color: #e5e7eb; }
-    .meta-group { text-align: right; font-size: 15px; color: var(--text-sub); }
+    .action-text { font-size: 17px; font-weight: 600; color: #e5e7eb; }
+
+    .right-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .meta-group { text-align: right; font-size: 14px; color: var(--text-sub); }
     .meta-highlight { color: #e2e8f0; font-weight: 600; font-size: 16px; }
+
+    /* 右上角：進入月選兩層作戰室跳轉按鈕 */
+    .warroom-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.45), rgba(30, 58, 138, 0.55));
+      color: #e0f2fe;
+      font-size: 15px;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: transform 0.15s, box-shadow 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+    .warroom-btn:hover {
+      transform: translateY(-1px);
+      border-color: #38bdf8;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.4);
+      color: #fff;
+    }
+
     .crisis-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
       margin-bottom: 8px;
       font-size: 15px;
       color: #cbd5e1;
     }
+    .signal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .leg-y1 { color: #facc15; }
+    .leg-h2 { color: #ef4444; }
+    .leg-a3 { color: #fb923c; }
+    .leg-c3 { color: #22d3ee; }
 
     #main-chart { width: 100%; height: 430px; }
 
@@ -86,8 +157,26 @@
     .stack-col {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
+    .group-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      padding: 4px 6px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #93c5fd;
+      border-left: 4px solid #3b82f6;
+      background: rgba(30, 58, 138, 0.18);
+      border-radius: 0 6px 6px 0;
+    }
+    .group-divider.grp-a { border-left-color: #ef4444; color: #fca5a5; background: rgba(127, 29, 29, 0.22); }
+    .group-divider.grp-b { border-left-color: #fbbf24; color: #fde68a; background: rgba(120, 53, 15, 0.20); }
+    .group-divider.grp-c { border-left-color: #2dd4bf; color: #99f6e4; background: rgba(19, 78, 74, 0.22); }
+
     /* 1px框線 + 22px左右內距 = 總左側位移 23px，與主圖內畫布寬度 0 誤差對齊 */
     .pipe-card {
       background: var(--bg-card);
@@ -105,6 +194,86 @@
     .pipe-val { font-size: 18px; font-weight: 800; }
     .pipe-plot { width: 100%; height: 195px; }
     .footer-note { margin-top: 20px; text-align: center; font-size: 14px; color: var(--text-sub); }
+
+    /* 左側實戰手冊抽屜 */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      z-index: 9000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .drawer-overlay.open { opacity: 1; pointer-events: auto; }
+
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 520px;
+      max-width: 94vw;
+      background: #0f172a;
+      border-right: 2px solid #334155;
+      z-index: 9500;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 12px 0 36px rgba(0, 0, 0, 0.75);
+    }
+    .drawer-panel.open { transform: translateX(0); }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid #1e293b;
+      background: #111c33;
+    }
+    .drawer-head h2 { margin: 0; font-size: 19px; color: #f8fafc; }
+    .drawer-close {
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: #f8fafc;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .drawer-close:hover { background: #334155; }
+
+    .drawer-body {
+      padding: 18px 22px 32px;
+      overflow-y: auto;
+      font-size: 15px;
+      color: #e2e8f0;
+      line-height: 1.65;
+    }
+    .drawer-body h3 {
+      margin: 18px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #334155;
+      font-size: 16px;
+      color: #38bdf8;
+    }
+    .drawer-body h3:first-child { margin-top: 0; }
+    .drawer-body ul { margin: 6px 0 12px; padding-left: 20px; }
+    .drawer-body li { margin-bottom: 6px; }
+    .tag-y1 { color: #facc15; font-weight: 800; }
+    .tag-h2 { color: #f87171; font-weight: 800; }
+    .tag-a3 { color: #fb923c; font-weight: 800; }
+    .tag-c3 { color: #22d3ee; font-weight: 800; }
+    .spec-box {
+      background: #1e293b;
+      border: 1px solid #3b4b6b;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 8px;
+    }
 
     /* 強制鎖定滑鼠左側的高對比白底黑粗字懸停提示框 */
     #customTooltip {
@@ -139,39 +308,103 @@
 <body>
   <div id="customTooltip"></div>
 
+  <!-- 左側抽屜：Macro-radar 每日看盤實戰判讀手冊 -->
+  <div id="drawerOverlay" class="drawer-overlay"></div>
+  <aside id="drawerPanel" class="drawer-panel" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>📘 Macro-radar 每日看盤實戰手冊</h2>
+      <button id="drawerClose" class="drawer-close">✕ 關閉</button>
+    </div>
+    <div class="drawer-body">
+      <h3>一、 打開網頁 30 秒看盤 SOP</h3>
+      <ul>
+        <li><strong>前 10 秒看底色與距離</strong>：主圖有無 <span class="tag-y1">Y1 淡黃陰影</span>？黃線（費半）領先紫線（台股），兩者拉開就是補漲或補跌空間。</li>
+        <li><strong>中 10 秒看主圖特殊燈號</strong>：<span class="tag-h2">H2 紅虛線</span> / <span class="tag-a3">A3 橘虛線</span> ➔ 準備買月選 Put；<span class="tag-c3">▲ C3 青藍三角</span> ➔ 準備追多。</li>
+        <li><strong>後 10 秒掃描 7 條水管（由上往下看）</strong>：單一條刺穿紅虛線多為雜訊；<strong>兩條以上同時刺穿紅線</strong>，代表資金鏈真實斷裂。</li>
+      </ul>
+
+      <h3>二、 主圖四大燈號邏輯（只做月選，不套用週選月結空手）</h3>
+      <ul>
+        <li><span class="tag-y1">Y1 黃燈（淡黃陰影）</span>：費半 &lt; 60MA 且（企業信用偏弱 或 美元淨流動性抽水）➔ 現貨減碼轉現金；週選作戰室停止積極賣 Put 收租。</li>
+        <li><span class="tag-h2">H2 紅燈（紅色虛線）</span>：Y1 黃燈下 ＋ 費半 5 日急殺 ≤ -7% ＋ 水管引爆 ＋ 台股離高點 &gt; -12% ＋ VIX &lt; 30 ➔ 系統性補跌起點，買月選 Put。</li>
+        <li><span class="tag-a3">A3 過熱熄火（亮橘虛線）</span>：近 6 週曾 40 日狂飆 ≥ +35% 後 10 日急跌 ≤ -7% ＋ 總經偏緊 ＋ VIX &lt; 30 ➔ 漲多轉折，買月選 Put。</li>
+        <li><span class="tag-c3">▲ C3 追多（青藍色字／三角）</span>：非 Y1 ＋ VIX &lt; 25 ＋ 費半 10 日 ≥ +10% 且領先台股 ≥ +5%（20 年實證 78% 勝率）➔ 買月選 Call 追多。</li>
+      </ul>
+
+      <h3>三、 第二層 7 張水管圖（依急迫性 A ➔ B ➔ C 排序）</h3>
+      <ul>
+        <li><strong>【A 類｜急性引爆點】</strong>
+          <ul>
+            <li><strong>1. 日圓 5 日急升（紅線 -1.8%）</strong>：跌破代表套息資金被追繳保證金，程式被迫砍科技股提款。連續 2～3 天壓在線下為真海嘯。</li>
+            <li><strong>2. 美債 10Y 10 日跳升（紅線 +25bp）</strong>：資金折現率飆升太快，直接壓縮半導體高估值；搭原油上漲時殺傷力最大。</li>
+          </ul>
+        </li>
+        <li><strong>【B 類｜企業與銀行體質】</strong>
+          <ul>
+            <li><strong>3. 企業信用 HYG/IEF（紅線 0%）</strong>：跌破 0% 代表機構把錢從企業垃圾債撤進安全美債，持續下彎幾乎不是假警報。</li>
+            <li><strong>4. 銀行隔夜拆款 SOFR-DFF（紅線 +6bp）</strong>：突破代表銀行鬧現金荒。<strong>假警報提醒：3/6/9/12 月底及報稅日易短跳 1～2 天，非季底衝破才是真危機。</strong></li>
+          </ul>
+        </li>
+        <li><strong>【C 類｜大環境水位與溫度】</strong>
+          <ul>
+            <li><strong>5. 美元淨流動性 4 週變化（紅線 0 B）</strong>：&lt; 0 B 代表市場現金淨抽血（TGA 吸水或縮表），大盤難有大行情。</li>
+            <li><strong>6. 10Y - 3M 公債利差（紅線 0%）</strong>：&lt; 0% 為倒掛（銀行放貸無利）；<strong>長期倒掛後突然快速衝破 0%（解倒掛）</strong>常伴隨景氣衰退主跌段。</li>
+            <li><strong>7. WTI 原油價格</strong>：看趨勢斜率——急漲會帶動通膨推爆美債殖利率，無利空破底則反映需求急凍。</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>四、 2026 四萬點位階「月選狙擊」客觀規格（回測驗證）</h3>
+      <div class="spec-box">
+        <ul>
+          <li><strong>時間定位</strong>：總經行情是「走一段波段」，<strong>只買月選（DTE 25～35 天）</strong>，當月若剩不到 15 天一律改買次月；不受週選「月結空手」規則限制。</li>
+          <li><strong>流動性濾網</strong>：在 4 萬點位階下，深度價外月選流動性高度集中在<strong>「1,000 點／500 點整數關卡」</strong>，進場需確認當日成交量 <strong>≥ 50 口</strong>（買賣價差僅 3～5 點）。</li>
+          <li><strong>Buy Put（H2 / A3 狙擊）</strong>：鎖定價外 <strong>-12% ～ -19%</strong>、Delta <strong>-0.035 ～ -0.10</strong>、權利金約 <strong>80 ～ 220 點</strong>、<strong>IV &lt; 43%</strong>（固定金額如 5 萬元買 5～12 口，2026/10 實證 19～25 倍）。</li>
+          <li><strong>Buy Call（C3 追多）</strong>：鎖定價外 <strong>+8% ～ +15%</strong>、Delta <strong>0.02 ～ 0.10</strong>、權利金約 <strong>20 ～ 150 點</strong>，不限制 IV 上限（2026 實證 4～6 倍）。</li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
   <div class="container">
     <!-- 第一層：主圖 -->
     <section id="mainFrame" class="main-frame level-GREEN">
       <div class="top-bar">
         <div class="title-group">
+          <button id="drawerBtn" class="drawer-btn">☰ 實戰判讀手冊</button>
           <div id="statusPill" class="status-pill">載入中...</div>
           <div id="actionText" class="action-text">正在讀取最新總經數據</div>
         </div>
-        <div class="meta-group">
-          <div id="summaryLine" class="meta-highlight">--</div>
-          <div id="dateLine">美股基準日：-- ｜ 台灣更新：--</div>
+        <div class="right-group">
+          <div class="meta-group">
+            <div id="summaryLine" class="meta-highlight">--</div>
+            <div id="dateLine">美股基準日：-- ｜ 台灣更新：--</div>
+          </div>
+          <a id="monthlyWarRoomBtn" class="warroom-btn" href="https://harpyggg.github.io/Taiex-radar/?mode=monthly" target="_blank" rel="noopener">
+            🎯 進入月選兩層作戰室 ➔
+          </a>
         </div>
       </div>
       <div class="crisis-bar">
         <div id="crisisNote">系統性風險體檢：--</div>
+        <div class="signal-legend">
+          <span class="leg-y1">🟨 Y1 黃燈減碼</span>
+          <span class="leg-h2">┆ H2 紅燈買Put</span>
+          <span class="leg-a3">┆ A3 過熱熄火買Put</span>
+          <span class="leg-c3">▲ C3 追多(78%勝率)</span>
+        </div>
         <div id="sniperNote">近期訊號紀錄：--</div>
       </div>
       <div id="main-chart"></div>
     </section>
 
-    <!-- 第二層：7 張全寬單欄指標圖（與主圖日期 100% 垂直對齊） -->
+    <!-- 第二層：7 張全寬單欄指標圖（依 A 急性引爆 -> B 體質 -> C 水位 重新排序，100% 垂直對齊） -->
     <section class="stack-col">
-      <div class="pipe-card">
-        <div class="pipe-header">
-          <span class="pipe-title">1. 企業信用壓力（HYG/IEF 偏離季線 %，&lt; 0 偏弱）</span>
-          <span id="val-credit" class="pipe-val">--</span>
-        </div>
-        <div id="chart-credit" class="pipe-plot"></div>
-      </div>
+      <div class="group-divider grp-a">【A 類｜急性引爆點】最先出事，直接觸發對沖基金去槓桿拋售</div>
 
       <div class="pipe-card">
         <div class="pipe-header">
-          <span class="pipe-title">2. 日圓 5 日急升速度（≤ -1.8% 套息平倉警戒）</span>
+          <span class="pipe-title">1. 日圓 5 日急升速度（紅虛線 ≤ -1.8% 套息平倉警戒）</span>
           <span id="val-jpy" class="pipe-val">--</span>
         </div>
         <div id="chart-jpy" class="pipe-plot"></div>
@@ -179,15 +412,35 @@
 
       <div class="pipe-card">
         <div class="pipe-header">
-          <span class="pipe-title">3. 美債 10Y 殖利率 10 日跳升（≥ +25bp 殺估值警戒）</span>
+          <span class="pipe-title">2. 美債 10Y 殖利率 10 日跳升（紅虛線 ≥ +25bp 殺估值警戒）</span>
           <span id="val-us10y" class="pipe-val">--</span>
         </div>
         <div id="chart-us10y" class="pipe-plot"></div>
       </div>
 
+      <div class="group-divider grp-b">【B 類｜企業與銀行體質】決定回檔會不會擴大成系統性股災</div>
+
       <div class="pipe-card">
         <div class="pipe-header">
-          <span class="pipe-title">4. 美元淨流動性 4 週變化（十億美元，&lt; 0 抽水）</span>
+          <span class="pipe-title">3. 企業信用壓力（HYG/IEF 偏離季線 %，紅虛線 &lt; 0% 偏弱）</span>
+          <span id="val-credit" class="pipe-val">--</span>
+        </div>
+        <div id="chart-credit" class="pipe-plot"></div>
+      </div>
+
+      <div class="pipe-card">
+        <div class="pipe-header">
+          <span class="pipe-title">4. 銀行隔夜拆款壓力（SOFR - DFF 基點 bps，紅虛線 ≥ +6bp 緊繃｜留意季底作帳假警報）</span>
+          <span id="val-sofr" class="pipe-val">--</span>
+        </div>
+        <div id="chart-sofr" class="pipe-plot"></div>
+      </div>
+
+      <div class="group-divider grp-c">【C 類｜大環境水位與總經溫度】決定多空背景格局</div>
+
+      <div class="pipe-card">
+        <div class="pipe-header">
+          <span class="pipe-title">5. 美元淨流動性 4 週變化（十億美元，紅虛線 &lt; 0 B 抽水）</span>
           <span id="val-liq" class="pipe-val">--</span>
         </div>
         <div id="chart-liq" class="pipe-plot"></div>
@@ -195,15 +448,7 @@
 
       <div class="pipe-card">
         <div class="pipe-header">
-          <span class="pipe-title">5. 銀行隔夜拆款壓力（SOFR - DFF 基點 bps，≥ +6bp 緊繃）</span>
-          <span id="val-sofr" class="pipe-val">--</span>
-        </div>
-        <div id="chart-sofr" class="pipe-plot"></div>
-      </div>
-
-      <div class="pipe-card">
-        <div class="pipe-header">
-          <span class="pipe-title">6. 10Y - 3M 公債利差（銀行以短支長模型，&lt; 0 倒掛／剛翻正警戒）</span>
+          <span class="pipe-title">6. 10Y - 3M 公債利差（紅虛線 0%，&lt; 0 倒掛／長期倒掛後急翻正警戒）</span>
           <span id="val-t10y3m" class="pipe-val">--</span>
         </div>
         <div id="chart-t10y3m" class="pipe-plot"></div>
@@ -211,7 +456,7 @@
 
       <div class="pipe-card">
         <div class="pipe-header">
-          <span class="pipe-title">7. WTI 原油價格走勢（CL=F 實體景氣與通膨溫度計）</span>
+          <span class="pipe-title">7. WTI 原油價格走勢（CL=F 實體景氣與通膨溫度計｜無紅虛線）</span>
           <span id="val-oil" class="pipe-val">--</span>
         </div>
         <div id="chart-oil" class="pipe-plot"></div>
@@ -219,13 +464,25 @@
     </section>
 
     <div class="footer-note">
-      Project 2 宏觀總經雷達（全寬垂直日期對齊版：Y1 黃燈 × H2/A3 紅燈 × C3 多頭追擊）｜ 每日台灣清晨 06:42 自動更新
+      Project 2 宏觀總經雷達（A/B/C 急迫性排序版：Y1 黃燈 × H2 紅燈 × A3 橘燈 × C3 青藍追多）｜ 每日台灣清晨 06:42 自動更新
     </div>
   </div>
 
   <script>
     const PLOT_CFG = { responsive: true, displayModeBar: false };
     let SHARED_X_RANGE = null;
+
+    // 左側抽屜開關控制
+    const drawerOverlay = document.getElementById("drawerOverlay");
+    const drawerPanel = document.getElementById("drawerPanel");
+    function toggleDrawer(open) {
+      drawerOverlay.classList.toggle("open", open);
+      drawerPanel.classList.toggle("open", open);
+      drawerPanel.setAttribute("aria-hidden", String(!open));
+    }
+    document.getElementById("drawerBtn").addEventListener("click", () => toggleDrawer(true));
+    document.getElementById("drawerClose").addEventListener("click", () => toggleDrawer(false));
+    drawerOverlay.addEventListener("click", () => toggleDrawer(false));
 
     // 強制關閉 automargin 並鎖定相同 l:68 / r:24 邊距，確保 8 張圖 X 軸時間線像素級垂直對齊
     function makeLayout(extra = {}) {
@@ -246,6 +503,7 @@
         hovermode: "x",
         margin: { l: 68, r: 24, t: extra.t ?? 10, b: extra.b ?? 28 },
         shapes: extra.shapes || [],
+        annotations: extra.annotations || [],
         legend: extra.legend
       };
     }
@@ -345,8 +603,11 @@
       const dates = data.dates;
       SHARED_X_RANGE = [dates[0], dates[dates.length - 1]];
 
+      const isA3Today = st.red_subtype === "A3" || (st.label_tw && st.label_tw.includes("A3"));
+      const frameLevel = isA3Today ? "ORANGE" : st.level;
+
       const frame = document.getElementById("mainFrame");
-      frame.className = "main-frame level-" + st.level;
+      frame.className = "main-frame level-" + frameLevel;
       document.getElementById("statusPill").textContent = st.label_tw;
       document.getElementById("actionText").textContent = st.action_tw;
       document.getElementById("summaryLine").textContent = st.summary_line;
@@ -354,9 +615,9 @@
         `美股基準日：${st.us_close_date} ｜ 台灣更新：${st.updated_tw} ｜ 狀態：${st.active_pipes.join("、")}`;
       document.getElementById("crisisNote").textContent = st.crisis_note;
 
-      const redTxt = st.last_red_date ? `🔴 紅燈：${st.last_red_date} (${st.days_since_red}日前)` : "🔴 近兩年無紅燈";
-      const c3Txt = st.last_c3_date ? `🚀 C3追多：${st.last_c3_date} (${st.days_since_c3}日前)` : "🚀 近兩年無C3";
-      document.getElementById("sniperNote").textContent = `${redTxt} ｜ ${c3Txt}`;
+      const redTxt = st.last_red_date ? `🔴 紅/橘燈：${st.last_red_date} (${st.days_since_red}日前)` : "🔴 近兩年無紅/橘燈";
+      const c3Txt = st.last_c3_date ? `<span style="color:#22d3ee;font-weight:700;">▲ C3追多：${st.last_c3_date} (${st.days_since_c3}日前)</span>` : "▲ 近兩年無C3";
+      document.getElementById("sniperNote").innerHTML = `${redTxt} ｜ ${c3Txt}`;
 
       const s = data.series;
       const dateIdxMap = new Map(dates.map((d, i) => [d, i]));
@@ -379,20 +640,47 @@
           line: { color: "#C084FC", width: 2.5 }
         },
         {
-          x: c3Dates, y: c3Y, name: "C3 費半追多訊號 (78%勝率)",
+          x: c3Dates, y: c3Y, name: '<span style="color:#22d3ee">C3 追多訊號 (78%勝率)</span>',
           type: "scatter", mode: "markers", hoverinfo: "none",
           marker: { symbol: "triangle-up", size: 13, color: "#22d3ee", line: { color: "#0f172a", width: 1.5 } }
         }
       ];
 
       const mainShapes = buildY1Shapes(dates, data.y1_flags);
-      const redSet = new Set(data.h2_trigger_dates || []);
+      const mainAnnotations = [];
+
+      // H2 紅燈（紅色虛線）與 A3 過熱熄火（亮橘色虛線）各自繪製與標記
+      const h2Dates = data.h2_only_dates || data.h2_trigger_dates || [];
+      const a3Dates = data.a3_trigger_dates || [];
+      const h2Set = new Set(h2Dates);
+      const a3Set = new Set(a3Dates);
       const c3Set = new Set(c3Dates);
-      for (const rDate of data.h2_trigger_dates) {
+
+      for (const rDate of h2Dates) {
         mainShapes.push({
           type: "line", xref: "x", yref: "paper",
           x0: rDate, x1: rDate, y0: 0, y1: 1,
           line: { color: "#ef4444", width: 2.2, dash: "dash" }
+        });
+        mainAnnotations.push({
+          x: rDate, y: 0.98, xref: "x", yref: "paper",
+          text: "H2", showarrow: false, yanchor: "top",
+          font: { color: "#fca5a5", size: 12, family: "sans-serif" },
+          bgcolor: "rgba(127, 29, 29, 0.85)", bordercolor: "#ef4444", borderwidth: 1, borderpad: 2
+        });
+      }
+
+      for (const aDate of a3Dates) {
+        mainShapes.push({
+          type: "line", xref: "x", yref: "paper",
+          x0: aDate, x1: aDate, y0: 0, y1: 1,
+          line: { color: "#fb923c", width: 2.2, dash: "dash" }
+        });
+        mainAnnotations.push({
+          x: aDate, y: 0.98, xref: "x", yref: "paper",
+          text: "A3", showarrow: false, yanchor: "top",
+          font: { color: "#ffedd5", size: 12, family: "sans-serif" },
+          bgcolor: "rgba(154, 52, 18, 0.85)", bordercolor: "#fb923c", borderwidth: 1, borderpad: 2
         });
       }
 
@@ -400,13 +688,18 @@
         t: 18, b: 34,
         legend: { orientation: "h", x: 0.01, y: 1.09, font: { size: 15 } },
         yaxis: { ticksuffix: "%" },
-        shapes: mainShapes
+        shapes: mainShapes,
+        annotations: mainAnnotations
       });
 
       Plotly.newPlot("main-chart", mainTraces, mainLayout, PLOT_CFG).then(() => {
         attachLeftTooltip("main-chart", (idx) => {
           const dt = dates[idx];
-          const badge = redSet.has(dt) ? " 🔴紅燈狙擊" : (c3Set.has(dt) ? " 🚀C3追多" : (data.y1_flags[idx] ? " 🟡Y1黃燈" : ""));
+          let badge = "";
+          if (h2Set.has(dt)) badge = " 🔴H2紅燈狙擊";
+          else if (a3Set.has(dt)) badge = " 🟠A3過熱熄火";
+          else if (c3Set.has(dt)) badge = " ▲C3追多";
+          else if (data.y1_flags[idx]) badge = " 🟡Y1黃燈";
           return `
             <div class="tt-date">📅 ${dt}${badge}</div>
             <div class="tt-row"><span class="tt-dot" style="background:#ca8a04"></span>費半：${fmtNum(s.sox_raw[idx], 1)} 點 (${fmtSign(s.sox_norm_pct[idx], 1)}%)</div>
@@ -421,11 +714,7 @@
         el.style.color = warn ? "#f87171" : "#4ade80";
       };
 
-      setVal("val-credit", `${fmtSign(m.hyg_ief_vs_60d)}% (5日衝擊 ${m.credit_5d}%)`, m.hyg_ief_vs_60d < 0);
-      renderSubChart("chart-credit", dates, s.hyg_ief_vs_60d, "#fbbf24", 0, true, (idx) =>
-        `<div class="tt-date">📅 ${dates[idx]}</div><div>企業信用偏離季線：${fmtSign(s.hyg_ief_vs_60d[idx])}%</div>`
-      );
-
+      // A 類：1. 日圓 5 日急升、2. 美債 10Y 跳升
       setVal("val-jpy", `${m.usdjpy} (${fmtSign(m.jpy_5d_pct)}%)`, m.jpy_5d_pct <= -1.8);
       renderSubChart("chart-jpy", dates, s.jpy_5d_pct, "#38bdf8", -1.8, false, (idx) =>
         `<div class="tt-date">📅 ${dates[idx]}</div><div>USD/JPY：${fmtNum(s.usdjpy_raw[idx], 2)} (5日 ${fmtSign(s.jpy_5d_pct[idx])}%)</div>`
@@ -436,16 +725,23 @@
         `<div class="tt-date">📅 ${dates[idx]}</div><div>美債10Y：${fmtNum(s.us10y_raw[idx], 2)}% (10日 ${fmtSign(s.us10y_10d_bps[idx], 1)}bp)</div>`
       );
 
-      const liqText = m.net_liq_20d_b === null ? "讀取中" : `${fmtSign(m.net_liq_20d_b, 1)} B`;
-      setVal("val-liq", liqText, m.net_liq_20d_b !== null && m.net_liq_20d_b < 0);
-      renderSubChart("chart-liq", dates, s.net_liq_20d_b, "#4ade80", 0, true, (idx) =>
-        `<div class="tt-date">📅 ${dates[idx]}</div><div>美元淨流動性4週：${fmtSign(s.net_liq_20d_b[idx], 1)} B</div>`
+      // B 類：3. 企業信用壓力、4. 銀行隔夜拆款
+      setVal("val-credit", `${fmtSign(m.hyg_ief_vs_60d)}% (5日衝擊 ${m.credit_5d}%)`, m.hyg_ief_vs_60d < 0);
+      renderSubChart("chart-credit", dates, s.hyg_ief_vs_60d, "#fbbf24", 0, true, (idx) =>
+        `<div class="tt-date">📅 ${dates[idx]}</div><div>企業信用偏離季線：${fmtSign(s.hyg_ief_vs_60d[idx])}%</div>`
       );
 
       const sofrText = m.sofr_dff_bps === null ? "讀取中" : `${fmtSign(m.sofr_dff_bps, 1)} bps`;
       setVal("val-sofr", sofrText, m.sofr_dff_bps !== null && m.sofr_dff_bps >= 6);
       renderSubChart("chart-sofr", dates, s.sofr_dff_bps, "#f87171", 6, false, (idx) =>
         `<div class="tt-date">📅 ${dates[idx]}</div><div>SOFR - DFF 利差：${fmtSign(s.sofr_dff_bps[idx], 1)} bps</div>`
+      );
+
+      // C 類：5. 美元淨流動性、6. 10Y-3M 利差、7. WTI 原油
+      const liqText = m.net_liq_20d_b === null ? "讀取中" : `${fmtSign(m.net_liq_20d_b, 1)} B`;
+      setVal("val-liq", liqText, m.net_liq_20d_b !== null && m.net_liq_20d_b < 0);
+      renderSubChart("chart-liq", dates, s.net_liq_20d_b, "#4ade80", 0, true, (idx) =>
+        `<div class="tt-date">📅 ${dates[idx]}</div><div>美元淨流動性4週：${fmtSign(s.net_liq_20d_b[idx], 1)} B</div>`
       );
 
       const t10y3mState = (m.t10y3m !== null && m.t10y3m < 0) ? " (倒掛中)" : " (正常正利差)";
