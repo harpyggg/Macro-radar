@@ -1,5 +1,5 @@
 # ==============================================================================
-# 【目的】Project 2 完全體核心引擎 (含 10Y-3M 公債利差雙備援版)
+# 【目的】Project 2 完全體核心引擎 (含 10Y-3M 雙備援 + H2/A3 獨立訊號分流)
 # 【用途】每日由 GitHub Actions 執行，產出 macro_data.json 與 macro_status.json
 # ==============================================================================
 
@@ -204,7 +204,7 @@ def main():
     start_str = (now_tw - timedelta(days=LOOKBACK_DAYS)).strftime("%Y-%m-%d")
     print(f"[{now_tw.strftime('%Y-%m-%d %H:%M TW')}] 開始更新 Project 2 完全體數據 (起點: {start_str})...")
 
-    # 1. Yahoo Finance 市場數據（含 ^IRX 作為 3個月國庫券備援）
+    # 1. Yahoo Finance 市場數據
     sox = fetch_yf_close("^SOX", start_str)
     taiex = fetch_yf_close("^TWII", start_str)
     vix = fetch_yf_close("^VIX", start_str)
@@ -254,7 +254,6 @@ def main():
     df["HYG_IEF"] = (hyg / ief).reindex(us_days, method="ffill")
     df["WTI"] = wti.reindex(us_days, method="ffill")
 
-    # 10Y-3M 利差：FRED 優先，無回應則用 ^TNX - ^IRX 無縫備援
     if not t10y3m_fred.empty:
         df["T10Y3M"] = t10y3m_fred.reindex(us_days, method="ffill")
         print("  ✔ 10Y-3M 利差使用 FRED T10Y3M")
@@ -335,12 +334,14 @@ def main():
         (df["SCISSOR_10D"] >= 5.0)
     )
 
-    # 7. 擷取近 2 年視窗
+    # 7. 擷取近 2 年視窗並分流 H2 / A3
     view = df.iloc[-DISPLAY_DAYS:].copy()
     view["SOX_NORM_PCT"] = (view["SOX"] / view["SOX"].iloc[0] - 1.0) * 100.0
     view["TW_NORM_PCT"] = (view["TAIEX"] / view["TAIEX"].iloc[0] - 1.0) * 100.0
 
     red_dates = collect_cooldown_dates(view.index, view["IS_RED_ANY"], cooldown=20)
+    h2_only_dates = collect_cooldown_dates(view.index, view["IS_H2_RAW"], cooldown=20)
+    a3_dates = collect_cooldown_dates(view.index, view["IS_A3_RAW"] & (~view["IS_H2_RAW"]), cooldown=20)
     c3_dates = collect_cooldown_dates(view.index, view["IS_C3_RAW"], cooldown=20)
 
     latest = view.iloc[-1]
@@ -351,12 +352,13 @@ def main():
     is_y1_today = bool(latest["IS_Y1"])
     is_c3_today = bool(latest["IS_C3_RAW"])
 
+    red_subtype = None
     if is_h2_today:
-        level, label_tw = "RED", "🔴 H2 紅燈狙擊"
-        action_tw = "月選 Buy Put 視窗開啟！請至兩層作戰室確認籌碼"
+        level, red_subtype, label_tw = "RED", "H2", "🔴 H2 紅燈狙擊"
+        action_tw = "月選 Buy Put 視窗開啟！請點右上角進入「月選兩層作戰室」"
     elif is_a3_today:
-        level, label_tw = "RED", "🔴 A3 過熱熄火"
-        action_tw = "費半急飆後熄火＋總經偏緊，提防補跌！請至作戰室確認 Put"
+        level, red_subtype, label_tw = "RED", "A3", "🟠 A3 過熱熄火"
+        action_tw = "費半急飆後熄火＋總經偏緊，提防補跌！請至月選作戰室確認 Put"
     elif is_y1_today:
         level, label_tw = "YELLOW", "🟡 Y1 黃燈警戒"
         action_tw = "費半弱於季線＋總經偏緊，建議現貨減碼轉現金"
@@ -397,6 +399,7 @@ def main():
         "updated_tw": now_tw.strftime("%Y-%m-%d %H:%M"),
         "us_close_date": latest_us_date,
         "level": level,
+        "red_subtype": red_subtype,
         "label_tw": label_tw,
         "action_tw": action_tw,
         "crisis_note": crisis_note,
@@ -436,7 +439,9 @@ def main():
         "status": status_payload,
         "dates": [d.strftime("%Y-%m-%d") for d in view.index],
         "y1_flags": [bool(x) for x in view["IS_Y1"]],
-        "h2_trigger_dates": red_dates,
+        "h2_trigger_dates": red_dates,       # 保留向下相容
+        "h2_only_dates": h2_only_dates,      # 純 H2 紅燈
+        "a3_trigger_dates": a3_dates,        # 純 A3 過熱熄火
         "c3_trigger_dates": c3_dates,
         "series": {
             "sox_raw": to_json_list(view["SOX"], 1),
@@ -459,9 +464,9 @@ def main():
         json.dump(status_payload, f, ensure_ascii=False, indent=2, allow_nan=False)
 
     with open("macro_data.json", "w", encoding="utf-8") as f:
-        json.dump(data_payload, f, ensure_ascii=False, allow_nan=False)
+        json.dump(data_payload, f, ensure_ascii=False, indent=2, allow_nan=False)
 
-    print(f"✔ 更新完成！美股基準日: {latest_us_date} | 燈號: {label_tw} | 10Y-3M={latest['T10Y3M']:.2f}%")
+    print(f"✔ 更新完成！美股基準日: {latest_us_date} | 燈號: {label_tw} | H2={len(h2_only_dates)}次 | A3={len(a3_dates)}次")
 
 
 if __name__ == "__main__":
