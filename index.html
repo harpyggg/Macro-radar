@@ -13,6 +13,7 @@
       --text-main: #f3f4f6;
       --text-sub: #9ca3af;
       --green: #22c55e;
+      --cyan: #06b6d4;
       --yellow: #facc15;
       --red: #ef4444;
     }
@@ -27,7 +28,7 @@
     }
     .container { max-width: 1520px; margin: 0 auto; }
 
-    /* 第一層主圖外框：依總經燈號自動變色 */
+    /* 第一層主圖外框：依四種總經燈號自動變色 */
     .main-frame {
       background: var(--bg-card);
       border: 3px solid var(--green);
@@ -38,6 +39,7 @@
       transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
     .main-frame.level-GREEN { border-color: var(--green); box-shadow: 0 0 18px rgba(34, 197, 94, 0.18); }
+    .main-frame.level-BULL_C3 { border-color: var(--cyan); box-shadow: 0 0 26px rgba(6, 182, 212, 0.34); }
     .main-frame.level-YELLOW { border-color: var(--yellow); box-shadow: 0 0 24px rgba(250, 204, 21, 0.28); }
     .main-frame.level-RED { border-color: var(--red); box-shadow: 0 0 28px rgba(239, 68, 68, 0.38); }
 
@@ -61,6 +63,7 @@
       background: rgba(255, 255, 255, 0.05);
     }
     .level-GREEN .status-pill { color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.5); }
+    .level-BULL_C3 .status-pill { color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.65); }
     .level-YELLOW .status-pill { color: #fde047; border: 1px solid rgba(250, 204, 21, 0.6); }
     .level-RED .status-pill { color: #f87171; border: 1px solid rgba(239, 68, 68, 0.7); }
 
@@ -107,7 +110,7 @@
     .pipe-plot { width: 100%; height: 235px; }
     .footer-note { margin-top: 20px; text-align: center; font-size: 14px; color: var(--text-sub); }
 
-    /* 方案 A：強制鎖定滑鼠左側的高對比白底黑粗字懸停提示框 */
+    /* 強制鎖定滑鼠左側的高對比白底黑粗字懸停提示框 */
     #customTooltip {
       position: fixed;
       z-index: 9999;
@@ -154,7 +157,7 @@
       </div>
       <div class="crisis-bar">
         <div id="crisisNote">系統性風險體檢：--</div>
-        <div id="sniperNote">H2 近期紅燈紀錄：--</div>
+        <div id="sniperNote">近期訊號紀錄：--</div>
       </div>
       <div id="main-chart"></div>
     </section>
@@ -210,7 +213,7 @@
     </section>
 
     <div class="footer-note">
-      Project 2 宏觀總經雷達（Y1 20年防禦黃燈 × H2 20年狙擊紅燈）｜ 每日台灣清晨 06:42 自動更新
+      Project 2 宏觀總經雷達（Y1 黃燈 × H2/A3 紅燈狙擊 × C3 多頭追擊）｜ 每日台灣清晨 06:42 自動更新
     </div>
   </div>
 
@@ -240,7 +243,6 @@
     function positionTooltipLeft(mx, my) {
       const boxW = tipEl.offsetWidth || 260;
       const boxH = tipEl.offsetHeight || 95;
-      // 嚴格鎖定在滑鼠游標左側 20px，絕不跳去右邊遮擋未來走勢
       let left = mx - boxW - 20;
       if (left < 8) left = 8;
       let top = my - boxH / 2;
@@ -336,15 +338,20 @@
         `美股基準日：${st.us_close_date} ｜ 台灣更新：${st.updated_tw} ｜ 狀態：${st.active_pipes.join("、")}`;
       document.getElementById("crisisNote").textContent = st.crisis_note;
 
-      const sniperTxt = st.last_red_date
-        ? `最近一次 H2 紅燈：${st.last_red_date}（距今 ${st.days_since_red} 個美股交易日）`
-        : "近兩年內未觸發 H2 紅燈";
-      document.getElementById("sniperNote").textContent = sniperTxt;
+      const redTxt = st.last_red_date ? `🔴 紅燈：${st.last_red_date} (${st.days_since_red}日前)` : "🔴 近兩年無紅燈";
+      const c3Txt = st.last_c3_date ? `🚀 C3追多：${st.last_c3_date} (${st.days_since_c3}日前)` : "🚀 近兩年無C3";
+      document.getElementById("sniperNote").textContent = `${redTxt} ｜ ${c3Txt}`;
 
       const dates = data.dates;
       const s = data.series;
+      const dateIdxMap = new Map(dates.map((d, i) => [d, i]));
 
-      // 主圖：隱藏內建黑框 (hoverinfo: "none")，改由左側高對比提示框顯示「實際點位 + 漲跌%」
+      const c3Dates = data.c3_trigger_dates || [];
+      const c3Y = c3Dates.map(d => {
+        const i = dateIdxMap.get(d);
+        return i !== undefined ? s.tw_norm_pct[i] : null;
+      });
+
       const mainTraces = [
         {
           x: dates, y: s.sox_norm_pct, name: "費城半導體 SOX (%)",
@@ -355,11 +362,17 @@
           x: dates, y: s.tw_norm_pct, name: "台股加權 TAIEX (%)",
           type: "scatter", mode: "lines", hoverinfo: "none",
           line: { color: "#C084FC", width: 2.5 }
+        },
+        {
+          x: c3Dates, y: c3Y, name: "C3 費半追多訊號 (78%勝率)",
+          type: "scatter", mode: "markers", hoverinfo: "none",
+          marker: { symbol: "triangle-up", size: 13, color: "#22d3ee", line: { color: "#0f172a", width: 1.5 } }
         }
       ];
 
       const mainShapes = buildY1Shapes(dates, data.y1_flags);
       const redSet = new Set(data.h2_trigger_dates || []);
+      const c3Set = new Set(c3Dates);
       for (const rDate of data.h2_trigger_dates) {
         mainShapes.push({
           type: "line", xref: "x", yref: "paper",
@@ -379,7 +392,7 @@
       Plotly.newPlot("main-chart", mainTraces, mainLayout, PLOT_CFG).then(() => {
         attachLeftTooltip("main-chart", (idx) => {
           const dt = dates[idx];
-          const badge = redSet.has(dt) ? " 🔴H2紅燈" : (data.y1_flags[idx] ? " 🟡Y1黃燈" : "");
+          const badge = redSet.has(dt) ? " 🔴紅燈狙擊" : (c3Set.has(dt) ? " 🚀C3追多" : (data.y1_flags[idx] ? " 🟡Y1黃燈" : ""));
           return `
             <div class="tt-date">📅 ${dt}${badge}</div>
             <div class="tt-row"><span class="tt-dot" style="background:#ca8a04"></span>費半：${fmtNum(s.sox_raw[idx], 1)} 點 (${fmtSign(s.sox_norm_pct[idx], 1)}%)</div>
