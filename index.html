@@ -28,13 +28,13 @@
     }
     .container { max-width: 1520px; margin: 0 auto; }
 
-    /* 第一層主圖外框：依四種總經燈號自動變色 */
+    /* 第一層主圖外框：3px框線 + 20px內距 = 總左側位移 23px */
     .main-frame {
       background: var(--bg-card);
       border: 3px solid var(--green);
       border-radius: 12px;
       padding: 16px 20px 12px;
-      margin-bottom: 22px;
+      margin-bottom: 16px;
       box-shadow: 0 0 24px rgba(0, 0, 0, 0.45);
       transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
@@ -80,34 +80,30 @@
       color: #cbd5e1;
     }
 
-    #main-chart { width: 100%; height: 450px; }
+    #main-chart { width: 100%; height: 430px; }
 
-    /* 第二層：寬敞 2 欄 × 3 列水管小圖 */
-    .grid-2x3 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
+    /* 第二層：全寬單欄堆疊，確保每張圖與主圖日期 100% 垂直對齊 */
+    .stack-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
-    @media (max-width: 960px) {
-      .grid-2x3 { grid-template-columns: 1fr; }
-      .meta-group { text-align: left; }
-    }
+    /* 1px框線 + 22px左右內距 = 總左側位移 23px，與主圖內畫布寬度 0 誤差對齊 */
     .pipe-card {
       background: var(--bg-card);
       border: 1px solid var(--border-muted);
       border-radius: 10px;
-      padding: 12px 14px 8px;
+      padding: 10px 22px 6px;
     }
     .pipe-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 4px;
-      padding: 0 4px;
+      margin-bottom: 2px;
     }
     .pipe-title { font-size: 17px; font-weight: 700; color: #f8fafc; }
     .pipe-val { font-size: 18px; font-weight: 800; }
-    .pipe-plot { width: 100%; height: 235px; }
+    .pipe-plot { width: 100%; height: 195px; }
     .footer-note { margin-top: 20px; text-align: center; font-size: 14px; color: var(--text-sub); }
 
     /* 強制鎖定滑鼠左側的高對比白底黑粗字懸停提示框 */
@@ -144,6 +140,7 @@
   <div id="customTooltip"></div>
 
   <div class="container">
+    <!-- 第一層：主圖 -->
     <section id="mainFrame" class="main-frame level-GREEN">
       <div class="top-bar">
         <div class="title-group">
@@ -162,10 +159,11 @@
       <div id="main-chart"></div>
     </section>
 
-    <section class="grid-2x3">
+    <!-- 第二層：7 張全寬單欄指標圖（與主圖日期 100% 垂直對齊） -->
+    <section class="stack-col">
       <div class="pipe-card">
         <div class="pipe-header">
-          <span class="pipe-title">1. 企業信用壓力（HYG/IEF 偏離季線 %）</span>
+          <span class="pipe-title">1. 企業信用壓力（HYG/IEF 偏離季線 %，&lt; 0 偏弱）</span>
           <span id="val-credit" class="pipe-val">--</span>
         </div>
         <div id="chart-credit" class="pipe-plot"></div>
@@ -173,7 +171,7 @@
 
       <div class="pipe-card">
         <div class="pipe-header">
-          <span class="pipe-title">2. 日圓 5 日急升速度（≤ -1.8% 警戒）</span>
+          <span class="pipe-title">2. 日圓 5 日急升速度（≤ -1.8% 套息平倉警戒）</span>
           <span id="val-jpy" class="pipe-val">--</span>
         </div>
         <div id="chart-jpy" class="pipe-plot"></div>
@@ -181,7 +179,7 @@
 
       <div class="pipe-card">
         <div class="pipe-header">
-          <span class="pipe-title">3. 美債 10Y 殖利率 10 日跳升（≥ +25bp 警戒）</span>
+          <span class="pipe-title">3. 美債 10Y 殖利率 10 日跳升（≥ +25bp 殺估值警戒）</span>
           <span id="val-us10y" class="pipe-val">--</span>
         </div>
         <div id="chart-us10y" class="pipe-plot"></div>
@@ -197,7 +195,7 @@
 
       <div class="pipe-card">
         <div class="pipe-header">
-          <span class="pipe-title">5. 銀行隔夜拆款壓力（SOFR - DFF 基點 bps）</span>
+          <span class="pipe-title">5. 銀行隔夜拆款壓力（SOFR - DFF 基點 bps，≥ +6bp 緊繃）</span>
           <span id="val-sofr" class="pipe-val">--</span>
         </div>
         <div id="chart-sofr" class="pipe-plot"></div>
@@ -205,7 +203,15 @@
 
       <div class="pipe-card">
         <div class="pipe-header">
-          <span class="pipe-title">6. WTI 原油價格走勢（CL=F 景氣與通膨溫度計）</span>
+          <span class="pipe-title">6. 10Y - 3M 公債利差（銀行以短支長模型，&lt; 0 倒掛／剛翻正警戒）</span>
+          <span id="val-t10y3m" class="pipe-val">--</span>
+        </div>
+        <div id="chart-t10y3m" class="pipe-plot"></div>
+      </div>
+
+      <div class="pipe-card">
+        <div class="pipe-header">
+          <span class="pipe-title">7. WTI 原油價格走勢（CL=F 實體景氣與通膨溫度計）</span>
           <span id="val-oil" class="pipe-val">--</span>
         </div>
         <div id="chart-oil" class="pipe-plot"></div>
@@ -213,24 +219,36 @@
     </section>
 
     <div class="footer-note">
-      Project 2 宏觀總經雷達（Y1 黃燈 × H2/A3 紅燈狙擊 × C3 多頭追擊）｜ 每日台灣清晨 06:42 自動更新
+      Project 2 宏觀總經雷達（全寬垂直日期對齊版：Y1 黃燈 × H2/A3 紅燈 × C3 多頭追擊）｜ 每日台灣清晨 06:42 自動更新
     </div>
   </div>
 
   <script>
     const PLOT_CFG = { responsive: true, displayModeBar: false };
-    const BASE_LAYOUT = {
-      paper_bgcolor: "rgba(0,0,0,0)",
-      plot_bgcolor: "#0f172a",
-      font: { color: "#cbd5e1", size: 13 },
-      xaxis: {
-        gridcolor: "#1e293b", showgrid: true, zeroline: false,
-        showspikes: true, spikemode: "across", spikethickness: 1.4, spikecolor: "#94a3b8", spikedash: "dot"
-      },
-      yaxis: { gridcolor: "#1e293b", showgrid: true, zeroline: false },
-      hovermode: "x",
-      margin: { l: 55, r: 22, t: 14, b: 36 }
-    };
+    let SHARED_X_RANGE = null;
+
+    // 強制關閉 automargin 並鎖定相同 l:68 / r:24 邊距，確保 8 張圖 X 軸時間線像素級垂直對齊
+    function makeLayout(extra = {}) {
+      return {
+        paper_bgcolor: "rgba(0,0,0,0)",
+        plot_bgcolor: "#0f172a",
+        font: { color: "#cbd5e1", size: 13 },
+        xaxis: {
+          gridcolor: "#1e293b", showgrid: true, zeroline: false,
+          range: SHARED_X_RANGE,
+          showspikes: true, spikemode: "across", spikethickness: 1.4, spikecolor: "#94a3b8", spikedash: "dot"
+        },
+        yaxis: {
+          gridcolor: "#1e293b", showgrid: true, zeroline: false,
+          automargin: false,
+          ...(extra.yaxis || {})
+        },
+        hovermode: "x",
+        margin: { l: 68, r: 24, t: extra.t ?? 10, b: extra.b ?? 28 },
+        shapes: extra.shapes || [],
+        legend: extra.legend
+      };
+    }
 
     const tipEl = document.getElementById("customTooltip");
     let lastMouseX = 400, lastMouseY = 300;
@@ -298,7 +316,7 @@
       const trace = {
         x: dates, y: values, type: "scatter", mode: "lines",
         hoverinfo: "none",
-        line: { color: color, width: 2.1 },
+        line: { color: color, width: 2.0 },
         fill: fillZero ? "tozeroy" : "none",
         fillcolor: fillZero ? "rgba(56, 189, 248, 0.08)" : undefined
       };
@@ -310,12 +328,7 @@
           line: { color: "#ef4444", width: 1.3, dash: "dash" }
         });
       }
-      const layout = {
-        ...BASE_LAYOUT,
-        margin: { l: 52, r: 16, t: 8, b: 30 },
-        shapes: shapes
-      };
-      Plotly.newPlot(divId, [trace], layout, PLOT_CFG).then(() => {
+      Plotly.newPlot(divId, [trace], makeLayout({ shapes }), PLOT_CFG).then(() => {
         attachLeftTooltip(divId, htmlBuilder);
       });
     }
@@ -328,6 +341,9 @@
       const data = await resp.json();
       const st = data.status;
       const m = st.metrics;
+
+      const dates = data.dates;
+      SHARED_X_RANGE = [dates[0], dates[dates.length - 1]];
 
       const frame = document.getElementById("mainFrame");
       frame.className = "main-frame level-" + st.level;
@@ -342,7 +358,6 @@
       const c3Txt = st.last_c3_date ? `🚀 C3追多：${st.last_c3_date} (${st.days_since_c3}日前)` : "🚀 近兩年無C3";
       document.getElementById("sniperNote").textContent = `${redTxt} ｜ ${c3Txt}`;
 
-      const dates = data.dates;
       const s = data.series;
       const dateIdxMap = new Map(dates.map((d, i) => [d, i]));
 
@@ -381,13 +396,12 @@
         });
       }
 
-      const mainLayout = {
-        ...BASE_LAYOUT,
-        margin: { l: 58, r: 24, t: 18, b: 36 },
-        legend: { orientation: "h", x: 0.01, y: 1.08, font: { size: 15 } },
-        yaxis: { ...BASE_LAYOUT.yaxis, ticksuffix: "%" },
+      const mainLayout = makeLayout({
+        t: 18, b: 34,
+        legend: { orientation: "h", x: 0.01, y: 1.09, font: { size: 15 } },
+        yaxis: { ticksuffix: "%" },
         shapes: mainShapes
-      };
+      });
 
       Plotly.newPlot("main-chart", mainTraces, mainLayout, PLOT_CFG).then(() => {
         attachLeftTooltip("main-chart", (idx) => {
@@ -432,6 +446,12 @@
       setVal("val-sofr", sofrText, m.sofr_dff_bps !== null && m.sofr_dff_bps >= 6);
       renderSubChart("chart-sofr", dates, s.sofr_dff_bps, "#f87171", 6, false, (idx) =>
         `<div class="tt-date">📅 ${dates[idx]}</div><div>SOFR - DFF 利差：${fmtSign(s.sofr_dff_bps[idx], 1)} bps</div>`
+      );
+
+      const t10y3mState = (m.t10y3m !== null && m.t10y3m < 0) ? " (倒掛中)" : " (正常正利差)";
+      setVal("val-t10y3m", `${fmtSign(m.t10y3m)}%${t10y3mState}`, m.t10y3m !== null && m.t10y3m < 0);
+      renderSubChart("chart-t10y3m", dates, s.t10y3m, "#2dd4bf", 0, true, (idx) =>
+        `<div class="tt-date">📅 ${dates[idx]}</div><div>10Y - 3M 利差：${fmtSign(s.t10y3m[idx])}%</div>`
       );
 
       setVal("val-oil", `$${m.wti_oil}`, false);
