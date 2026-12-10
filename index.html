@@ -25,10 +25,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
       line-height: 1.5;
     }
-    .container {
-      max-width: 1520px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1520px; margin: 0 auto; }
 
     /* 第一層主圖外框：依總經燈號自動變色 */
     .main-frame {
@@ -40,20 +37,10 @@
       box-shadow: 0 0 24px rgba(0, 0, 0, 0.45);
       transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
-    .main-frame.level-GREEN {
-      border-color: var(--green);
-      box-shadow: 0 0 18px rgba(34, 197, 94, 0.18);
-    }
-    .main-frame.level-YELLOW {
-      border-color: var(--yellow);
-      box-shadow: 0 0 24px rgba(250, 204, 21, 0.28);
-    }
-    .main-frame.level-RED {
-      border-color: var(--red);
-      box-shadow: 0 0 28px rgba(239, 68, 68, 0.38);
-    }
+    .main-frame.level-GREEN { border-color: var(--green); box-shadow: 0 0 18px rgba(34, 197, 94, 0.18); }
+    .main-frame.level-YELLOW { border-color: var(--yellow); box-shadow: 0 0 24px rgba(250, 204, 21, 0.28); }
+    .main-frame.level-RED { border-color: var(--red); box-shadow: 0 0 28px rgba(239, 68, 68, 0.38); }
 
-    /* 主圖上方極簡資訊列 */
     .top-bar {
       display: flex;
       flex-wrap: wrap;
@@ -64,12 +51,7 @@
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border-muted);
     }
-    .title-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-    }
+    .title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
     .status-pill {
       font-size: 20px;
       font-weight: 800;
@@ -82,21 +64,9 @@
     .level-YELLOW .status-pill { color: #fde047; border: 1px solid rgba(250, 204, 21, 0.6); }
     .level-RED .status-pill { color: #f87171; border: 1px solid rgba(239, 68, 68, 0.7); }
 
-    .action-text {
-      font-size: 18px;
-      font-weight: 600;
-      color: #e5e7eb;
-    }
-    .meta-group {
-      text-align: right;
-      font-size: 15px;
-      color: var(--text-sub);
-    }
-    .meta-highlight {
-      color: #e2e8f0;
-      font-weight: 600;
-      font-size: 16px;
-    }
+    .action-text { font-size: 18px; font-weight: 600; color: #e5e7eb; }
+    .meta-group { text-align: right; font-size: 15px; color: var(--text-sub); }
+    .meta-highlight { color: #e2e8f0; font-weight: 600; font-size: 16px; }
     .crisis-bar {
       display: flex;
       flex-wrap: wrap;
@@ -107,12 +77,9 @@
       color: #cbd5e1;
     }
 
-    #main-chart {
-      width: 100%;
-      height: 450px;
-    }
+    #main-chart { width: 100%; height: 450px; }
 
-    /* 第二層：寬敞 2 欄 × 3 列水管小圖網格 */
+    /* 第二層：寬敞 2 欄 × 3 列水管小圖 */
     .grid-2x3 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -135,30 +102,45 @@
       margin-bottom: 4px;
       padding: 0 4px;
     }
-    .pipe-title {
-      font-size: 17px;
+    .pipe-title { font-size: 17px; font-weight: 700; color: #f8fafc; }
+    .pipe-val { font-size: 18px; font-weight: 800; }
+    .pipe-plot { width: 100%; height: 235px; }
+    .footer-note { margin-top: 20px; text-align: center; font-size: 14px; color: var(--text-sub); }
+
+    /* 方案 A：強制鎖定滑鼠左側的高對比白底黑粗字懸停提示框 */
+    #customTooltip {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      display: none;
+      background: #f8fafc;
+      color: #0f172a;
+      border: 2px solid #475569;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 15px;
       font-weight: 700;
-      color: #f8fafc;
+      line-height: 1.55;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+      min-width: 245px;
+      white-space: nowrap;
     }
-    .pipe-val {
-      font-size: 18px;
+    .tt-date {
+      font-size: 15px;
       font-weight: 800;
+      color: #1e293b;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 4px;
+      margin-bottom: 5px;
     }
-    .pipe-plot {
-      width: 100%;
-      height: 235px;
-    }
-    .footer-note {
-      margin-top: 20px;
-      text-align: center;
-      font-size: 14px;
-      color: var(--text-sub);
-    }
+    .tt-row { display: flex; align-items: center; gap: 7px; }
+    .tt-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
   </style>
 </head>
 <body>
+  <div id="customTooltip"></div>
+
   <div class="container">
-    <!-- 第一層：主圖（外框依綠/黃/紅燈變色） -->
     <section id="mainFrame" class="main-frame level-GREEN">
       <div class="top-bar">
         <div class="title-group">
@@ -177,7 +159,6 @@
       <div id="main-chart"></div>
     </section>
 
-    <!-- 第二層：2 欄 × 3 列（6 條總經與景氣水管） -->
     <section class="grid-2x3">
       <div class="pipe-card">
         <div class="pipe-header">
@@ -205,7 +186,7 @@
 
       <div class="pipe-card">
         <div class="pipe-header">
-          <span class="pipe-title">4. 美元淨流動性 4 週變化（十億美元，< 0 抽水）</span>
+          <span class="pipe-title">4. 美元淨流動性 4 週變化（十億美元，&lt; 0 抽水）</span>
           <span id="val-liq" class="pipe-val">--</span>
         </div>
         <div id="chart-liq" class="pipe-plot"></div>
@@ -239,11 +220,52 @@
       paper_bgcolor: "rgba(0,0,0,0)",
       plot_bgcolor: "#0f172a",
       font: { color: "#cbd5e1", size: 13 },
-      xaxis: { gridcolor: "#1e293b", showgrid: true, zeroline: false },
+      xaxis: {
+        gridcolor: "#1e293b", showgrid: true, zeroline: false,
+        showspikes: true, spikemode: "across", spikethickness: 1.4, spikecolor: "#94a3b8", spikedash: "dot"
+      },
       yaxis: { gridcolor: "#1e293b", showgrid: true, zeroline: false },
-      hovermode: "x unified",
+      hovermode: "x",
       margin: { l: 55, r: 22, t: 14, b: 36 }
     };
+
+    const tipEl = document.getElementById("customTooltip");
+    let lastMouseX = 400, lastMouseY = 300;
+    document.addEventListener("mousemove", (e) => {
+      lastMouseX = e.clientX;
+      lastMouseY = e.clientY;
+      if (tipEl.style.display === "block") positionTooltipLeft(lastMouseX, lastMouseY);
+    });
+
+    function positionTooltipLeft(mx, my) {
+      const boxW = tipEl.offsetWidth || 260;
+      const boxH = tipEl.offsetHeight || 95;
+      // 嚴格鎖定在滑鼠游標左側 20px，絕不跳去右邊遮擋未來走勢
+      let left = mx - boxW - 20;
+      if (left < 8) left = 8;
+      let top = my - boxH / 2;
+      if (top < 8) top = 8;
+      if (top + boxH > window.innerHeight - 8) top = window.innerHeight - boxH - 8;
+      tipEl.style.left = left + "px";
+      tipEl.style.top = top + "px";
+    }
+
+    function attachLeftTooltip(divId, htmlBuilder) {
+      const el = document.getElementById(divId);
+      el.on("plotly_hover", (ev) => {
+        if (!ev || !ev.points || !ev.points.length) return;
+        const idx = ev.points[0].pointIndex;
+        const html = htmlBuilder(idx);
+        if (!html) return;
+        tipEl.innerHTML = html;
+        tipEl.style.display = "block";
+        const mx = ev.event ? ev.event.clientX : lastMouseX;
+        const my = ev.event ? ev.event.clientY : lastMouseY;
+        positionTooltipLeft(mx, my);
+      });
+      el.on("plotly_unhover", () => { tipEl.style.display = "none"; });
+      el.addEventListener("mouseleave", () => { tipEl.style.display = "none"; });
+    }
 
     function buildY1Shapes(dates, flags) {
       const shapes = [];
@@ -270,9 +292,10 @@
       return shapes;
     }
 
-    function renderSubChart(divId, dates, values, color, refLine, fillZero = false) {
+    function renderSubChart(divId, dates, values, color, refLine, fillZero, htmlBuilder) {
       const trace = {
         x: dates, y: values, type: "scatter", mode: "lines",
+        hoverinfo: "none",
         line: { color: color, width: 2.1 },
         fill: fillZero ? "tozeroy" : "none",
         fillcolor: fillZero ? "rgba(56, 189, 248, 0.08)" : undefined
@@ -290,17 +313,20 @@
         margin: { l: 52, r: 16, t: 8, b: 30 },
         shapes: shapes
       };
-      Plotly.newPlot(divId, [trace], layout, PLOT_CFG);
+      Plotly.newPlot(divId, [trace], layout, PLOT_CFG).then(() => {
+        attachLeftTooltip(divId, htmlBuilder);
+      });
     }
 
+    const fmtNum = (v, d = 1) => (v === null || v === undefined) ? "無數據" : Number(v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const fmtSign = (v, d = 2) => (v === null || v === undefined) ? "無數據" : `${v >= 0 ? "+" : ""}${Number(v).toFixed(d)}`;
+
     async function loadDashboard() {
-      // 加上時間戳參數防止瀏覽器讀到舊快取
       const resp = await fetch("macro_data.json?t=" + Date.now());
       const data = await resp.json();
       const st = data.status;
       const m = st.metrics;
 
-      // 更新外框顏色與狀態文字
       const frame = document.getElementById("mainFrame");
       frame.className = "main-frame level-" + st.level;
       document.getElementById("statusPill").textContent = st.label_tw;
@@ -315,22 +341,25 @@
         : "近兩年內未觸發 H2 紅燈";
       document.getElementById("sniperNote").textContent = sniperTxt;
 
-      // 繪製第一層主圖：費半(鮮黃) vs 台股(紫色) + Y1陰影 + H2紅線
       const dates = data.dates;
       const s = data.series;
 
+      // 主圖：隱藏內建黑框 (hoverinfo: "none")，改由左側高對比提示框顯示「實際點位 + 漲跌%」
       const mainTraces = [
         {
           x: dates, y: s.sox_norm_pct, name: "費城半導體 SOX (%)",
-          type: "scatter", mode: "lines", line: { color: "#FFEE58", width: 2.5 }
+          type: "scatter", mode: "lines", hoverinfo: "none",
+          line: { color: "#FFEE58", width: 2.5 }
         },
         {
           x: dates, y: s.tw_norm_pct, name: "台股加權 TAIEX (%)",
-          type: "scatter", mode: "lines", line: { color: "#C084FC", width: 2.5 }
+          type: "scatter", mode: "lines", hoverinfo: "none",
+          line: { color: "#C084FC", width: 2.5 }
         }
       ];
 
       const mainShapes = buildY1Shapes(dates, data.y1_flags);
+      const redSet = new Set(data.h2_trigger_dates || []);
       for (const rDate of data.h2_trigger_dates) {
         mainShapes.push({
           type: "line", xref: "x", yref: "paper",
@@ -346,32 +375,56 @@
         yaxis: { ...BASE_LAYOUT.yaxis, ticksuffix: "%" },
         shapes: mainShapes
       };
-      Plotly.newPlot("main-chart", mainTraces, mainLayout, PLOT_CFG);
 
-      // 更新第二層 6 格數值與小圖
+      Plotly.newPlot("main-chart", mainTraces, mainLayout, PLOT_CFG).then(() => {
+        attachLeftTooltip("main-chart", (idx) => {
+          const dt = dates[idx];
+          const badge = redSet.has(dt) ? " 🔴H2紅燈" : (data.y1_flags[idx] ? " 🟡Y1黃燈" : "");
+          return `
+            <div class="tt-date">📅 ${dt}${badge}</div>
+            <div class="tt-row"><span class="tt-dot" style="background:#ca8a04"></span>費半：${fmtNum(s.sox_raw[idx], 1)} 點 (${fmtSign(s.sox_norm_pct[idx], 1)}%)</div>
+            <div class="tt-row"><span class="tt-dot" style="background:#7e22ce"></span>台股：${fmtNum(s.tw_raw[idx], 0)} 點 (${fmtSign(s.tw_norm_pct[idx], 1)}%)</div>
+          `;
+        });
+      });
+
       const setVal = (id, text, warn) => {
         const el = document.getElementById(id);
         el.textContent = text;
         el.style.color = warn ? "#f87171" : "#4ade80";
       };
 
-      setVal("val-credit", `${m.hyg_ief_vs_60d >= 0 ? "+" : ""}${m.hyg_ief_vs_60d}% (5日衝擊 ${m.credit_5d}%)`, m.hyg_ief_vs_60d < 0);
-      renderSubChart("chart-credit", dates, s.hyg_ief_vs_60d, "#fbbf24", 0, true);
+      setVal("val-credit", `${fmtSign(m.hyg_ief_vs_60d)}% (5日衝擊 ${m.credit_5d}%)`, m.hyg_ief_vs_60d < 0);
+      renderSubChart("chart-credit", dates, s.hyg_ief_vs_60d, "#fbbf24", 0, true, (idx) =>
+        `<div class="tt-date">📅 ${dates[idx]}</div><div>企業信用偏離季線：${fmtSign(s.hyg_ief_vs_60d[idx])}%</div>`
+      );
 
-      setVal("val-jpy", `${m.usdjpy} (${m.jpy_5d_pct >= 0 ? "+" : ""}${m.jpy_5d_pct}%)`, m.jpy_5d_pct <= -1.8);
-      renderSubChart("chart-jpy", dates, s.jpy_5d_pct, "#38bdf8", -1.8);
+      setVal("val-jpy", `${m.usdjpy} (${fmtSign(m.jpy_5d_pct)}%)`, m.jpy_5d_pct <= -1.8);
+      renderSubChart("chart-jpy", dates, s.jpy_5d_pct, "#38bdf8", -1.8, false, (idx) =>
+        `<div class="tt-date">📅 ${dates[idx]}</div><div>USD/JPY：${fmtNum(s.usdjpy_raw[idx], 2)} (5日 ${fmtSign(s.jpy_5d_pct[idx])}%)</div>`
+      );
 
-      setVal("val-us10y", `${m.us10y}% (10日 ${m.us10y_10d_bps >= 0 ? "+" : ""}${m.us10y_10d_bps}bp)`, m.us10y_10d_bps >= 25);
-      renderSubChart("chart-us10y", dates, s.us10y_10d_bps, "#c084fc", 25);
+      setVal("val-us10y", `${m.us10y}% (10日 ${fmtSign(m.us10y_10d_bps, 1)}bp)`, m.us10y_10d_bps >= 25);
+      renderSubChart("chart-us10y", dates, s.us10y_10d_bps, "#c084fc", 25, false, (idx) =>
+        `<div class="tt-date">📅 ${dates[idx]}</div><div>美債10Y：${fmtNum(s.us10y_raw[idx], 2)}% (10日 ${fmtSign(s.us10y_10d_bps[idx], 1)}bp)</div>`
+      );
 
-      setVal("val-liq", `${m.net_liq_20d_b >= 0 ? "+" : ""}${m.net_liq_20d_b} B`, m.net_liq_20d_b < 0);
-      renderSubChart("chart-liq", dates, s.net_liq_20d_b, "#4ade80", 0, true);
+      const liqText = m.net_liq_20d_b === null ? "讀取中" : `${fmtSign(m.net_liq_20d_b, 1)} B`;
+      setVal("val-liq", liqText, m.net_liq_20d_b !== null && m.net_liq_20d_b < 0);
+      renderSubChart("chart-liq", dates, s.net_liq_20d_b, "#4ade80", 0, true, (idx) =>
+        `<div class="tt-date">📅 ${dates[idx]}</div><div>美元淨流動性4週：${fmtSign(s.net_liq_20d_b[idx], 1)} B</div>`
+      );
 
-      setVal("val-sofr", `${m.sofr_dff_bps >= 0 ? "+" : ""}${m.sofr_dff_bps} bps`, m.sofr_dff_bps >= 6);
-      renderSubChart("chart-sofr", dates, s.sofr_dff_bps, "#f87171", 6);
+      const sofrText = m.sofr_dff_bps === null ? "讀取中" : `${fmtSign(m.sofr_dff_bps, 1)} bps`;
+      setVal("val-sofr", sofrText, m.sofr_dff_bps !== null && m.sofr_dff_bps >= 6);
+      renderSubChart("chart-sofr", dates, s.sofr_dff_bps, "#f87171", 6, false, (idx) =>
+        `<div class="tt-date">📅 ${dates[idx]}</div><div>SOFR - DFF 利差：${fmtSign(s.sofr_dff_bps[idx], 1)} bps</div>`
+      );
 
       setVal("val-oil", `$${m.wti_oil}`, false);
-      renderSubChart("chart-oil", dates, s.wti_oil, "#fb923c", null);
+      renderSubChart("chart-oil", dates, s.wti_oil, "#fb923c", null, false, (idx) =>
+        `<div class="tt-date">📅 ${dates[idx]}</div><div>WTI 原油：$${fmtNum(s.wti_oil[idx], 2)}</div>`
+      );
     }
 
     loadDashboard().catch(err => {
