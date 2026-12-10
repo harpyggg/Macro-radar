@@ -1,6 +1,6 @@
 # ==============================================================================
-# 【目的】Project 2 完全體核心引擎：Y1 黃燈 + H2/A3 紅燈狙擊 + C3 多方追擊(78%勝率)
-# 【用途】每日由 GitHub Actions 執行，產出 macro_data.json 與 macro_status.json (給 Project 1)
+# 【目的】Project 2 完全體核心引擎 (含 10Y-3M 公債利差雙備援版)
+# 【用途】每日由 GitHub Actions 執行，產出 macro_data.json 與 macro_status.json
 # ==============================================================================
 
 import io
@@ -204,24 +204,26 @@ def main():
     start_str = (now_tw - timedelta(days=LOOKBACK_DAYS)).strftime("%Y-%m-%d")
     print(f"[{now_tw.strftime('%Y-%m-%d %H:%M TW')}] 開始更新 Project 2 完全體數據 (起點: {start_str})...")
 
-    # 1. Yahoo Finance 市場數據
+    # 1. Yahoo Finance 市場數據（含 ^IRX 作為 3個月國庫券備援）
     sox = fetch_yf_close("^SOX", start_str)
     taiex = fetch_yf_close("^TWII", start_str)
     vix = fetch_yf_close("^VIX", start_str)
     usdjpy = fetch_yf_close("JPY=X", start_str)
     us10y_raw = fetch_yf_close("^TNX", start_str)
+    us3m_raw = fetch_yf_close("^IRX", start_str)
     hyg = fetch_yf_close("HYG", start_str)
     ief = fetch_yf_close("IEF", start_str)
     wti = fetch_yf_close("CL=F", start_str)
-    print("  ✔ Yahoo Finance 8 項市場數據完成")
+    print("  ✔ Yahoo Finance 9 項市場數據完成")
 
-    # 2. SOFR & DFF
+    # 2. SOFR & DFF & T10Y3M
     sofr = fetch_fred_series("SOFR", start_str)
     if sofr.empty:
         sofr = fetch_nyfed_rate("secured/sofr", start_str)
     dff = fetch_fred_series("DFF", start_str)
     if dff.empty:
         dff = fetch_nyfed_rate("unsecured/effr", start_str)
+    t10y3m_fred = fetch_fred_series("T10Y3M", start_str)
 
     # 3. 美元淨流動性三水庫
     walcl = fetch_fred_series("WALCL", start_str)
@@ -248,8 +250,17 @@ def main():
     df["VIX"] = vix.reindex(us_days, method="ffill")
     df["USDJPY"] = usdjpy.reindex(us_days, method="ffill")
     df["US10Y"] = (us10y_raw / 10.0 if us10y_raw.median() > 20 else us10y_raw).reindex(us_days, method="ffill")
+    df["US3M"] = (us3m_raw / 10.0 if us3m_raw.median() > 20 else us3m_raw).reindex(us_days, method="ffill")
     df["HYG_IEF"] = (hyg / ief).reindex(us_days, method="ffill")
     df["WTI"] = wti.reindex(us_days, method="ffill")
+
+    # 10Y-3M 利差：FRED 優先，無回應則用 ^TNX - ^IRX 無縫備援
+    if not t10y3m_fred.empty:
+        df["T10Y3M"] = t10y3m_fred.reindex(us_days, method="ffill")
+        print("  ✔ 10Y-3M 利差使用 FRED T10Y3M")
+    else:
+        df["T10Y3M"] = df["US10Y"] - df["US3M"]
+        print("  ✔ 10Y-3M 利差使用 Yahoo Finance (^TNX - ^IRX) 備援")
 
     df["SOFR"] = sofr.reindex(us_days, method="ffill") if not sofr.empty else np.nan
     df["DFF"] = dff.reindex(us_days, method="ffill") if not dff.empty else np.nan
@@ -285,7 +296,7 @@ def main():
     df["TW_10D_PCT"] = (taiex.pct_change(10) * 100.0).reindex(us_days, method="ffill")
     df["SCISSOR_10D"] = df["SOX_10D_PCT"] - df["TW_10D_PCT"]
 
-    # 6. 四大燈號判定 (皆經過 20 年歷史實證)
+    # 6. 四大燈號判定
     net_liq_neg = (df["NET_LIQ_20D_B"] < 0).fillna(False)
     df["IS_Y1"] = (df["SOX_VS_60D"] < 0) & ((df["HYG_IEF_VS_60D"] < 0) | net_liq_neg)
 
@@ -302,7 +313,6 @@ def main():
         (df["VIX"] < 30.0)
     )
 
-    # A3: 過熱陡坡熄火防呆 (40日曾飆>=35% 後 10日急跌<=-7% 且總經偏緊)
     macro_mild_stress = (
         (df["HYG_IEF_VS_60D"] < 0) |
         (df["CREDIT_5D"] >= 1.0) |
@@ -318,8 +328,6 @@ def main():
     )
 
     df["IS_RED_ANY"] = df["IS_H2_RAW"] | df["IS_A3_RAW"]
-
-    # C3: 20年78%勝率多頭追擊 (非Y1黃燈 且 VIX<25 且 費半10日>=+10% 且 領先台股>=+5%)
     df["IS_C3_RAW"] = (
         (~df["IS_Y1"]) &
         (df["VIX"] < 25.0) &
@@ -419,6 +427,7 @@ def main():
             "us10y_10d_bps": safe_round(latest["US10Y_10D_BPS"], 1),
             "net_liq_20d_b": safe_round(latest["NET_LIQ_20D_B"], 1),
             "sofr_dff_bps": safe_round(latest["SOFR_DFF_BPS"], 1),
+            "t10y3m": safe_round(latest["T10Y3M"], 2),
             "wti_oil": safe_round(latest["WTI"], 2),
         },
     }
@@ -441,6 +450,7 @@ def main():
             "us10y_10d_bps": to_json_list(view["US10Y_10D_BPS"], 1),
             "net_liq_20d_b": to_json_list(view["NET_LIQ_20D_B"], 1),
             "sofr_dff_bps": to_json_list(view["SOFR_DFF_BPS"], 1),
+            "t10y3m": to_json_list(view["T10Y3M"], 2),
             "wti_oil": to_json_list(view["WTI"], 2),
         },
     }
@@ -451,7 +461,7 @@ def main():
     with open("macro_data.json", "w", encoding="utf-8") as f:
         json.dump(data_payload, f, ensure_ascii=False, allow_nan=False)
 
-    print(f"✔ 更新完成！美股基準日: {latest_us_date} | 燈號: {label_tw} | 紅燈次數={len(red_dates)} | C3追多次數={len(c3_dates)}")
+    print(f"✔ 更新完成！美股基準日: {latest_us_date} | 燈號: {label_tw} | 10Y-3M={latest['T10Y3M']:.2f}%")
 
 
 if __name__ == "__main__":
