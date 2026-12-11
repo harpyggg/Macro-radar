@@ -1,5 +1,5 @@
 <!-- ===========================================================================
-  【目的】Project 2 Macro-radar 完全體介面（鎖定緊湊雙列 Layout + 全 17px 統一字體 + 訊號觸發高亮反白）
+  【目的】Project 2 Macro-radar 完全體介面（鎖定雙列 17px 排版 + 觸發高亮 + 中央大型總經體檢彈窗）
   【用途】直接覆蓋部署於 harpyggg.github.io/Macro-radar/index.html
 =========================================================================== -->
 <!DOCTYPE html>
@@ -169,10 +169,10 @@
     .metrics-grid-row {
       display: grid;
       grid-template-columns:
-        0.60fr
-        0.72fr
-        0.48fr
-        2.45fr
+        0.62fr
+        0.74fr
+        0.50fr
+        2.35fr
         repeat(4, 1.25fr);
       gap: 6px;
       padding: 10px 0 4px;
@@ -189,7 +189,7 @@
       justify-content: center;
       min-height: 54px;
       min-width: 0;
-      transition: background 0.15s, border-color 0.15s, box-shadow 0.2s;
+      transition: background 0.15s, border-color 0.15s, box-shadow 0.2s, transform 0.12s;
     }
     .grid-card:hover {
       background: var(--bg-cell-hover);
@@ -219,21 +219,37 @@
     .val-warn { color: #fbbf24; }
     .val-neutral { color: #f8fafc; }
 
-    /* 水管與總經警訊整合格 */
-    .pipe-summary-card {
+    /* 格 4：總經流動性體檢按鈕卡片 */
+    .pipe-summary-btn {
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
       border-left: 3px solid var(--yellow);
+      border-color: #3b4f73;
+      background: linear-gradient(135deg, #18233a 0%, #141d31 100%);
     }
+    .pipe-summary-btn:hover {
+      background: linear-gradient(135deg, #21304f 0%, #1b2844 100%);
+      border-color: #60a5fa;
+      box-shadow: 0 0 14px rgba(96, 165, 250, 0.28);
+      transform: translateY(-1px);
+    }
+    .pipe-summary-btn.state-ok    { border-left: 4px solid var(--green); }
+    .pipe-summary-btn.state-weak  { border-left: 4px solid var(--yellow); }
+    .pipe-summary-btn.state-alert { border-left: 4px solid var(--red); }
+
     .pipe-summary-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
       margin-bottom: 2px;
+      width: 100%;
     }
     .pipe-badge {
       font-size: var(--ui-font);
-      font-weight: 700;
-      padding: 0 8px;
+      font-weight: 800;
+      padding: 0 9px;
       border-radius: 6px;
       white-space: nowrap;
       flex-shrink: 0;
@@ -243,19 +259,28 @@
       background: rgba(34, 197, 94, 0.14);
       border: 1px solid rgba(34, 197, 94, 0.4);
     }
+    .pipe-badge.is-weak {
+      color: #fde047;
+      background: rgba(250, 204, 21, 0.15);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+    }
     .pipe-badge.is-alert {
       color: #0f172a;
-      background: #f87171;
-      border: 1px solid #fca5a5;
+      background: #fca5a5;
+      border: 1px solid #ef4444;
       font-weight: 900;
     }
-    .pipe-alert-text {
+    .pipe-cta-text {
       font-size: var(--ui-font);
       font-weight: 600;
-      color: #fde68a;
+      color: #93c5fd;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      width: 100%;
+    }
+    .pipe-summary-btn:hover .pipe-cta-text {
+      color: #bfdbfe;
     }
 
     /* 四大訊號履歷小格（平常乾淨白字，觸發時整格高亮反白） */
@@ -286,7 +311,7 @@
       white-space: nowrap;
     }
 
-    /* ----- 昨日剛觸發（1日前）：柔和邊框與色字提醒 ----- */
+    /* 昨日剛觸發（1日前） */
     .signal-card.is-recent-1d.sig-red { border: 1.5px solid #ef4444; background: rgba(239, 68, 68, 0.12); }
     .signal-card.is-recent-1d.sig-s3  { border: 1.5px solid #e879f9; background: rgba(232, 121, 249, 0.12); }
     .signal-card.is-recent-1d.sig-c3  { border: 1.5px solid #22d3ee; background: rgba(34, 211, 238, 0.12); }
@@ -297,7 +322,7 @@
     .signal-card.is-recent-1d.sig-c3  .sig-ago { color: #a5f3fc; font-weight: 800; }
     .signal-card.is-recent-1d.sig-b1  .sig-ago { color: #a7f3d0; font-weight: 800; }
 
-    /* ----- 今日觸發（0日前）：整格發光高亮 ＋ 反白實心標籤 ----- */
+    /* 今日觸發（0日前）：整格發光高亮 ＋ 反白實心標籤 */
     .signal-card.is-today.sig-red {
       border: 2px solid #f87171;
       background: linear-gradient(135deg, rgba(239, 68, 68, 0.34), rgba(153, 27, 27, 0.45));
@@ -318,7 +343,6 @@
       background: linear-gradient(135deg, rgba(52, 211, 153, 0.34), rgba(6, 95, 70, 0.48));
       box-shadow: 0 0 18px rgba(52, 211, 153, 0.45);
     }
-
     .signal-card.is-today .sig-ago.today-pill {
       padding: 0 7px;
       border-radius: 6px;
@@ -330,7 +354,6 @@
     .signal-card.is-today.sig-c3  .sig-ago.today-pill { background: #67e8f9; }
     .signal-card.is-today.sig-b1  .sig-ago.today-pill { background: #6ee7b7; }
 
-    /* 僅在極窄螢幕或手機版才折行，桌機與 24 吋螢幕一律維持兩列單行 */
     @media (max-width: 1220px) {
       .top-bar { flex-wrap: wrap; }
       .title-group { flex-wrap: wrap; }
@@ -338,7 +361,7 @@
       .metrics-grid-row {
         grid-template-columns: repeat(4, 1fr);
       }
-      .pipe-summary-card {
+      .pipe-summary-btn {
         grid-column: span 4;
       }
     }
@@ -369,6 +392,11 @@
       border: 1px solid var(--border-muted);
       border-radius: 10px;
       padding: 10px 22px 6px;
+      transition: box-shadow 0.3s, border-color 0.3s;
+    }
+    .pipe-card.card-flash {
+      border-color: #38bdf8;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.55);
     }
     .pipe-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
     .pipe-title { font-size: 17px; font-weight: 700; color: #f8fafc; }
@@ -376,6 +404,7 @@
     .pipe-plot { width: 100%; height: 195px; }
     .footer-note { margin-top: 20px; text-align: center; font-size: 15px; color: #94a3b8; }
 
+    /* ========== 左側抽屜：實戰手冊 ========== */
     .drawer-overlay {
       position: fixed;
       inset: 0;
@@ -455,6 +484,165 @@
       border-radius: 8px;
       padding: 10px 14px;
       margin-top: 8px;
+    }
+
+    /* ========== 螢幕正中央：大型總經流動性體檢彈跳視窗（17px+ 舒適大字體） ========== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(3px);
+      z-index: 9600;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .diag-modal {
+      width: 1020px;
+      max-width: 95vw;
+      max-height: 88vh;
+      background: #0f172a;
+      border: 2px solid #3b4f73;
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .diag-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 22px;
+      background: #131f38;
+      border-bottom: 1px solid #263552;
+    }
+    .diag-modal-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .diag-modal-close {
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: #f8fafc;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .diag-modal-close:hover { background: #334155; border-color: #94a3b8; }
+
+    .diag-modal-body {
+      padding: 18px 22px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .diag-summary-banner {
+      background: #162033;
+      border: 1px solid #334155;
+      border-left: 4px solid #facc15;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #fde68a;
+      line-height: 1.55;
+    }
+    .diag-group-title {
+      font-size: 17px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 6px;
+      margin-top: 4px;
+    }
+    .diag-group-title.grp-a { background: rgba(127, 29, 29, 0.28); border-left: 4px solid #ef4444; color: #fca5a5; }
+    .diag-group-title.grp-b { background: rgba(120, 53, 15, 0.25); border-left: 4px solid #fbbf24; color: #fde68a; }
+    .diag-group-title.grp-c { background: rgba(19, 78, 74, 0.26); border-left: 4px solid #2dd4bf; color: #99f6e4; }
+
+    .diag-item-card {
+      background: #162033;
+      border: 1px solid #263248;
+      border-radius: 10px;
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .diag-item-card.diag-weak  { border-color: rgba(250, 204, 21, 0.55); background: rgba(250, 204, 21, 0.06); }
+    .diag-item-card.diag-alert { border-color: rgba(239, 68, 68, 0.7); background: rgba(239, 68, 68, 0.10); }
+
+    .diag-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .diag-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .diag-item-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .diag-status-tag {
+      font-size: 17px;
+      font-weight: 800;
+      padding: 1px 10px;
+      border-radius: 6px;
+    }
+    .diag-status-tag.tag-ok    { color: #4ade80; background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.35); }
+    .diag-status-tag.tag-weak  { color: #fde047; background: rgba(250, 204, 21, 0.15); border: 1px solid rgba(250, 204, 21, 0.45); }
+    .diag-status-tag.tag-alert { color: #0f172a; background: #fca5a5; border: 1px solid #ef4444; font-weight: 900; }
+
+    .diag-item-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .diag-metric-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .diag-jump-btn {
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 7px;
+      border: 1px solid #3b4f73;
+      background: #1e293b;
+      color: #93c5fd;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .diag-jump-btn:hover {
+      background: #283852;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+    .diag-item-desc {
+      font-size: 17px;
+      color: #e2e8f0;
+      line-height: 1.6;
     }
 
     #customTooltip {
@@ -549,6 +737,22 @@
     </div>
   </aside>
 
+  <!-- 螢幕正中央：大型總經流動性體檢彈跳視窗 -->
+  <div id="macroModalOverlay" class="modal-backdrop" aria-hidden="true">
+    <div class="diag-modal" role="dialog" aria-modal="true" aria-labelledby="diagModalTitle">
+      <div class="diag-modal-head">
+        <div class="diag-modal-title" id="diagModalTitle">
+          <span>🔍 總經流動性完整體檢報告</span>
+          <span class="pipe-badge is-ok" id="modalOverallBadge">--</span>
+        </div>
+        <button id="macroModalClose" class="diag-modal-close">✕ 關閉</button>
+      </div>
+      <div class="diag-modal-body" id="macroModalBody">
+        <!-- 動態由 JS 依照 A -> B -> C 順序渲染 -->
+      </div>
+    </div>
+  </div>
+
   <div class="container">
     <!-- 第一層：主圖與鎖定緊湊雙列 17px 格子橫幅 -->
     <section id="mainFrame" class="main-frame level-GREEN">
@@ -585,13 +789,16 @@
           <div class="card-label" id="kpi3Label">VIX</div>
           <div class="card-value val-neutral" id="kpi3Val">--</div>
         </div>
-        <div class="grid-card pipe-summary-card">
+
+        <!-- 格 4：總經流動性體檢按鈕（無 ... 截斷、狀態與燈號一致） -->
+        <button type="button" id="macroCheckBtn" class="grid-card pipe-summary-btn state-ok">
           <div class="pipe-summary-head">
-            <span class="card-label" style="margin-bottom:0;">總經流動性體檢</span>
+            <span class="card-label" style="margin-bottom:0;">🔍 總經流動性體檢</span>
             <span class="pipe-badge is-ok" id="pipeStatusBadge">--</span>
           </div>
-          <div class="pipe-alert-text" id="crisisNote" title="">系統性風險體檢：--</div>
-        </div>
+          <div class="pipe-cta-text">點擊查看 6 大指標完整診斷 ➔</div>
+        </button>
+
         <div id="signalCardsMount" style="display: contents;"></div>
       </div>
 
@@ -602,7 +809,7 @@
     <section class="stack-col">
       <div class="group-divider grp-a">【A 類｜急性引爆點】最先出事，直接觸發對沖基金去槓桿拋售</div>
 
-      <div class="pipe-card">
+      <div class="pipe-card" id="pipe-card-jpy">
         <div class="pipe-header">
           <span class="pipe-title">1. 日圓 5 日急升速度（紅虛線 ≤ -1.8% 套息平倉警戒）</span>
           <span id="val-jpy" class="pipe-val">--</span>
@@ -610,7 +817,7 @@
         <div id="chart-jpy" class="pipe-plot"></div>
       </div>
 
-      <div class="pipe-card">
+      <div class="pipe-card" id="pipe-card-us10y">
         <div class="pipe-header">
           <span class="pipe-title">2. 美債 10Y 殖利率 10 日跳升（紅虛線 ≥ +25bp 殺估值警戒）</span>
           <span id="val-us10y" class="pipe-val">--</span>
@@ -620,7 +827,7 @@
 
       <div class="group-divider grp-b">【B 類｜企業與銀行體質】決定回檔會不會擴大成系統性股災</div>
 
-      <div class="pipe-card">
+      <div class="pipe-card" id="pipe-card-credit">
         <div class="pipe-header">
           <span class="pipe-title">3. 企業信用壓力（HYG/IEF 偏離季線 %，紅虛線 &lt; 0% 偏弱）</span>
           <span id="val-credit" class="pipe-val">--</span>
@@ -628,7 +835,7 @@
         <div id="chart-credit" class="pipe-plot"></div>
       </div>
 
-      <div class="pipe-card">
+      <div class="pipe-card" id="pipe-card-sofr">
         <div class="pipe-header">
           <span class="pipe-title">4. 銀行隔夜拆款壓力（SOFR - DFF 基點 bps，紅虛線 ≥ +6bp 緊繃｜留意季底作帳假警報）</span>
           <span id="val-sofr" class="pipe-val">--</span>
@@ -638,7 +845,7 @@
 
       <div class="group-divider grp-c">【C 類｜大環境水位與總經溫度】決定多空背景格局</div>
 
-      <div class="pipe-card">
+      <div class="pipe-card" id="pipe-card-liq">
         <div class="pipe-header">
           <span class="pipe-title">5. 美元淨流動性 4 週變化（十億美元，紅虛線 &lt; 0 B 抽水）</span>
           <span id="val-liq" class="pipe-val">--</span>
@@ -646,7 +853,7 @@
         <div id="chart-liq" class="pipe-plot"></div>
       </div>
 
-      <div class="pipe-card">
+      <div class="pipe-card" id="pipe-card-t10y3m">
         <div class="pipe-header">
           <span class="pipe-title">6. 10Y - 3M 公債利差（紅虛線 0%，&lt; 0 倒掛／長期倒掛後急翻正警戒）</span>
           <span id="val-t10y3m" class="pipe-val">--</span>
@@ -654,7 +861,7 @@
         <div id="chart-t10y3m" class="pipe-plot"></div>
       </div>
 
-      <div class="pipe-card">
+      <div class="pipe-card" id="pipe-card-oil">
         <div class="pipe-header">
           <span class="pipe-title">7. WTI 原油價格走勢（CL=F 實體景氣與通膨溫度計｜無紅虛線）</span>
           <span id="val-oil" class="pipe-val">--</span>
@@ -672,6 +879,7 @@
     const PLOT_CFG = { responsive: true, displayModeBar: false };
     let SHARED_X_RANGE = null;
 
+    // 左側實戰手冊抽屜控制
     const drawerOverlay = document.getElementById("drawerOverlay");
     const drawerPanel = document.getElementById("drawerPanel");
     function toggleDrawer(open) {
@@ -682,6 +890,36 @@
     document.getElementById("drawerBtn").addEventListener("click", () => toggleDrawer(true));
     document.getElementById("drawerClose").addEventListener("click", () => toggleDrawer(false));
     drawerOverlay.addEventListener("click", () => toggleDrawer(false));
+
+    // 中央大型總經體檢彈跳視窗控制
+    const macroModalOverlay = document.getElementById("macroModalOverlay");
+    function toggleDiagModal(open) {
+      macroModalOverlay.classList.toggle("open", open);
+      macroModalOverlay.setAttribute("aria-hidden", String(!open));
+    }
+    document.getElementById("macroCheckBtn").addEventListener("click", () => toggleDiagModal(true));
+    document.getElementById("macroModalClose").addEventListener("click", () => toggleDiagModal(false));
+    macroModalOverlay.addEventListener("click", (e) => {
+      if (e.target === macroModalOverlay) toggleDiagModal(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        toggleDiagModal(false);
+        toggleDrawer(false);
+      }
+    });
+
+    // 點擊 [↘ 看走勢] 關閉彈窗並平滑定位到目標圖表
+    function jumpToPipeChart(cardId) {
+      toggleDiagModal(false);
+      const target = document.getElementById(cardId);
+      if (!target) return;
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      target.classList.remove("card-flash");
+      void target.offsetWidth;
+      target.classList.add("card-flash");
+      setTimeout(() => target.classList.remove("card-flash"), 1900);
+    }
 
     function makeLayout(extra = {}) {
       return {
@@ -880,6 +1118,224 @@
       }).join("");
     }
 
+    // 依 A -> B -> C 順序即時診斷 6 大核心總經指標 + WTI 原油溫度計，回傳一致狀態與彈窗內容
+    function buildAndRenderMacroDiagnostics(st, m, series) {
+      const items = [];
+
+      // 1. 日圓 5 日急升速度（門檻 <= -1.8%）
+      let jpyStatus = "ok", jpyLabel = "平穩";
+      let jpyDesc = `最新匯率 ${m.usdjpy}，5 日變動 ${fmtSign(m.jpy_5d_pct)}%。日圓波動溫和，尚未觸及 -1.8% 套息平倉警戒線，目前未見對沖基金被迫砍倉科技股的匯率提款壓力。`;
+      if (m.jpy_5d_pct <= -1.8) {
+        jpyStatus = "alert"; jpyLabel = "刺穿警戒";
+        jpyDesc = `最新匯率 ${m.usdjpy}，5 日急升 ${fmtSign(m.jpy_5d_pct)}%（已跌破 -1.8% 紅虛線）！代表套息資金正面臨保證金追繳，需高度防範程式賣壓拋售費半與科技股；若連續 2～3 天壓在線下恐演變為真海嘯。`;
+      } else if (m.jpy_5d_pct <= -1.0) {
+        jpyStatus = "weak"; jpyLabel = "偏強觀察";
+        jpyDesc = `最新匯率 ${m.usdjpy}，5 日升值 ${fmtSign(m.jpy_5d_pct)}%。雖尚未跌破 -1.8% 紅線，但已出現短期避險資金回流日圓的跡象，需留意未來數日是否加速衝破門檻。`;
+      }
+      items.push({
+        group: "A", cardId: "pipe-card-jpy",
+        name: "1. 日圓 5 日急升速度",
+        status: jpyStatus, statusLabel: jpyLabel,
+        metricText: `${m.usdjpy}（5日 ${fmtSign(m.jpy_5d_pct)}%）`,
+        desc: jpyDesc
+      });
+
+      // 2. 美債 10Y 殖利率 10 日跳升（門檻 >= +25bp）
+      let bondStatus = "ok", bondLabel = "平穩";
+      let bondDesc = `目前殖利率 ${m.us10y}%，10 日變動 ${fmtSign(m.us10y_10d_bps, 1)}bp（門檻 +25bp）。長端利率走勢尚稱溫和，未造成折現率急跳與半導體高估值被突然壓縮的風險。`;
+      if (m.us10y_10d_bps >= 25) {
+        bondStatus = "alert"; bondLabel = "刺穿警戒";
+        bondDesc = `目前殖利率 ${m.us10y}%，10 日急彈 ${fmtSign(m.us10y_10d_bps, 1)}bp（已突破 +25bp 紅虛線）！資金折現率在兩週內飆升太快，會直接壓縮費半與高本益比科技股估值；若同時搭上油價上漲，殺傷力最大。`;
+      } else if (m.us10y_10d_bps >= 15) {
+        bondStatus = "weak"; bondLabel = "升速偏快";
+        bondDesc = `目前殖利率 ${m.us10y}%，10 日上升 ${fmtSign(m.us10y_10d_bps, 1)}bp。正朝 +25bp 警戒線逼近，宜同步留意原油價格是否助長通膨預期。`;
+      }
+      items.push({
+        group: "A", cardId: "pipe-card-us10y",
+        name: "2. 美債 10Y 殖利率 10 日跳升",
+        status: bondStatus, statusLabel: bondLabel,
+        metricText: `${m.us10y}%（10日 ${fmtSign(m.us10y_10d_bps, 1)}bp）`,
+        desc: bondDesc
+      });
+
+      // 3. 企業信用壓力 HYG/IEF 偏離季線（門檻 < 0%）
+      let credStatus = "ok", credLabel = "健康";
+      let credDesc = `HYG/IEF 偏離季線 ${fmtSign(m.hyg_ief_vs_60d)}%（5 日衝擊 ${fmtSign(m.credit_5d)}%）。機構資金仍留在企業高收益債中，未出現系統性撤往安全美債避險的現象。`;
+      if (m.hyg_ief_vs_60d < 0 && m.credit_5d <= -1.0) {
+        credStatus = "alert"; credLabel = "惡化警戒";
+        credDesc = `HYG/IEF 跌破季線至 ${fmtSign(m.hyg_ief_vs_60d)}%，且 5 日衝擊達 ${fmtSign(m.credit_5d)}%！代表機構正加速從企業垃圾債撤出並轉進安全美債，信用市場持續下彎通常不是假警報，須嚴防回檔擴大成股災。`;
+      } else if (m.hyg_ief_vs_60d < 0) {
+        credStatus = "weak"; credLabel = "偏弱觀察";
+        credDesc = `HYG/IEF 偏離季線 ${fmtSign(m.hyg_ief_vs_60d)}%（跌破 0% 紅虛線，5 日衝擊 ${fmtSign(m.credit_5d)}%）。代表機構風險偏好轉趨謹慎，正逐步將資金由企業高收益債移往安全美債；這也是目前觸發風險提醒的核心因素之一，請持續觀察是否進一步破底。`;
+      }
+      items.push({
+        group: "B", cardId: "pipe-card-credit",
+        name: "3. 企業信用壓力（HYG/IEF 偏離季線）",
+        status: credStatus, statusLabel: credLabel,
+        metricText: `${fmtSign(m.hyg_ief_vs_60d)}%（5日 ${fmtSign(m.credit_5d)}%）`,
+        desc: credDesc
+      });
+
+      // 4. 銀行隔夜拆款壓力 SOFR - DFF（門檻 >= +6bp）
+      let sofrStatus = "ok", sofrLabel = "平穩";
+      let sofrMetric = m.sofr_dff_bps === null ? "讀取中" : `${fmtSign(m.sofr_dff_bps, 1)} bps`;
+      let sofrDesc = "SOFR - DFF 利差目前維持在正常平穩區間，銀行體系隔夜現金週轉順暢，未出現美元拆款緊繃或機構搶現金現象。";
+      if (m.sofr_dff_bps !== null) {
+        if (m.sofr_dff_bps >= 6) {
+          sofrStatus = "alert"; sofrLabel = "刺穿警戒";
+          sofrDesc = `SOFR - DFF 利差擴大至 ${fmtSign(m.sofr_dff_bps, 1)} bps（突破 +6bp 紅虛線）！顯示銀行隔夜拆款面臨現金荒壓力。提醒：請核對是否落在 3/6/9/12 月底作帳或美國報稅日（常短跳 1～2 天）；若非季底時段衝破，則屬於真實金融危機訊號。`;
+        } else if (m.sofr_dff_bps >= 4) {
+          sofrStatus = "weak"; sofrLabel = "略微墊高";
+          sofrDesc = `SOFR - DFF 利差升至 ${fmtSign(m.sofr_dff_bps, 1)} bps，正接近 +6bp 警戒門檻，需持續追蹤銀行端短期資金調度是否吃緊。`;
+        } else {
+          sofrDesc = `SOFR - DFF 利差為 ${fmtSign(m.sofr_dff_bps, 1)} bps（遠低於 +6bp 門檻），銀行間美元短期流動性充裕，金融體質維持穩健。`;
+        }
+      }
+      items.push({
+        group: "B", cardId: "pipe-card-sofr",
+        name: "4. 銀行隔夜拆款壓力（SOFR - DFF）",
+        status: sofrStatus, statusLabel: sofrLabel,
+        metricText: sofrMetric,
+        desc: sofrDesc
+      });
+
+      // 5. 美元淨流動性 4 週變化（門檻 < 0 B）
+      let liqStatus = "ok", liqLabel = "寬鬆正增";
+      let liqMetric = m.net_liq_20d_b === null ? "讀取中" : `${fmtSign(m.net_liq_20d_b, 1)} B`;
+      let liqDesc = "美元淨流動性資料讀取中。";
+      if (m.net_liq_20d_b !== null) {
+        if (m.net_liq_20d_b <= -100) {
+          liqStatus = "alert"; liqLabel = "明顯抽水";
+          liqDesc = `美元淨流動性 4 週大減 ${fmtSign(m.net_liq_20d_b, 1)} B（深陷 0 B 紅虛線下方）！聯準會縮表或財政部 TGA 帳戶大量吸水，市場可用現金明顯退潮，大盤極難發動強勢多頭。`;
+        } else if (m.net_liq_20d_b < 0) {
+          liqStatus = "weak"; liqLabel = "溫和抽水";
+          liqDesc = `美元淨流動性 4 週變化為 ${fmtSign(m.net_liq_20d_b, 1)} B（低於 0 B 門檻）。代表市場整體資金處於淨抽血環境，現金水位略緊，不利於大盤無腦追高。`;
+        } else {
+          liqDesc = `美元淨流動性 4 週變化為 ${fmtSign(m.net_liq_20d_b, 1)} B（站穩 0 B 紅線之上）。市場美元現金淨供給維持正成長，大環境流動性水位足以支撐風險資產。`;
+        }
+      }
+      items.push({
+        group: "C", cardId: "pipe-card-liq",
+        name: "5. 美元淨流動性 4 週變化",
+        status: liqStatus, statusLabel: liqLabel,
+        metricText: liqMetric,
+        desc: liqDesc
+      });
+
+      // 6. 10Y - 3M 公債利差（門檻 0%）
+      let ycStatus = "ok", ycLabel = "正常正利差";
+      let ycMetric = m.t10y3m === null ? "讀取中" : `${fmtSign(m.t10y3m)}%`;
+      let ycDesc = "公債利差資料讀取中。";
+      if (m.t10y3m !== null) {
+        if (m.t10y3m < 0) {
+          ycStatus = "weak"; ycLabel = "倒掛中";
+          ycDesc = `10Y - 3M 利差為 ${fmtSign(m.t10y3m)}%（位於 0% 紅虛線下方倒掛區），代表銀行放貸長短利差受壓抑、景氣循環仍偏緊。實戰提醒：後續若出現『長期倒掛後突然快速衝破 0%（解倒掛）』，往往伴隨景氣衰退主跌段，務必緊盯。`;
+        } else {
+          ycDesc = `10Y - 3M 利差為 ${fmtSign(m.t10y3m)}%（維持正利差），銀行放貸結構回到正常區間；仍需留意近期是否剛經歷長期倒掛後的快速翻正，並搭配企業信用指標綜合確認景氣溫度。`;
+        }
+      }
+      items.push({
+        group: "C", cardId: "pipe-card-t10y3m",
+        name: "6. 10Y - 3M 公債利差",
+        status: ycStatus, statusLabel: ycLabel,
+        metricText: ycMetric,
+        desc: ycDesc
+      });
+
+      // 統計 6 大核心指標一致狀態（排除第 7 項無紅線的原油溫度計）
+      const alertCount = items.filter(i => i.status === "alert").length;
+      const weakCount = items.filter(i => i.status === "weak").length;
+
+      let overallClass = "is-ok";
+      let overallBtnState = "state-ok";
+      let overallText = "● 全數平穩";
+      if (alertCount > 0) {
+        overallClass = "is-alert";
+        overallBtnState = "state-alert";
+        overallText = weakCount > 0 ? `● ${alertCount}警 ${weakCount}弱` : `● ${alertCount}項警戒`;
+      } else if (weakCount > 0) {
+        overallClass = "is-weak";
+        overallBtnState = "state-weak";
+        overallText = `● ${weakCount}項偏弱`;
+      }
+
+      // 更新主橫幅格 4 按鈕與彈窗頂部標籤
+      const badgeEl = document.getElementById("pipeStatusBadge");
+      badgeEl.textContent = overallText;
+      badgeEl.className = `pipe-badge ${overallClass}`;
+
+      const btnEl = document.getElementById("macroCheckBtn");
+      btnEl.className = `grid-card pipe-summary-btn ${overallBtnState}`;
+
+      const modalBadge = document.getElementById("modalOverallBadge");
+      modalBadge.textContent = overallText;
+      modalBadge.className = `pipe-badge ${overallClass}`;
+
+      // 7. WTI 原油溫度計（計算近 20 日斜率輔助判讀）
+      let oilDesc = `WTI 原油最新報價 $${m.wti_oil}。原油屬於實體景氣與通膨溫度計（無固定紅虛線），需觀察趨勢斜率：急漲會推高通膨與美債殖利率，無利空破底則反映需求急凍。`;
+      if (series && Array.isArray(series.wti_oil) && series.wti_oil.length >= 21) {
+        const arr = series.wti_oil;
+        const cur = arr[arr.length - 1];
+        const prev20 = arr[arr.length - 21];
+        if (cur !== null && prev20 !== null && prev20 > 0) {
+          const chg20 = ((cur - prev20) / prev20) * 100;
+          if (chg20 >= 12) {
+            oilDesc = `WTI 原油最新報價 $${m.wti_oil}（近 20 日急漲 ${fmtSign(chg20, 1)}%）。油價快速走升易帶動通膨預期升溫並推升美債殖利率，需防範對科技股造成雙重壓抑。`;
+          } else if (chg20 <= -12) {
+            oilDesc = `WTI 原油最新報價 $${m.wti_oil}（近 20 日走跌 ${fmtSign(chg20, 1)}%）。油價明顯回落反映實體需求偏弱，若無重大供給利空卻持續破底，需留意景氣降溫風險。`;
+          } else {
+            oilDesc = `WTI 原油最新報價 $${m.wti_oil}（近 20 日變動 ${fmtSign(chg20, 1)}%）。近期油價波動溫和，未對通膨預期或實體經濟需求面釋出極端異常訊號。`;
+          }
+        }
+      }
+      items.push({
+        group: "C", cardId: "pipe-card-oil",
+        name: "7. WTI 原油價格（實體景氣與通膨溫度計）",
+        status: "ok", statusLabel: "溫度計參考",
+        metricText: `$${m.wti_oil}`,
+        desc: oilDesc
+      });
+
+      // 渲染彈跳視窗內容（嚴格依照 A -> B -> C 分組順序）
+      const activePipeSummary = (st.active_pipes && st.active_pipes.length) ? st.active_pipes.join("、") : "水管平穩";
+      const renderGroupBlock = (grpKey, titleText, grpCls) => {
+        const grpItems = items.filter(i => i.group === grpKey);
+        return `
+          <div class="diag-group-title ${grpCls}">${titleText}</div>
+          ${grpItems.map(it => {
+            const cardStateCls = it.status === "alert" ? "diag-alert" : (it.status === "weak" ? "diag-weak" : "");
+            const tagCls = it.status === "alert" ? "tag-alert" : (it.status === "weak" ? "tag-weak" : "tag-ok");
+            return `
+              <div class="diag-item-card ${cardStateCls}">
+                <div class="diag-item-top">
+                  <div class="diag-item-left">
+                    <span class="diag-item-name">${it.name}</span>
+                    <span class="diag-status-tag ${tagCls}">${it.statusLabel}</span>
+                  </div>
+                  <div class="diag-item-right">
+                    <span class="diag-metric-val">${it.metricText}</span>
+                    <button type="button" class="diag-jump-btn" onclick="jumpToPipeChart('${it.cardId}')">↘ 看走勢</button>
+                  </div>
+                </div>
+                <div class="diag-item-desc">${it.desc}</div>
+              </div>
+            `;
+          }).join("")}
+        `;
+      };
+
+      const modalBody = document.getElementById("macroModalBody");
+      modalBody.innerHTML = `
+        <div class="diag-summary-banner">
+          <div>📌 系統結論（${st.label_tw}）：${st.crisis_note}</div>
+          <div style="margin-top:4px; color:#cbd5e1; font-weight:600;">急性水管狀態：${activePipeSummary} ｜ 點擊各項右側「↘ 看走勢」可直接跳至下方對應圖表</div>
+        </div>
+        ${renderGroupBlock("A", "【A 類｜急性引爆點】最先出事，直接觸發對沖基金去槓桿拋售", "grp-a")}
+        ${renderGroupBlock("B", "【B 類｜企業與銀行體質】決定回檔會不會擴大成系統性股災", "grp-b")}
+        ${renderGroupBlock("C", "【C 類｜大環境水位與總經溫度】決定多空背景格局", "grp-c")}
+      `;
+    }
+
     async function loadDashboard() {
       const resp = await fetch("macro_data.json?t=" + Date.now());
       const data = await resp.json();
@@ -905,17 +1361,10 @@
       document.getElementById("twDateText").textContent = fmtNoYearDate(st.updated_tw);
       renderSummaryKpis(st.summary_line);
 
-      const pipeText = (st.active_pipes && st.active_pipes.length) ? st.active_pipes.join("、") : "水管平穩";
-      const pipeBadge = document.getElementById("pipeStatusBadge");
-      const isPipeOk = pipeText.includes("平穩");
-      pipeBadge.textContent = `● ${pipeText}`;
-      pipeBadge.className = `pipe-badge ${isPipeOk ? "is-ok" : "is-alert"}`;
-
-      const crisisEl = document.getElementById("crisisNote");
-      crisisEl.textContent = st.crisis_note;
-      crisisEl.title = st.crisis_note;
-
       const s = data.series;
+      // 建構總經 6+1 指標體檢與中央彈窗，並同步更新格 4 按鈕一致性標籤
+      buildAndRenderMacroDiagnostics(st, m, s);
+
       const dateIdxMap = new Map(dates.map((d, i) => [d, i]));
 
       const c3Dates = data.c3_trigger_dates || [];
