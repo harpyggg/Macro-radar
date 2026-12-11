@@ -1,5 +1,5 @@
 {
-  "updated_tw": "2026-12-11 09:06",
+  "updated_tw": "2026-12-11 19:40",
   "us_close_date": "2026-12-10",
   "level": "YELLOW",
   "red_subtype": null,
@@ -7,9 +7,9 @@
   "label_tw": "🟡 Y1 黃燈警戒",
   "action_tw": "費半弱於季線＋總經偏緊，建議現貨減碼轉現金（禁逆勢買 Call）",
   "crisis_note": "⚡ 企業信用偏弱觀察中（留意是否持續破底）",
-  "summary_line": "費半5日 -12.1% ｜ 台股距高點 -22.5% ｜ VIX 26.2",
+  "summary_line": "費半5日 -12.1% ｜ 台股距高點 -22.0% ｜ VIX 26.2",
   "active_pipes": [
-    "水管平穩"
+    "信用拋售(1.7%)"
   ],
   "last_red_date": "2026-10-16",
   "days_since_red": 38,
@@ -20,13 +20,13 @@
     "sox_5d_pct": -12.07,
     "sox_10d_pct": 0.23,
     "sox_vs_60d": -19.29,
-    "taiex_close": 38633.0,
-    "taiex_dd": -22.46,
-    "scissor_5d": -5.72,
-    "scissor_10d": -0.92,
+    "taiex_close": 38880.0,
+    "taiex_dd": -21.96,
+    "scissor_5d": -4.55,
+    "scissor_10d": 0.92,
     "vix": 26.23,
-    "hyg_ief_vs_60d": -1.42,
-    "credit_5d": 0.94,
+    "hyg_ief_vs_60d": -2.19,
+    "credit_5d": 1.73,
     "usdjpy": 161.09,
     "jpy_5d_pct": 0.32,
     "us10y": 4.93,
@@ -34,6 +34,6 @@
     "net_liq_20d_b": 86.7,
     "sofr_dff_bps": 2.0,
     "t10y3m": 0.69,
-    "wti_oil": 81.12
+    "wti_oil": 81.91
   }
 }
