@@ -1,5 +1,5 @@
 <!-- ===========================================================================
-  【目的】Project 2 Macro-radar 完全體介面（新版雙列格子橫幅 + A/B/C水管 + 六大訊號 + 抽屜手冊 + 月選跳轉）
+  【目的】Project 2 Macro-radar 完全體介面（全橫幅統一 17px 字體 + 訊號觸發整格高亮反白）
   【用途】直接覆蓋部署於 harpyggg.github.io/Macro-radar/index.html
 =========================================================================== -->
 <!DOCTYPE html>
@@ -16,8 +16,8 @@
       --bg-cell: #162033;
       --bg-cell-hover: #1c2840;
       --border-muted: #263248;
-      --text-main: #f3f4f6;
-      --text-sub: #9ca3af;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
       --green: #22c55e;
       --emerald: #34d399;
       --cyan: #22d3ee;
@@ -25,6 +25,7 @@
       --orange: #fb923c;
       --magenta: #e879f9;
       --red: #ef4444;
+      --ui-font: 17px;
     }
     * { box-sizing: border-box; }
     body {
@@ -36,9 +37,10 @@
       line-height: 1.45;
       font-variant-numeric: tabular-nums;
     }
-    .container { max-width: 1680px; margin: 0 auto; }
+    /* 針對 24 吋寬螢幕放寬容器，讓統一 17px 排版完整展開 */
+    .container { max-width: 1840px; margin: 0 auto; }
 
-    /* 第一層主圖外框：3px框線 + 20px內距 = 總左側位移 23px */
+    /* 第一層主圖外框 */
     .main-frame {
       background: var(--bg-card);
       border: 3px solid var(--green);
@@ -56,34 +58,35 @@
     .main-frame.level-MAGENTA { border-color: var(--magenta); box-shadow: 0 0 26px rgba(232, 121, 249, 0.34); }
     .main-frame.level-RED { border-color: var(--red); box-shadow: 0 0 28px rgba(239, 68, 68, 0.38); }
 
-    /* ========== 第一列：系統指揮與狀態列 ========== */
+    /* ========== 第一列：系統指揮與狀態列（全 17px 統一字級） ========== */
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding-bottom: 10px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border-muted);
       flex-wrap: wrap;
     }
     .title-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex: 1 1 auto;
       min-width: 0;
+      flex-wrap: wrap;
     }
 
     .drawer-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 12px;
+      padding: 7px 14px;
       border-radius: 8px;
       border: 1px solid #3b4b6b;
       background: #1a2438;
-      color: #e2e8f0;
-      font-size: 14px;
+      color: #f8fafc;
+      font-size: var(--ui-font);
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -92,29 +95,26 @@
     .drawer-btn:hover { background: #24324d; border-color: #60a5fa; color: #fff; }
 
     .status-pill {
-      font-size: 17px;
+      font-size: var(--ui-font);
       font-weight: 800;
-      padding: 5px 14px;
+      padding: 7px 14px;
       border-radius: 8px;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
       background: rgba(255, 255, 255, 0.05);
       white-space: nowrap;
     }
-    .level-GREEN .status-pill { color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.5); }
+    .level-GREEN .status-pill { color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.55); }
     .level-BULL_B1 .status-pill { color: #34d399; border: 1px solid rgba(52, 211, 153, 0.65); }
     .level-BULL_C3 .status-pill { color: #22d3ee; border: 1px solid rgba(34, 211, 238, 0.65); }
-    .level-YELLOW .status-pill { color: #fde047; border: 1px solid rgba(250, 204, 21, 0.6); }
+    .level-YELLOW .status-pill { color: #fde047; border: 1px solid rgba(250, 204, 21, 0.65); }
     .level-ORANGE .status-pill { color: #fb923c; border: 1px solid rgba(251, 146, 60, 0.7); }
     .level-MAGENTA .status-pill { color: #e879f9; border: 1px solid rgba(232, 121, 249, 0.7); }
     .level-RED .status-pill { color: #f87171; border: 1px solid rgba(239, 68, 68, 0.7); }
 
     .action-text {
-      font-size: 15.5px;
+      font-size: var(--ui-font);
       font-weight: 600;
-      color: #e5e7eb;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      color: #f8fafc;
     }
 
     .right-group {
@@ -127,51 +127,50 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 12px;
+      padding: 7px 14px;
       border-radius: 8px;
       background: var(--bg-cell);
       border: 1px solid var(--border-muted);
-      font-size: 13px;
-      color: var(--text-sub);
+      font-size: var(--ui-font);
+      color: #f8fafc;
+      font-weight: 600;
       white-space: nowrap;
     }
-    .timestamp-chip strong { color: #e2e8f0; font-weight: 600; }
-    .ts-sep { color: #334155; }
+    .ts-sep { color: #475569; }
 
     .warroom-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 14px;
+      padding: 7px 15px;
       border-radius: 8px;
-      border: 1px solid rgba(56, 189, 248, 0.65);
-      background: linear-gradient(135deg, rgba(14, 116, 144, 0.48), rgba(30, 58, 138, 0.6));
-      color: #e0f2fe;
-      font-size: 14.5px;
+      border: 1px solid rgba(56, 189, 248, 0.7);
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.5), rgba(30, 58, 138, 0.65));
+      color: #ffffff;
+      font-size: var(--ui-font);
       font-weight: 800;
       text-decoration: none;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
       transition: transform 0.15s, box-shadow 0.2s, border-color 0.2s;
       white-space: nowrap;
     }
     .warroom-btn:hover {
       transform: translateY(-1px);
       border-color: #38bdf8;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.4);
-      color: #fff;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
     }
 
-    /* ========== 第二列：一格一格模組化數據與訊號列 ========== */
+    /* ========== 第二列：模組化格子數據與訊號列（全 17px 統一字級） ========== */
     .metrics-grid-row {
       display: grid;
       grid-template-columns:
-        minmax(106px, 0.68fr)
-        minmax(118px, 0.74fr)
-        minmax(92px, 0.58fr)
-        minmax(285px, 1.8fr)
-        repeat(4, minmax(150px, 1fr));
+        minmax(110px, 0.62fr)
+        minmax(122px, 0.68fr)
+        minmax(90px, 0.50fr)
+        minmax(380px, 1.95fr)
+        repeat(4, minmax(195px, 1fr));
       gap: 8px;
-      padding: 10px 0 6px;
+      padding: 12px 0 8px;
       align-items: stretch;
     }
 
@@ -179,12 +178,12 @@
       background: var(--bg-cell);
       border: 1px solid var(--border-muted);
       border-radius: 8px;
-      padding: 7px 11px;
+      padding: 8px 12px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      min-height: 54px;
-      transition: background 0.15s, border-color 0.15s;
+      min-height: 62px;
+      transition: background 0.15s, border-color 0.15s, box-shadow 0.2s;
     }
     .grid-card:hover {
       background: var(--bg-cell-hover);
@@ -192,24 +191,25 @@
     }
 
     .card-label {
-      font-size: 12px;
-      color: var(--text-sub);
+      font-size: var(--ui-font);
+      color: #f8fafc;
       font-weight: 600;
       display: flex;
       align-items: center;
-      gap: 5px;
-      margin-bottom: 2px;
+      gap: 6px;
+      margin-bottom: 3px;
       white-space: nowrap;
     }
     .card-value {
-      font-size: 16.5px;
+      font-size: var(--ui-font);
       font-weight: 800;
+      color: #f8fafc;
       white-space: nowrap;
     }
     .val-neg { color: #f87171; }
     .val-pos { color: #4ade80; }
     .val-warn { color: #fbbf24; }
-    .val-neutral { color: #e2e8f0; }
+    .val-neutral { color: #f8fafc; }
 
     /* 水管與總經警訊整合格 */
     .pipe-summary-card {
@@ -223,24 +223,25 @@
       margin-bottom: 3px;
     }
     .pipe-badge {
-      font-size: 11.5px;
+      font-size: var(--ui-font);
       font-weight: 700;
-      padding: 1px 8px;
-      border-radius: 99px;
+      padding: 1px 10px;
+      border-radius: 6px;
       white-space: nowrap;
     }
     .pipe-badge.is-ok {
       color: #4ade80;
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.35);
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
     }
     .pipe-badge.is-alert {
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #0f172a;
+      background: #f87171;
+      border: 1px solid #fca5a5;
+      font-weight: 900;
     }
     .pipe-alert-text {
-      font-size: 13.5px;
+      font-size: var(--ui-font);
       font-weight: 600;
       color: #fde68a;
       white-space: nowrap;
@@ -248,43 +249,79 @@
       text-overflow: ellipsis;
     }
 
-    /* 四大訊號最近觸發履歷小格 */
+    /* 四大訊號履歷小格（平常乾淨白字，觸發時整格高亮反白） */
     .signal-card {
-      border-top-width: 2.5px;
+      border-top-width: 3px;
     }
     .signal-card.sig-red { border-top-color: var(--red); }
     .signal-card.sig-s3  { border-top-color: var(--magenta); }
     .signal-card.sig-c3  { border-top-color: var(--cyan); }
     .signal-card.sig-b1  { border-top-color: var(--emerald); }
 
-    .signal-card.is-fresh {
-      background: rgba(30, 41, 59, 0.96);
-      box-shadow: inset 0 0 12px rgba(250, 204, 21, 0.16);
-    }
     .signal-date-row {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 6px;
     }
     .sig-date {
-      font-size: 14.5px;
+      font-size: var(--ui-font);
       font-weight: 700;
-      color: #f8fafc;
+      color: #ffffff;
       white-space: nowrap;
     }
     .sig-ago {
-      font-size: 12.5px;
+      font-size: var(--ui-font);
       font-weight: 600;
-      color: var(--text-sub);
+      color: #e2e8f0;
       white-space: nowrap;
     }
-    .sig-ago.fresh-tag {
-      color: #fde047;
-      font-weight: 800;
+
+    /* ----- 昨日剛觸發（1日前）：柔和邊框與色字提醒 ----- */
+    .signal-card.is-recent-1d.sig-red { border: 1.5px solid #ef4444; background: rgba(239, 68, 68, 0.12); }
+    .signal-card.is-recent-1d.sig-s3  { border: 1.5px solid #e879f9; background: rgba(232, 121, 249, 0.12); }
+    .signal-card.is-recent-1d.sig-c3  { border: 1.5px solid #22d3ee; background: rgba(34, 211, 238, 0.12); }
+    .signal-card.is-recent-1d.sig-b1  { border: 1.5px solid #34d399; background: rgba(52, 211, 153, 0.12); }
+
+    .signal-card.is-recent-1d.sig-red .sig-ago { color: #fca5a5; font-weight: 800; }
+    .signal-card.is-recent-1d.sig-s3  .sig-ago { color: #f5d0fe; font-weight: 800; }
+    .signal-card.is-recent-1d.sig-c3  .sig-ago { color: #a5f3fc; font-weight: 800; }
+    .signal-card.is-recent-1d.sig-b1  .sig-ago { color: #a7f3d0; font-weight: 800; }
+
+    /* ----- 今日觸發（0日前）：整格發光高亮 ＋ 反白實心標籤 ----- */
+    .signal-card.is-today.sig-red {
+      border: 2px solid #f87171;
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.34), rgba(153, 27, 27, 0.45));
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.45);
+    }
+    .signal-card.is-today.sig-s3 {
+      border: 2px solid #f0abfc;
+      background: linear-gradient(135deg, rgba(232, 121, 249, 0.34), rgba(134, 25, 143, 0.45));
+      box-shadow: 0 0 18px rgba(232, 121, 249, 0.45);
+    }
+    .signal-card.is-today.sig-c3 {
+      border: 2px solid #67e8f9;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.32), rgba(14, 116, 144, 0.45));
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
+    }
+    .signal-card.is-today.sig-b1 {
+      border: 2px solid #6ee7b7;
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.34), rgba(6, 95, 70, 0.48));
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.45);
     }
 
-    @media (max-width: 1340px) {
+    .signal-card.is-today .sig-ago.today-pill {
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-weight: 900;
+      color: #090e1a;
+    }
+    .signal-card.is-today.sig-red .sig-ago.today-pill { background: #fca5a5; }
+    .signal-card.is-today.sig-s3  .sig-ago.today-pill { background: #f5d0fe; }
+    .signal-card.is-today.sig-c3  .sig-ago.today-pill { background: #67e8f9; }
+    .signal-card.is-today.sig-b1  .sig-ago.today-pill { background: #6ee7b7; }
+
+    @media (max-width: 1580px) {
       .metrics-grid-row {
         grid-template-columns: repeat(4, 1fr);
       }
@@ -293,7 +330,7 @@
       }
     }
 
-    #main-chart { width: 100%; height: 435px; margin-top: 2px; }
+    #main-chart { width: 100%; height: 435px; margin-top: 4px; }
 
     .stack-col { display: flex; flex-direction: column; gap: 12px; }
     .group-divider {
@@ -302,7 +339,7 @@
       gap: 10px;
       margin-top: 8px;
       padding: 4px 6px;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 800;
       letter-spacing: 0.5px;
       color: #93c5fd;
@@ -324,7 +361,7 @@
     .pipe-title { font-size: 17px; font-weight: 700; color: #f8fafc; }
     .pipe-val { font-size: 18px; font-weight: 800; }
     .pipe-plot { width: 100%; height: 195px; }
-    .footer-note { margin-top: 20px; text-align: center; font-size: 14px; color: var(--text-sub); }
+    .footer-note { margin-top: 20px; text-align: center; font-size: 15px; color: #94a3b8; }
 
     .drawer-overlay {
       position: fixed;
@@ -500,7 +537,7 @@
   </aside>
 
   <div class="container">
-    <!-- 第一層：主圖與新版雙列格子橫幅 -->
+    <!-- 第一層：主圖與統一 17px 雙列格子橫幅 -->
     <section id="mainFrame" class="main-frame level-GREEN">
       <!-- 第一列：系統指揮、基準日與跳轉 -->
       <div class="top-bar">
@@ -511,9 +548,9 @@
         </div>
         <div class="right-group">
           <div class="timestamp-chip">
-            <span>美股 <strong id="usDateText">--</strong></span>
+            <span>美股 <span id="usDateText">--</span></span>
             <span class="ts-sep">｜</span>
-            <span>台灣 <strong id="twDateText">--</strong></span>
+            <span>台灣 <span id="twDateText">--</span></span>
           </div>
           <a id="monthlyWarRoomBtn" class="warroom-btn" href="https://harpyggg.github.io/Taiex-radar/?mode=monthly" target="_blank" rel="noopener">
             🎯 進入月選兩層作戰室 ➔
@@ -521,7 +558,7 @@
         </div>
       </div>
 
-      <!-- 第二列：一格一格模組化指標、水管與四大訊號履歷 -->
+      <!-- 第二列：統一 17px 一格一格模組化指標與四大訊號履歷 -->
       <div class="metrics-grid-row">
         <div class="grid-card">
           <div class="card-label" id="kpi1Label">費半 5 日</div>
@@ -742,7 +779,6 @@
     const fmtNum = (v, d = 1) => (v === null || v === undefined) ? "無數據" : Number(v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
     const fmtSign = (v, d = 2) => (v === null || v === undefined) ? "無數據" : `${v >= 0 ? "+" : ""}${Number(v).toFixed(d)}`;
 
-    // 去除年份，將 "2026-10-16" 或 "2026-12-11 09:06" 轉為 "10月16日" / "12月11日 09:06"
     function fmtNoYearDate(str) {
       if (!str) return "--";
       const m = String(str).match(/^\d{4}-(\d{2})-(\d{2})(?:\s+(.*))?$/);
@@ -752,7 +788,6 @@
       return m[3] ? `${month}月${day}日 ${m[3]}` : `${month}月${day}日`;
     }
 
-    // 解析 summary_line ("費半5日 -12.1% ｜ 台股距高點 -22.5% ｜ VIX 26.2") 填入 3 個 KPI 格子
     function renderSummaryKpis(summaryLine) {
       const parts = String(summaryLine || "").split(/[｜|]/).map(s => s.trim()).filter(Boolean);
       const defaults = [
@@ -792,7 +827,6 @@
       }
     }
 
-    // 從觸發日期陣列找最近一次發生日與距今交易日數
     function findLatestSignal(dateArr, dateIdxMap, totalLen) {
       if (!dateArr || !dateArr.length) return null;
       let bestIdx = -1;
@@ -812,19 +846,21 @@
       const mount = document.getElementById("signalCardsMount");
       mount.innerHTML = cards.map(c => {
         const hasData = c.date !== null && c.date !== undefined;
-        const isFresh = hasData && c.daysAgo <= 1;
+        const isToday = hasData && c.daysAgo === 0;
+        const isRecent1d = hasData && c.daysAgo === 1;
+        const stateClass = isToday ? "is-today" : (isRecent1d ? "is-recent-1d" : "");
         const dateText = hasData ? fmtNoYearDate(c.date) : "2年內未觸發";
-        const agoText = !hasData ? "" : (c.daysAgo === 0 ? "(今日觸發)" : `(${c.daysAgo}日前)`);
+        const agoText = !hasData ? "" : (isToday ? "今日觸發" : `(${c.daysAgo}日前)`);
         const iconStyle = c.iconColor ? `style="color:${c.iconColor};"` : "";
         return `
-          <div class="grid-card signal-card ${c.cssClass} ${isFresh ? "is-fresh" : ""}">
+          <div class="grid-card signal-card ${c.cssClass} ${stateClass}">
             <div class="card-label">
               <span ${iconStyle}>${c.icon}</span>
               <span>${c.label}</span>
             </div>
             <div class="signal-date-row">
               <span class="sig-date">${dateText}</span>
-              ${agoText ? `<span class="sig-ago ${isFresh ? "fresh-tag" : ""}">${agoText}</span>` : ""}
+              ${agoText ? `<span class="sig-ago ${isToday ? "today-pill" : ""}">${agoText}</span>` : ""}
             </div>
           </div>
         `;
@@ -850,12 +886,10 @@
       document.getElementById("statusPill").textContent = st.label_tw;
       document.getElementById("actionText").textContent = st.action_tw;
 
-      // 更新精簡無年份時間與 3 格 KPI
       document.getElementById("usDateText").textContent = fmtNoYearDate(st.us_close_date);
       document.getElementById("twDateText").textContent = fmtNoYearDate(st.updated_tw);
       renderSummaryKpis(st.summary_line);
 
-      // 更新水管與總經警訊整合格
       const pipeText = (st.active_pipes && st.active_pipes.length) ? st.active_pipes.join("、") : "水管平穩";
       const pipeBadge = document.getElementById("pipeStatusBadge");
       const isPipeOk = pipeText.includes("平穩");
@@ -875,7 +909,6 @@
       const h2Dates = data.h2_only_dates || data.h2_trigger_dates || [];
       const a3Dates = data.a3_trigger_dates || [];
 
-      // 計算四大訊號各自歷史最近一次觸發日期（紅/橘燈合併 H2 與 A3 並標註類型）
       const latestH2 = findLatestSignal(h2Dates, dateIdxMap, dates.length);
       const latestA3 = findLatestSignal(a3Dates, dateIdxMap, dates.length);
       let latestRedOrange = null;
@@ -1008,8 +1041,8 @@
       }
 
       const mainLayout = makeLayout({
-        t: 22, b: 34,
-        legend: { orientation: "h", x: 0.01, y: 1.09, font: { size: 14 } },
+        t: 36, b: 34,
+        legend: { orientation: "h", x: 0.0, y: 1.11, font: { size: 17, color: "#f8fafc" } },
         yaxis: { ticksuffix: "%" },
         shapes: mainShapes,
         annotations: mainAnnotations
