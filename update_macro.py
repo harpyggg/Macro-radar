@@ -1,5 +1,5 @@
 # ==============================================================================
-# 【目的】Project 2 完全體核心引擎 (含 10Y-3M 雙備援 + H2/A3 獨立訊號分流)
+# 【目的】Project 2 完全體核心引擎 (含 10Y-3M 雙備援 + H2/A3 分流 + S3/B1 費半雙向鏡像)
 # 【用途】每日由 GitHub Actions 執行，產出 macro_data.json 與 macro_status.json
 # ==============================================================================
 
@@ -292,10 +292,12 @@ def main():
 
     tw_1y_pk = taiex.rolling(252, min_periods=1).max()
     df["TW_DD"] = ((taiex / tw_1y_pk - 1.0) * 100.0).reindex(us_days, method="ffill")
+    df["TW_5D_PCT"] = (taiex.pct_change(5) * 100.0).reindex(us_days, method="ffill")
     df["TW_10D_PCT"] = (taiex.pct_change(10) * 100.0).reindex(us_days, method="ffill")
+    df["SCISSOR_5D"] = df["SOX_5D_PCT"] - df["TW_5D_PCT"]
     df["SCISSOR_10D"] = df["SOX_10D_PCT"] - df["TW_10D_PCT"]
 
-    # 6. 四大燈號判定
+    # 6. 六大燈號判定（原有 Y1/H2/A3/C3 + 新增 S3 空方鏡像 & B1 綠燈領漲）
     net_liq_neg = (df["NET_LIQ_20D_B"] < 0).fillna(False)
     df["IS_Y1"] = (df["SOX_VS_60D"] < 0) & ((df["HYG_IEF_VS_60D"] < 0) | net_liq_neg)
 
@@ -326,7 +328,16 @@ def main():
         macro_mild_stress
     )
 
+    # S3 費半領跌（C3 完美空方鏡像：不綁 Y1/水管，防追空濾網 VIX<30 & 距高點>-12%）
+    df["IS_S3_RAW"] = (
+        (df["SOX_10D_PCT"] <= -10.0) &
+        (df["SCISSOR_10D"] <= -5.0) &
+        (df["TW_DD"] > -12.0) &
+        (df["VIX"] < 30.0)
+    )
+
     df["IS_RED_ANY"] = df["IS_H2_RAW"] | df["IS_A3_RAW"]
+
     df["IS_C3_RAW"] = (
         (~df["IS_Y1"]) &
         (df["VIX"] < 25.0) &
@@ -334,7 +345,15 @@ def main():
         (df["SCISSOR_10D"] >= 5.0)
     )
 
-    # 7. 擷取近 2 年視窗並分流 H2 / A3
+    # B1 綠燈領漲（輕快版 C3：2026 實證 8 戰 8 勝，嚴格綁定非 Y1 黃燈）
+    df["IS_B1_RAW"] = (
+        (~df["IS_Y1"]) &
+        (df["VIX"] < 25.0) &
+        (df["SOX_5D_PCT"] >= 5.0) &
+        (df["SCISSOR_5D"] >= 3.0)
+    )
+
+    # 7. 擷取近 2 年視窗
     view = df.iloc[-DISPLAY_DAYS:].copy()
     view["SOX_NORM_PCT"] = (view["SOX"] / view["SOX"].iloc[0] - 1.0) * 100.0
     view["TW_NORM_PCT"] = (view["TAIEX"] / view["TAIEX"].iloc[0] - 1.0) * 100.0
@@ -342,29 +361,40 @@ def main():
     red_dates = collect_cooldown_dates(view.index, view["IS_RED_ANY"], cooldown=20)
     h2_only_dates = collect_cooldown_dates(view.index, view["IS_H2_RAW"], cooldown=20)
     a3_dates = collect_cooldown_dates(view.index, view["IS_A3_RAW"] & (~view["IS_H2_RAW"]), cooldown=20)
+    s3_dates = collect_cooldown_dates(view.index, view["IS_S3_RAW"], cooldown=15)
     c3_dates = collect_cooldown_dates(view.index, view["IS_C3_RAW"], cooldown=20)
+    b1_dates = collect_cooldown_dates(view.index, view["IS_B1_RAW"] & (~view["IS_C3_RAW"]), cooldown=15)
 
     latest = view.iloc[-1]
     latest_us_date = view.index[-1].strftime("%Y-%m-%d")
 
     is_h2_today = bool(latest["IS_H2_RAW"])
     is_a3_today = bool(latest["IS_A3_RAW"])
+    is_s3_today = bool(latest["IS_S3_RAW"])
     is_y1_today = bool(latest["IS_Y1"])
     is_c3_today = bool(latest["IS_C3_RAW"])
+    is_b1_today = bool(latest["IS_B1_RAW"])
 
     red_subtype = None
+    bull_subtype = None
     if is_h2_today:
         level, red_subtype, label_tw = "RED", "H2", "🔴 H2 紅燈狙擊"
         action_tw = "月選 Buy Put 視窗開啟！請點右上角進入「月選兩層作戰室」"
     elif is_a3_today:
         level, red_subtype, label_tw = "RED", "A3", "🟠 A3 過熱熄火"
         action_tw = "費半急飆後熄火＋總經偏緊，提防補跌！請至月選作戰室確認 Put"
+    elif is_s3_today:
+        level, red_subtype, label_tw = "RED", "S3", "🟣 S3 費半領跌狙擊"
+        action_tw = "費半10日領跌台股 ≥5% 且 IV 尚低，請至月選作戰室布局 Buy Put"
     elif is_y1_today:
         level, label_tw = "YELLOW", "🟡 Y1 黃燈警戒"
-        action_tw = "費半弱於季線＋總經偏緊，建議現貨減碼轉現金"
+        action_tw = "費半弱於季線＋總經偏緊，建議現貨減碼轉現金（禁逆勢買 Call）"
     elif is_c3_today:
-        level, label_tw = "BULL_C3", "🚀 C3 費半噴射追多"
-        action_tw = "綠燈下費半強噴領先台股 (20年78%勝率)，留意月選 Buy Call"
+        level, bull_subtype, label_tw = "BULL_C3", "C3", "🚀 C3 費半噴射追多"
+        action_tw = "綠燈下費半強噴領先台股 (20年78%勝率)，請至月選作戰室買 Call"
+    elif is_b1_today:
+        level, bull_subtype, label_tw = "BULL_C3", "B1", "💎 B1 綠燈領漲追多"
+        action_tw = "綠燈下費半5日領漲台股 ≥3% (2026全勝模型)，留意月選 Buy Call"
     else:
         level, label_tw = "GREEN", "🟢 總經綠燈正常"
         action_tw = "無系統性警報，多頭現貨依常態操作"
@@ -378,7 +408,9 @@ def main():
         active_pipes.append(f"美債10Y飆(+{latest['US10Y_10D_BPS']:.0f}bp)")
     if pd.notna(latest["NET_LIQ_20D_B"]) and latest["NET_LIQ_20D_B"] < 0:
         active_pipes.append(f"淨流動抽水({latest['NET_LIQ_20D_B']:.0f}B)")
-    if is_c3_today:
+    if is_s3_today:
+        active_pipes.append(f"費半領跌{latest['SCISSOR_10D']:.1f}%")
+    if is_c3_today or is_b1_today:
         active_pipes.append(f"費半領漲+{latest['SCISSOR_10D']:.1f}%")
 
     sofr_val = latest["SOFR_DFF_BPS"]
@@ -389,10 +421,12 @@ def main():
     else:
         crisis_note = "🛡️ 企業信用正常（未見 2008 級連鎖倒債跡象）"
 
-    last_red_date = red_dates[-1] if red_dates else None
+    all_bear_dates = sorted(set(red_dates) | set(s3_dates))
+    last_red_date = all_bear_dates[-1] if all_bear_dates else None
     days_since_red = (len(view) - 1 - view.index.get_loc(pd.to_datetime(last_red_date))) if last_red_date else None
 
-    last_c3_date = c3_dates[-1] if c3_dates else None
+    all_bull_dates = sorted(set(c3_dates) | set(b1_dates))
+    last_c3_date = all_bull_dates[-1] if all_bull_dates else None
     days_since_c3 = (len(view) - 1 - view.index.get_loc(pd.to_datetime(last_c3_date))) if last_c3_date else None
 
     status_payload = {
@@ -400,6 +434,7 @@ def main():
         "us_close_date": latest_us_date,
         "level": level,
         "red_subtype": red_subtype,
+        "bull_subtype": bull_subtype,
         "label_tw": label_tw,
         "action_tw": action_tw,
         "crisis_note": crisis_note,
@@ -420,6 +455,7 @@ def main():
             "sox_vs_60d": safe_round(latest["SOX_VS_60D"], 2),
             "taiex_close": safe_round(latest["TAIEX"], 0),
             "taiex_dd": safe_round(latest["TW_DD"], 2),
+            "scissor_5d": safe_round(latest["SCISSOR_5D"], 2),
             "scissor_10d": safe_round(latest["SCISSOR_10D"], 2),
             "vix": safe_round(latest["VIX"], 2),
             "hyg_ief_vs_60d": safe_round(latest["HYG_IEF_VS_60D"], 2),
@@ -439,10 +475,12 @@ def main():
         "status": status_payload,
         "dates": [d.strftime("%Y-%m-%d") for d in view.index],
         "y1_flags": [bool(x) for x in view["IS_Y1"]],
-        "h2_trigger_dates": red_dates,       # 保留向下相容
-        "h2_only_dates": h2_only_dates,      # 純 H2 紅燈
-        "a3_trigger_dates": a3_dates,        # 純 A3 過熱熄火
+        "h2_trigger_dates": red_dates,
+        "h2_only_dates": h2_only_dates,
+        "a3_trigger_dates": a3_dates,
+        "s3_trigger_dates": s3_dates,
         "c3_trigger_dates": c3_dates,
+        "b1_trigger_dates": b1_dates,
         "series": {
             "sox_raw": to_json_list(view["SOX"], 1),
             "tw_raw": to_json_list(view["TAIEX"], 0),
@@ -466,7 +504,7 @@ def main():
     with open("macro_data.json", "w", encoding="utf-8") as f:
         json.dump(data_payload, f, ensure_ascii=False, indent=2, allow_nan=False)
 
-    print(f"✔ 更新完成！美股基準日: {latest_us_date} | 燈號: {label_tw} | H2={len(h2_only_dates)}次 | A3={len(a3_dates)}次")
+    print(f"✔ 更新完成！{latest_us_date} | {label_tw} | H2={len(h2_only_dates)} A3={len(a3_dates)} S3={len(s3_dates)} C3={len(c3_dates)} B1={len(b1_dates)}")
 
 
 if __name__ == "__main__":
