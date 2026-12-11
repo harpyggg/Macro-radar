@@ -1,5 +1,5 @@
 <!-- ===========================================================================
-  【目的】Project 2 Macro-radar 完全體介面（全橫幅統一 17px 字體 + 訊號觸發整格高亮反白）
+  【目的】Project 2 Macro-radar 完全體介面（鎖定緊湊雙列 Layout + 全 17px 統一字體 + 訊號觸發高亮反白）
   【用途】直接覆蓋部署於 harpyggg.github.io/Macro-radar/index.html
 =========================================================================== -->
 <!DOCTYPE html>
@@ -30,22 +30,21 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 14px 20px 32px;
+      padding: 12px 14px 28px;
       background-color: var(--bg-page);
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
-      line-height: 1.45;
+      line-height: 1.4;
       font-variant-numeric: tabular-nums;
     }
-    /* 針對 24 吋寬螢幕放寬容器，讓統一 17px 排版完整展開 */
-    .container { max-width: 1840px; margin: 0 auto; }
+    .container { max-width: 1860px; margin: 0 auto; }
 
     /* 第一層主圖外框 */
     .main-frame {
       background: var(--bg-card);
       border: 3px solid var(--green);
       border-radius: 12px;
-      padding: 14px 20px 10px;
+      padding: 12px 14px 10px;
       margin-bottom: 16px;
       box-shadow: 0 0 24px rgba(0, 0, 0, 0.45);
       transition: border-color 0.3s ease, box-shadow 0.3s ease;
@@ -58,30 +57,30 @@
     .main-frame.level-MAGENTA { border-color: var(--magenta); box-shadow: 0 0 26px rgba(232, 121, 249, 0.34); }
     .main-frame.level-RED { border-color: var(--red); box-shadow: 0 0 28px rgba(239, 68, 68, 0.38); }
 
-    /* ========== 第一列：系統指揮與狀態列（全 17px 統一字級） ========== */
+    /* ========== 第一列：強制單行左右對齊（全 17px 統一字級） ========== */
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding-bottom: 12px;
+      gap: 10px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border-muted);
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
     .title-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
       flex: 1 1 auto;
       min-width: 0;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
 
     .drawer-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
+      gap: 5px;
+      padding: 5px 10px;
       border-radius: 8px;
       border: 1px solid #3b4b6b;
       background: #1a2438;
@@ -90,6 +89,7 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: background 0.2s, border-color 0.2s;
     }
     .drawer-btn:hover { background: #24324d; border-color: #60a5fa; color: #fff; }
@@ -97,11 +97,12 @@
     .status-pill {
       font-size: var(--ui-font);
       font-weight: 800;
-      padding: 7px 14px;
+      padding: 5px 11px;
       border-radius: 8px;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
       background: rgba(255, 255, 255, 0.05);
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .level-GREEN .status-pill { color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.55); }
     .level-BULL_B1 .status-pill { color: #34d399; border: 1px solid rgba(52, 211, 153, 0.65); }
@@ -115,19 +116,23 @@
       font-size: var(--ui-font);
       font-weight: 600;
       color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
     }
 
     .right-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
     }
     .timestamp-chip {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
+      gap: 6px;
+      padding: 5px 10px;
       border-radius: 8px;
       background: var(--bg-cell);
       border: 1px solid var(--border-muted);
@@ -141,8 +146,8 @@
     .warroom-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 7px 15px;
+      gap: 5px;
+      padding: 5px 12px;
       border-radius: 8px;
       border: 1px solid rgba(56, 189, 248, 0.7);
       background: linear-gradient(135deg, rgba(14, 116, 144, 0.5), rgba(30, 58, 138, 0.65));
@@ -160,17 +165,17 @@
       box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
     }
 
-    /* ========== 第二列：模組化格子數據與訊號列（全 17px 統一字級） ========== */
+    /* ========== 第二列：8 格單行一字排開（全 17px 統一字級） ========== */
     .metrics-grid-row {
       display: grid;
       grid-template-columns:
-        minmax(110px, 0.62fr)
-        minmax(122px, 0.68fr)
-        minmax(90px, 0.50fr)
-        minmax(380px, 1.95fr)
-        repeat(4, minmax(195px, 1fr));
-      gap: 8px;
-      padding: 12px 0 8px;
+        0.60fr
+        0.72fr
+        0.48fr
+        2.45fr
+        repeat(4, 1.25fr);
+      gap: 6px;
+      padding: 10px 0 4px;
       align-items: stretch;
     }
 
@@ -178,11 +183,12 @@
       background: var(--bg-cell);
       border: 1px solid var(--border-muted);
       border-radius: 8px;
-      padding: 8px 12px;
+      padding: 6px 9px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      min-height: 62px;
+      min-height: 54px;
+      min-width: 0;
       transition: background 0.15s, border-color 0.15s, box-shadow 0.2s;
     }
     .grid-card:hover {
@@ -196,9 +202,11 @@
       font-weight: 600;
       display: flex;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 3px;
+      gap: 5px;
+      margin-bottom: 2px;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .card-value {
       font-size: var(--ui-font);
@@ -219,15 +227,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 3px;
+      gap: 6px;
+      margin-bottom: 2px;
     }
     .pipe-badge {
       font-size: var(--ui-font);
       font-weight: 700;
-      padding: 1px 10px;
+      padding: 0 8px;
       border-radius: 6px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .pipe-badge.is-ok {
       color: #4ade80;
@@ -262,7 +271,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
     }
     .sig-date {
       font-size: var(--ui-font);
@@ -311,7 +320,7 @@
     }
 
     .signal-card.is-today .sig-ago.today-pill {
-      padding: 1px 8px;
+      padding: 0 7px;
       border-radius: 6px;
       font-weight: 900;
       color: #090e1a;
@@ -321,7 +330,11 @@
     .signal-card.is-today.sig-c3  .sig-ago.today-pill { background: #67e8f9; }
     .signal-card.is-today.sig-b1  .sig-ago.today-pill { background: #6ee7b7; }
 
-    @media (max-width: 1580px) {
+    /* 僅在極窄螢幕或手機版才折行，桌機與 24 吋螢幕一律維持兩列單行 */
+    @media (max-width: 1220px) {
+      .top-bar { flex-wrap: wrap; }
+      .title-group { flex-wrap: wrap; }
+      .action-text { white-space: normal; }
       .metrics-grid-row {
         grid-template-columns: repeat(4, 1fr);
       }
@@ -330,7 +343,7 @@
       }
     }
 
-    #main-chart { width: 100%; height: 435px; margin-top: 4px; }
+    #main-chart { width: 100%; height: 435px; margin-top: 2px; }
 
     .stack-col { display: flex; flex-direction: column; gap: 12px; }
     .group-divider {
@@ -537,7 +550,7 @@
   </aside>
 
   <div class="container">
-    <!-- 第一層：主圖與統一 17px 雙列格子橫幅 -->
+    <!-- 第一層：主圖與鎖定緊湊雙列 17px 格子橫幅 -->
     <section id="mainFrame" class="main-frame level-GREEN">
       <!-- 第一列：系統指揮、基準日與跳轉 -->
       <div class="top-bar">
@@ -558,7 +571,7 @@
         </div>
       </div>
 
-      <!-- 第二列：統一 17px 一格一格模組化指標與四大訊號履歷 -->
+      <!-- 第二列：8 格單行並排、全 17px 統一字體 -->
       <div class="metrics-grid-row">
         <div class="grid-card">
           <div class="card-label" id="kpi1Label">費半 5 日</div>
@@ -884,7 +897,9 @@
       const frame = document.getElementById("mainFrame");
       frame.className = "main-frame level-" + frameLevel;
       document.getElementById("statusPill").textContent = st.label_tw;
-      document.getElementById("actionText").textContent = st.action_tw;
+      const actionEl = document.getElementById("actionText");
+      actionEl.textContent = st.action_tw;
+      actionEl.title = st.action_tw;
 
       document.getElementById("usDateText").textContent = fmtNoYearDate(st.us_close_date);
       document.getElementById("twDateText").textContent = fmtNoYearDate(st.updated_tw);
@@ -1041,7 +1056,7 @@
       }
 
       const mainLayout = makeLayout({
-        t: 36, b: 34,
+        t: 32, b: 34,
         legend: { orientation: "h", x: 0.0, y: 1.11, font: { size: 17, color: "#f8fafc" } },
         yaxis: { ticksuffix: "%" },
         shapes: mainShapes,
