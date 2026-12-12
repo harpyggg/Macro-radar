@@ -1,9 +1,17 @@
+# ==============================================================================
+# 專案名稱：Project 2 Macro-radar 清晨雙保險日更排程
+# 檔名：.github/workflows/macro_daily.yml（請直接覆蓋您原本的 Daily Macro Radar Update 檔案）
+# 目的用途：週二至週六台灣時間 06:42 與 07:17 自動執行 update_macro.py 更新總經數據。
+# ==============================================================================
+
 name: Daily Macro Radar Update
 
 on:
   schedule:
-    # UTC 22:42 週一至週五 = 台灣時間 06:42 週二至週六 (美股收盤後自動更新)
+    # UTC 22:42 週一至週五 = 台灣時間 06:42 週二至週六 (美股收盤後主班)
     - cron: "42 22 * * 1-5"
+    # UTC 23:17 週一至週五 = 台灣時間 07:17 週二至週六 (錯開 :15 尖峰之備援補跑)
+    - cron: "17 23 * * 1-5"
   workflow_dispatch:
 
 permissions:
@@ -38,5 +46,6 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "chore: daily macro radar update"
+            git pull --rebase
             git push
           fi
