@@ -1,4 +1,7 @@
+# 目的：Project 2 Macro-radar 與情報雷達 Python 執行環境套件清單
+# 用途：供 GitHub Actions 安裝必要套件（補上 beautifulsoup4 解析網頁）
 yfinance>=0.2.40
 pandas>=2.0.0
 numpy>=1.24.0
 requests>=2.31.0
+beautifulsoup4>=4.12.0
