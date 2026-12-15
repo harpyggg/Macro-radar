@@ -1,5 +1,5 @@
 <!-- ===========================================================================
-  【目的】Project 2 Macro-radar 完全體介面（鎖定雙列 17px 排版 + 觸發高亮 + 中央大型總經體檢彈窗）
+  【目的】Project 2 Macro-radar 完全體介面（整合「純總經情報警示列 + 中央情報/90天歷史彈窗 + 副圖連動跳轉」）
   【用途】直接覆蓋部署於 harpyggg.github.io/Macro-radar/index.html
 =========================================================================== -->
 <!DOCTYPE html>
@@ -175,7 +175,7 @@
         2.35fr
         repeat(4, 1.25fr);
       gap: 6px;
-      padding: 10px 0 4px;
+      padding: 10px 0 6px;
       align-items: stretch;
     }
 
@@ -283,10 +283,8 @@
       color: #bfdbfe;
     }
 
-    /* 四大訊號履歷小格（平常乾淨白字，觸發時整格高亮反白） */
-    .signal-card {
-      border-top-width: 3px;
-    }
+    /* 四大訊號履歷小格 */
+    .signal-card { border-top-width: 3px; }
     .signal-card.sig-red { border-top-color: var(--red); }
     .signal-card.sig-s3  { border-top-color: var(--magenta); }
     .signal-card.sig-c3  { border-top-color: var(--cyan); }
@@ -298,31 +296,18 @@
       justify-content: space-between;
       gap: 4px;
     }
-    .sig-date {
-      font-size: var(--ui-font);
-      font-weight: 700;
-      color: #ffffff;
-      white-space: nowrap;
-    }
-    .sig-ago {
-      font-size: var(--ui-font);
-      font-weight: 600;
-      color: #e2e8f0;
-      white-space: nowrap;
-    }
+    .sig-date { font-size: var(--ui-font); font-weight: 700; color: #ffffff; white-space: nowrap; }
+    .sig-ago { font-size: var(--ui-font); font-weight: 600; color: #e2e8f0; white-space: nowrap; }
 
-    /* 昨日剛觸發（1日前） */
     .signal-card.is-recent-1d.sig-red { border: 1.5px solid #ef4444; background: rgba(239, 68, 68, 0.12); }
     .signal-card.is-recent-1d.sig-s3  { border: 1.5px solid #e879f9; background: rgba(232, 121, 249, 0.12); }
     .signal-card.is-recent-1d.sig-c3  { border: 1.5px solid #22d3ee; background: rgba(34, 211, 238, 0.12); }
     .signal-card.is-recent-1d.sig-b1  { border: 1.5px solid #34d399; background: rgba(52, 211, 153, 0.12); }
-
     .signal-card.is-recent-1d.sig-red .sig-ago { color: #fca5a5; font-weight: 800; }
     .signal-card.is-recent-1d.sig-s3  .sig-ago { color: #f5d0fe; font-weight: 800; }
     .signal-card.is-recent-1d.sig-c3  .sig-ago { color: #a5f3fc; font-weight: 800; }
     .signal-card.is-recent-1d.sig-b1  .sig-ago { color: #a7f3d0; font-weight: 800; }
 
-    /* 今日觸發（0日前）：整格發光高亮 ＋ 反白實心標籤 */
     .signal-card.is-today.sig-red {
       border: 2px solid #f87171;
       background: linear-gradient(135deg, rgba(239, 68, 68, 0.34), rgba(153, 27, 27, 0.45));
@@ -344,26 +329,95 @@
       box-shadow: 0 0 18px rgba(52, 211, 153, 0.45);
     }
     .signal-card.is-today .sig-ago.today-pill {
-      padding: 0 7px;
-      border-radius: 6px;
-      font-weight: 900;
-      color: #090e1a;
+      padding: 0 7px; border-radius: 6px; font-weight: 900; color: #090e1a;
     }
     .signal-card.is-today.sig-red .sig-ago.today-pill { background: #fca5a5; }
     .signal-card.is-today.sig-s3  .sig-ago.today-pill { background: #f5d0fe; }
     .signal-card.is-today.sig-c3  .sig-ago.today-pill { background: #67e8f9; }
     .signal-card.is-today.sig-b1  .sig-ago.today-pill { background: #6ee7b7; }
 
+    /* ========== 新增：第三列精簡「純總經情報警示列」 ========== */
+    .intel-alert-bar {
+      width: 100%;
+      margin: 4px 0 6px;
+      padding: 8px 14px;
+      background: linear-gradient(90deg, #162033 0%, #131c2e 100%);
+      border: 1px solid #2e3e5c;
+      border-left: 4px solid var(--green);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      transition: background 0.15s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .intel-alert-bar:hover {
+      background: linear-gradient(90deg, #1d2b44 0%, #18233a 100%);
+      border-color: #60a5fa;
+      box-shadow: 0 0 14px rgba(96, 165, 250, 0.22);
+    }
+    .intel-alert-bar.intel-GREEN  { border-left-color: var(--green); }
+    .intel-alert-bar.intel-YELLOW { border-left-color: var(--yellow); background: linear-gradient(90deg, rgba(250, 204, 21, 0.08), #131c2e); }
+    .intel-alert-bar.intel-RED    { border-left-color: var(--red); background: linear-gradient(90deg, rgba(239, 68, 68, 0.14), #131c2e); }
+
+    .intel-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 auto;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    .intel-bar-badge {
+      font-size: var(--ui-font);
+      font-weight: 800;
+      padding: 1px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .intel-bar-badge.b-GREEN  { color: #4ade80; background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.4); }
+    .intel-bar-badge.b-YELLOW { color: #fde047; background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.45); }
+    .intel-bar-badge.b-RED    { color: #0f172a; background: #fca5a5; border: 1px solid #ef4444; font-weight: 900; }
+
+    .intel-bar-headline {
+      font-size: var(--ui-font);
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .intel-countdown-chip {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 1px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .intel-bar-cta {
+      font-size: var(--ui-font);
+      font-weight: 700;
+      color: #93c5fd;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     @media (max-width: 1220px) {
       .top-bar { flex-wrap: wrap; }
       .title-group { flex-wrap: wrap; }
       .action-text { white-space: normal; }
-      .metrics-grid-row {
-        grid-template-columns: repeat(4, 1fr);
-      }
-      .pipe-summary-btn {
-        grid-column: span 4;
-      }
+      .metrics-grid-row { grid-template-columns: repeat(4, 1fr); }
+      .pipe-summary-btn { grid-column: span 4; }
+      .intel-alert-bar { flex-wrap: wrap; }
+      .intel-bar-headline { white-space: normal; }
     }
 
     #main-chart { width: 100%; height: 435px; margin-top: 2px; }
@@ -398,77 +452,51 @@
       border-color: #38bdf8;
       box-shadow: 0 0 24px rgba(56, 189, 248, 0.55);
     }
-    .pipe-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
+    .pipe-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; gap: 10px; flex-wrap: wrap; }
+    .pipe-title-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .pipe-title { font-size: 17px; font-weight: 700; color: #f8fafc; }
+    .pipe-intel-tag {
+      display: none;
+      font-size: 14px;
+      font-weight: 800;
+      color: #fde047;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      border-radius: 6px;
+      padding: 1px 8px;
+      cursor: pointer;
+    }
+    .pipe-intel-tag.active { display: inline-block; }
+    .pipe-intel-tag:hover { background: rgba(250, 204, 21, 0.25); }
     .pipe-val { font-size: 18px; font-weight: 800; }
     .pipe-plot { width: 100%; height: 195px; }
     .footer-note { margin-top: 20px; text-align: center; font-size: 15px; color: #94a3b8; }
 
     /* ========== 左側抽屜：實戰手冊 ========== */
     .drawer-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.72);
-      z-index: 9000;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72);
+      z-index: 9000; opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
     }
     .drawer-overlay.open { opacity: 1; pointer-events: auto; }
-
     .drawer-panel {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 560px;
-      max-width: 95vw;
-      background: #0f172a;
-      border-right: 2px solid #334155;
-      z-index: 9500;
-      transform: translateX(-100%);
-      transition: transform 0.25s ease;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 12px 0 36px rgba(0, 0, 0, 0.75);
+      position: fixed; top: 0; left: 0; bottom: 0; width: 560px; max-width: 95vw;
+      background: #0f172a; border-right: 2px solid #334155; z-index: 9500;
+      transform: translateX(-100%); transition: transform 0.25s ease;
+      display: flex; flex-direction: column; box-shadow: 12px 0 36px rgba(0, 0, 0, 0.75);
     }
     .drawer-panel.open { transform: translateX(0); }
-
     .drawer-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 20px;
-      border-bottom: 1px solid #1e293b;
-      background: #111c33;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 20px; border-bottom: 1px solid #1e293b; background: #111c33;
     }
     .drawer-head h2 { margin: 0; font-size: 20px; color: #f8fafc; }
     .drawer-close {
-      background: #1e293b;
-      border: 1px solid #475569;
-      color: #f8fafc;
-      font-size: 16px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 6px;
-      cursor: pointer;
+      background: #1e293b; border: 1px solid #475569; color: #f8fafc;
+      font-size: 16px; font-weight: 700; padding: 5px 12px; border-radius: 6px; cursor: pointer;
     }
     .drawer-close:hover { background: #334155; }
-
-    .drawer-body {
-      padding: 18px 22px 32px;
-      overflow-y: auto;
-      font-size: 15.5px;
-      color: #e2e8f0;
-      line-height: 1.65;
-    }
-    .drawer-body h3 {
-      margin: 18px 0 8px;
-      padding-bottom: 4px;
-      border-bottom: 1px solid #334155;
-      font-size: 17px;
-      color: #38bdf8;
-    }
+    .drawer-body { padding: 18px 22px 32px; overflow-y: auto; font-size: 15.5px; color: #e2e8f0; line-height: 1.65; }
+    .drawer-body h3 { margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 1px solid #334155; font-size: 17px; color: #38bdf8; }
     .drawer-body h3:first-child { margin-top: 0; }
     .drawer-body ul { margin: 6px 0 12px; padding-left: 20px; }
     .drawer-body li { margin-bottom: 6px; }
@@ -478,198 +506,113 @@
     .tag-s3 { color: #e879f9; font-weight: 800; }
     .tag-b1 { color: #34d399; font-weight: 800; }
     .tag-c3 { color: #22d3ee; font-weight: 800; }
-    .spec-box {
-      background: #1e293b;
-      border: 1px solid #3b4b6b;
-      border-radius: 8px;
-      padding: 10px 14px;
-      margin-top: 8px;
-    }
+    .spec-box { background: #1e293b; border: 1px solid #3b4b6b; border-radius: 8px; padding: 10px 14px; margin-top: 8px; }
 
-    /* ========== 螢幕正中央：大型總經流動性體檢彈跳視窗（17px+ 舒適大字體） ========== */
+    /* ========== 螢幕正中央：大型彈跳視窗共用樣式（總經體檢 + 情報雷達共用） ========== */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      backdrop-filter: blur(3px);
-      z-index: 9600;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(3px); z-index: 9600; display: none;
+      align-items: center; justify-content: center; padding: 20px;
     }
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
     .diag-modal {
-      width: 1020px;
-      max-width: 95vw;
-      max-height: 88vh;
-      background: #0f172a;
-      border: 2px solid #3b4f73;
-      border-radius: 14px;
+      width: 1020px; max-width: 95vw; max-height: 88vh;
+      background: #0f172a; border: 2px solid #3b4f73; border-radius: 14px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      display: flex; flex-direction: column; overflow: hidden;
     }
     .diag-modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 16px 22px;
-      background: #131f38;
-      border-bottom: 1px solid #263552;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 16px 22px; background: #131f38; border-bottom: 1px solid #263552;
     }
-    .diag-modal-title {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 20px;
-      font-weight: 800;
-      color: #f8fafc;
-    }
+    .diag-modal-title { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 800; color: #f8fafc; }
     .diag-modal-close {
-      background: #1e293b;
-      border: 1px solid #475569;
-      color: #f8fafc;
-      font-size: 17px;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 8px;
-      cursor: pointer;
+      background: #1e293b; border: 1px solid #475569; color: #f8fafc;
+      font-size: 17px; font-weight: 700; padding: 6px 14px; border-radius: 8px; cursor: pointer;
     }
     .diag-modal-close:hover { background: #334155; border-color: #94a3b8; }
 
-    .diag-modal-body {
-      padding: 18px 22px 24px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .diag-modal-body { padding: 18px 22px 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
     .diag-summary-banner {
-      background: #162033;
-      border: 1px solid #334155;
-      border-left: 4px solid #facc15;
-      border-radius: 10px;
-      padding: 12px 16px;
-      font-size: 17px;
-      font-weight: 700;
-      color: #fde68a;
-      line-height: 1.55;
+      background: #162033; border: 1px solid #334155; border-left: 4px solid #facc15;
+      border-radius: 10px; padding: 12px 16px; font-size: 17px; font-weight: 700;
+      color: #fde68a; line-height: 1.55;
     }
-    .diag-group-title {
-      font-size: 17px;
-      font-weight: 800;
-      padding: 5px 10px;
-      border-radius: 6px;
-      margin-top: 4px;
-    }
+    .diag-group-title { font-size: 17px; font-weight: 800; padding: 5px 10px; border-radius: 6px; margin-top: 4px; }
     .diag-group-title.grp-a { background: rgba(127, 29, 29, 0.28); border-left: 4px solid #ef4444; color: #fca5a5; }
     .diag-group-title.grp-b { background: rgba(120, 53, 15, 0.25); border-left: 4px solid #fbbf24; color: #fde68a; }
     .diag-group-title.grp-c { background: rgba(19, 78, 74, 0.26); border-left: 4px solid #2dd4bf; color: #99f6e4; }
 
     .diag-item-card {
-      background: #162033;
-      border: 1px solid #263248;
-      border-radius: 10px;
-      padding: 13px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      background: #162033; border: 1px solid #263248; border-radius: 10px;
+      padding: 13px 16px; display: flex; flex-direction: column; gap: 8px;
     }
     .diag-item-card.diag-weak  { border-color: rgba(250, 204, 21, 0.55); background: rgba(250, 204, 21, 0.06); }
     .diag-item-card.diag-alert { border-color: rgba(239, 68, 68, 0.7); background: rgba(239, 68, 68, 0.10); }
+    .diag-item-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .diag-item-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .diag-item-name { font-size: 17px; font-weight: 800; color: #f8fafc; }
+    .diag-status-tag { font-size: 17px; font-weight: 800; padding: 1px 10px; border-radius: 6px; }
+    .diag-status-tag.tag-ok    { color: #4ade80; background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.35); }
+    .diag-status-tag.tag-weak  { color: #fde047; background: rgba(250, 204, 21, 0.15); border: 1px solid rgba(250, 204, 21, 0.45); }
+    .diag-status-tag.tag-alert { color: #0f172a; background: #fca5a5; border: 1px solid #ef4444; font-weight: 900; }
+    .diag-item-right { display: flex; align-items: center; gap: 12px; }
+    .diag-metric-val { font-size: 17px; font-weight: 800; color: #f8fafc; }
+    .diag-jump-btn {
+      font-family: inherit; font-size: 17px; font-weight: 700; padding: 3px 11px;
+      border-radius: 7px; border: 1px solid #3b4f73; background: #1e293b; color: #93c5fd;
+      cursor: pointer; white-space: nowrap; transition: background 0.15s, border-color 0.15s;
+    }
+    .diag-jump-btn:hover { background: #283852; border-color: #60a5fa; color: #ffffff; }
+    .diag-item-desc { font-size: 17px; color: #e2e8f0; line-height: 1.6; }
 
-    .diag-item-top {
+    /* 情報彈窗分頁與歷史樣式 */
+    .intel-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 10px 22px 0;
+      background: #131f38;
+      border-bottom: 1px solid #263552;
+    }
+    .intel-tab-btn {
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+    }
+    .intel-tab-btn.active {
+      background: #0f172a;
+      color: #f8fafc;
+      border-color: #263552;
+    }
+    .intel-hist-day {
+      background: #162033;
+      border: 1px solid #263248;
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+    .intel-hist-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      margin-bottom: 6px;
       flex-wrap: wrap;
-    }
-    .diag-item-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .diag-item-name {
-      font-size: 17px;
-      font-weight: 800;
-      color: #f8fafc;
-    }
-    .diag-status-tag {
-      font-size: 17px;
-      font-weight: 800;
-      padding: 1px 10px;
-      border-radius: 6px;
-    }
-    .diag-status-tag.tag-ok    { color: #4ade80; background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.35); }
-    .diag-status-tag.tag-weak  { color: #fde047; background: rgba(250, 204, 21, 0.15); border: 1px solid rgba(250, 204, 21, 0.45); }
-    .diag-status-tag.tag-alert { color: #0f172a; background: #fca5a5; border: 1px solid #ef4444; font-weight: 900; }
-
-    .diag-item-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .diag-metric-val {
-      font-size: 17px;
-      font-weight: 800;
-      color: #f8fafc;
-    }
-    .diag-jump-btn {
-      font-family: inherit;
-      font-size: 17px;
-      font-weight: 700;
-      padding: 3px 11px;
-      border-radius: 7px;
-      border: 1px solid #3b4f73;
-      background: #1e293b;
-      color: #93c5fd;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s, border-color 0.15s;
-    }
-    .diag-jump-btn:hover {
-      background: #283852;
-      border-color: #60a5fa;
-      color: #ffffff;
-    }
-    .diag-item-desc {
-      font-size: 17px;
-      color: #e2e8f0;
-      line-height: 1.6;
     }
 
     #customTooltip {
-      position: fixed;
-      z-index: 9999;
-      pointer-events: none;
-      display: none;
-      background: #f8fafc;
-      color: #0f172a;
-      border: 2px solid #475569;
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.55;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
-      min-width: 245px;
-      white-space: nowrap;
+      position: fixed; z-index: 9999; pointer-events: none; display: none;
+      background: #f8fafc; color: #0f172a; border: 2px solid #475569; border-radius: 8px;
+      padding: 10px 14px; font-size: 15px; font-weight: 700; line-height: 1.55;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65); min-width: 245px; white-space: nowrap;
     }
-    .tt-date {
-      font-size: 15px;
-      font-weight: 800;
-      color: #1e293b;
-      border-bottom: 1px solid #cbd5e1;
-      padding-bottom: 4px;
-      margin-bottom: 5px;
-    }
+    .tt-date { font-size: 15px; font-weight: 800; color: #1e293b; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin-bottom: 5px; }
     .tt-row { display: flex; align-items: center; gap: 7px; }
     .tt-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
   </style>
@@ -747,9 +690,25 @@
         </div>
         <button id="macroModalClose" class="diag-modal-close">✕ 關閉</button>
       </div>
-      <div class="diag-modal-body" id="macroModalBody">
-        <!-- 動態由 JS 依照 A -> B -> C 順序渲染 -->
+      <div class="diag-modal-body" id="macroModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 螢幕正中央：純總經戰情情報彈窗（今日情報 + 近90天實證歷史） -->
+  <div id="intelModalOverlay" class="modal-backdrop" aria-hidden="true">
+    <div class="diag-modal" role="dialog" aria-modal="true" aria-labelledby="intelModalTitle">
+      <div class="diag-modal-head">
+        <div class="diag-modal-title" id="intelModalTitle">
+          <span>📡 純總經戰情情報雷達</span>
+          <span class="intel-bar-badge b-GREEN" id="intelModalStatusBadge">--</span>
+        </div>
+        <button id="intelModalClose" class="diag-modal-close">✕ 關閉</button>
       </div>
+      <div class="intel-tabs">
+        <button type="button" id="intelTabToday" class="intel-tab-btn active">📰 今日高純度情報</button>
+        <button type="button" id="intelTabHistory" class="intel-tab-btn">🗂️ 歷史實證紀錄 (近90天)</button>
+      </div>
+      <div class="diag-modal-body" id="intelModalBody"></div>
     </div>
   </div>
 
@@ -790,7 +749,6 @@
           <div class="card-value val-neutral" id="kpi3Val">--</div>
         </div>
 
-        <!-- 格 4：總經流動性體檢按鈕（無 ... 截斷、狀態與燈號一致） -->
         <button type="button" id="macroCheckBtn" class="grid-card pipe-summary-btn state-ok">
           <div class="pipe-summary-head">
             <span class="card-label" style="margin-bottom:0;">🔍 總經流動性體檢</span>
@@ -802,16 +760,28 @@
         <div id="signalCardsMount" style="display: contents;"></div>
       </div>
 
+      <!-- 第三列：純總經情報警示列（點擊展開中央情報方塊＋90天紀錄） -->
+      <button type="button" id="intelAlertBar" class="intel-alert-bar intel-GREEN">
+        <div class="intel-bar-left" id="intelBarLeft">
+          <span class="intel-bar-badge b-GREEN" id="intelBarBadge">📡 總經情報載入中</span>
+          <span class="intel-bar-headline" id="intelBarHeadline">正在讀取最新路透社／MoneyDJ／官方情報...</span>
+        </div>
+        <span class="intel-bar-cta">點擊查看情報與 90 日紀錄 ➔</span>
+      </button>
+
       <div id="main-chart"></div>
     </section>
 
-    <!-- 第二層：7 張全寬單欄指標圖（依 A 急性引爆 -> B 體質 -> C 水位 重新排序，100% 垂直對齊） -->
+    <!-- 第二層：7 張全寬單欄指標圖（依 A 急性引爆 -> B 體質 -> C 水位 重新排序） -->
     <section class="stack-col">
       <div class="group-divider grp-a">【A 類｜急性引爆點】最先出事，直接觸發對沖基金去槓桿拋售</div>
 
       <div class="pipe-card" id="pipe-card-jpy">
         <div class="pipe-header">
-          <span class="pipe-title">1. 日圓 5 日急升速度（紅虛線 ≤ -1.8% 套息平倉警戒）</span>
+          <div class="pipe-title-wrap">
+            <span class="pipe-title">1. 日圓 5 日急升速度（紅虛線 ≤ -1.8% 套息平倉警戒）</span>
+            <span id="intel-tag-1" class="pipe-intel-tag" onclick="openIntelForToday()">📰 今日有相關情報</span>
+          </div>
           <span id="val-jpy" class="pipe-val">--</span>
         </div>
         <div id="chart-jpy" class="pipe-plot"></div>
@@ -819,7 +789,10 @@
 
       <div class="pipe-card" id="pipe-card-us10y">
         <div class="pipe-header">
-          <span class="pipe-title">2. 美債 10Y 殖利率 10 日跳升（紅虛線 ≥ +25bp 殺估值警戒）</span>
+          <div class="pipe-title-wrap">
+            <span class="pipe-title">2. 美債 10Y 殖利率 10 日跳升（紅虛線 ≥ +25bp 殺估值警戒）</span>
+            <span id="intel-tag-2" class="pipe-intel-tag" onclick="openIntelForToday()">📰 今日有相關情報</span>
+          </div>
           <span id="val-us10y" class="pipe-val">--</span>
         </div>
         <div id="chart-us10y" class="pipe-plot"></div>
@@ -829,7 +802,10 @@
 
       <div class="pipe-card" id="pipe-card-credit">
         <div class="pipe-header">
-          <span class="pipe-title">3. 企業信用壓力（HYG/IEF 偏離季線 %，紅虛線 &lt; 0% 偏弱）</span>
+          <div class="pipe-title-wrap">
+            <span class="pipe-title">3. 企業信用壓力（HYG/IEF 偏離季線 %，紅虛線 &lt; 0% 偏弱）</span>
+            <span id="intel-tag-3" class="pipe-intel-tag" onclick="openIntelForToday()">📰 今日有相關情報</span>
+          </div>
           <span id="val-credit" class="pipe-val">--</span>
         </div>
         <div id="chart-credit" class="pipe-plot"></div>
@@ -837,7 +813,10 @@
 
       <div class="pipe-card" id="pipe-card-sofr">
         <div class="pipe-header">
-          <span class="pipe-title">4. 銀行隔夜拆款壓力（SOFR - DFF 基點 bps，紅虛線 ≥ +6bp 緊繃｜留意季底作帳假警報）</span>
+          <div class="pipe-title-wrap">
+            <span class="pipe-title">4. 銀行隔夜拆款壓力（SOFR - DFF 基點 bps，紅虛線 ≥ +6bp 緊繃｜留意季底作帳假警報）</span>
+            <span id="intel-tag-4" class="pipe-intel-tag" onclick="openIntelForToday()">📰 今日有相關情報</span>
+          </div>
           <span id="val-sofr" class="pipe-val">--</span>
         </div>
         <div id="chart-sofr" class="pipe-plot"></div>
@@ -847,7 +826,10 @@
 
       <div class="pipe-card" id="pipe-card-liq">
         <div class="pipe-header">
-          <span class="pipe-title">5. 美元淨流動性 4 週變化（十億美元，紅虛線 &lt; 0 B 抽水）</span>
+          <div class="pipe-title-wrap">
+            <span class="pipe-title">5. 美元淨流動性 4 週變化（十億美元，紅虛線 &lt; 0 B 抽水）</span>
+            <span id="intel-tag-5" class="pipe-intel-tag" onclick="openIntelForToday()">📰 今日有相關情報</span>
+          </div>
           <span id="val-liq" class="pipe-val">--</span>
         </div>
         <div id="chart-liq" class="pipe-plot"></div>
@@ -855,7 +837,10 @@
 
       <div class="pipe-card" id="pipe-card-t10y3m">
         <div class="pipe-header">
-          <span class="pipe-title">6. 10Y - 3M 公債利差（紅虛線 0%，&lt; 0 倒掛／長期倒掛後急翻正警戒）</span>
+          <div class="pipe-title-wrap">
+            <span class="pipe-title">6. 10Y - 3M 公債利差（紅虛線 0%，&lt; 0 倒掛／長期倒掛後急翻正警戒）</span>
+            <span id="intel-tag-6" class="pipe-intel-tag" onclick="openIntelForToday()">📰 今日有相關情報</span>
+          </div>
           <span id="val-t10y3m" class="pipe-val">--</span>
         </div>
         <div id="chart-t10y3m" class="pipe-plot"></div>
@@ -863,7 +848,10 @@
 
       <div class="pipe-card" id="pipe-card-oil">
         <div class="pipe-header">
-          <span class="pipe-title">7. WTI 原油價格走勢（CL=F 實體景氣與通膨溫度計｜無紅虛線）</span>
+          <div class="pipe-title-wrap">
+            <span class="pipe-title">7. WTI 原油價格走勢（CL=F 實體景氣與通膨溫度計｜無紅虛線）</span>
+            <span id="intel-tag-7" class="pipe-intel-tag" onclick="openIntelForToday()">📰 今日有相關情報</span>
+          </div>
           <span id="val-oil" class="pipe-val">--</span>
         </div>
         <div id="chart-oil" class="pipe-plot"></div>
@@ -871,7 +859,7 @@
     </section>
 
     <div class="footer-note">
-      Project 2 宏觀總經雷達（A/B/C 急迫性排序 × 費半雙向領先鏡像 S3/B1/C3）｜ 每日台灣清晨 06:42 自動更新
+      Project 2 宏觀總經雷達（A/B/C 急迫性排序 × 純總經情報守門員）｜ 每日台灣清晨 06:42 &amp; 07:55 自動更新
     </div>
   </div>
 
@@ -902,16 +890,56 @@
     macroModalOverlay.addEventListener("click", (e) => {
       if (e.target === macroModalOverlay) toggleDiagModal(false);
     });
+
+    // 中央情報彈跳視窗控制
+    const intelModalOverlay = document.getElementById("intelModalOverlay");
+    let INTEL_DATA = null;
+    let INTEL_ACTIVE_TAB = "today";
+    const JUMP_CARD_MAP = {
+      1: "pipe-card-jpy",
+      2: "pipe-card-us10y",
+      3: "pipe-card-credit",
+      4: "pipe-card-sofr",
+      5: "pipe-card-liq",
+      6: "pipe-card-t10y3m",
+      7: "pipe-card-oil"
+    };
+
+    function toggleIntelModal(open) {
+      intelModalOverlay.classList.toggle("open", open);
+      intelModalOverlay.setAttribute("aria-hidden", String(!open));
+    }
+    function openIntelForToday() {
+      INTEL_ACTIVE_TAB = "today";
+      renderIntelModalContent();
+      toggleIntelModal(true);
+    }
+    document.getElementById("intelAlertBar").addEventListener("click", openIntelForToday);
+    document.getElementById("intelModalClose").addEventListener("click", () => toggleIntelModal(false));
+    intelModalOverlay.addEventListener("click", (e) => {
+      if (e.target === intelModalOverlay) toggleIntelModal(false);
+    });
+    document.getElementById("intelTabToday").addEventListener("click", () => {
+      INTEL_ACTIVE_TAB = "today";
+      renderIntelModalContent();
+    });
+    document.getElementById("intelTabHistory").addEventListener("click", () => {
+      INTEL_ACTIVE_TAB = "history";
+      renderIntelModalContent();
+    });
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         toggleDiagModal(false);
+        toggleIntelModal(false);
         toggleDrawer(false);
       }
     });
 
-    // 點擊 [↘ 看走勢] 關閉彈窗並平滑定位到目標圖表
+    // 點擊 [↘ 看走勢] 或 [↘ 跳轉副圖] 關閉彈窗並平滑定位到目標圖表
     function jumpToPipeChart(cardId) {
       toggleDiagModal(false);
+      toggleIntelModal(false);
       const target = document.getElementById(cardId);
       if (!target) return;
       target.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -919,6 +947,152 @@
       void target.offsetWidth;
       target.classList.add("card-flash");
       setTimeout(() => target.classList.remove("card-flash"), 1900);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderIntelModalContent() {
+      document.getElementById("intelTabToday").classList.toggle("active", INTEL_ACTIVE_TAB === "today");
+      document.getElementById("intelTabHistory").classList.toggle("active", INTEL_ACTIVE_TAB === "history");
+      const body = document.getElementById("intelModalBody");
+
+      if (!INTEL_DATA) {
+        body.innerHTML = `<div class="diag-summary-banner">尚未產生 macro_intel.json，請等待下次 GitHub Actions 排程（06:42 / 07:55）或手動觸發後重新整理。</div>`;
+        return;
+      }
+
+      if (INTEL_ACTIVE_TAB === "today") {
+        const card = INTEL_DATA.alert_card || {};
+        const items = INTEL_DATA.modal_items || [];
+        const countdowns = card.countdown_events || [];
+        const countdownHtml = countdowns.length
+          ? `<div style="margin-top:6px; color:#cbd5e1; font-weight:600;">⏳ 未來 48~72h 美日重大排程：${countdowns.map(escapeHtml).join(" ｜ ")}</div>`
+          : `<div style="margin-top:6px; color:#cbd5e1; font-weight:600;">⏳ 未來 48~72h 暫無美日 High 等級排程</div>`;
+
+        const itemsHtml = items.length
+          ? items.map(it => {
+              const chartNum = Number(it.jump_to_chart);
+              const cardId = JUMP_CARD_MAP[chartNum];
+              const actionBtn = cardId
+                ? `<button type="button" class="diag-jump-btn" onclick="jumpToPipeChart('${cardId}')">↘ 看副圖 ${chartNum}</button>`
+                : `<span class="diag-status-tag tag-ok">📖 彈窗內閱讀</span>`;
+              const stateCls = card.status === "RED" ? "diag-alert" : (card.status === "YELLOW" ? "diag-weak" : "");
+              return `
+                <div class="diag-item-card ${stateCls}">
+                  <div class="diag-item-top">
+                    <div class="diag-item-left">
+                      <span class="diag-status-tag tag-weak">${escapeHtml(it.tag || "總經情報")}</span>
+                      <span class="diag-item-name">${escapeHtml(it.title_zh)}</span>
+                    </div>
+                    <div class="diag-item-right">${actionBtn}</div>
+                  </div>
+                  <div class="diag-item-desc">${escapeHtml(it.summary_zh)}</div>
+                </div>
+              `;
+            }).join("")
+          : `<div class="diag-item-card"><div class="diag-item-desc">🟢 今日市場無極端波動、重大政策轉折或跨市場黑天鵝，維持既定紀律觀察線圖即可。</div></div>`;
+
+        body.innerHTML = `
+          <div class="diag-summary-banner">
+            <div>📌 今日情報總結（更新：${escapeHtml(INTEL_DATA.updated_tw)}）：${escapeHtml(card.headline || "市場平穩")}</div>
+            ${countdownHtml}
+          </div>
+          ${itemsHtml}
+        `;
+      } else {
+        const hist = INTEL_DATA.history || [];
+        if (!hist.length) {
+          body.innerHTML = `<div class="diag-item-card"><div class="diag-item-desc">目前尚無歷史實證紀錄，隨著每日排程累積，這裡會自動保存過去 90 天的極端事件供您對照線圖回測。</div></div>`;
+          return;
+        }
+        body.innerHTML = hist.map(h => {
+          const st = h.status || "GREEN";
+          const stCls = st === "RED" ? "b-RED" : (st === "YELLOW" ? "b-YELLOW" : "b-GREEN");
+          const hItems = h.items || [];
+          const subList = hItems.length
+            ? hItems.map(it => {
+                const cNum = Number(it.jump_to_chart);
+                const cId = JUMP_CARD_MAP[cNum];
+                const jumpLink = cId
+                  ? `<button type="button" class="diag-jump-btn" style="font-size:14px; padding:1px 8px;" onclick="jumpToPipeChart('${cId}')">↘ 副圖${cNum}</button>`
+                  : "";
+                return `<li style="margin-bottom:6px;"><strong>[${escapeHtml(it.tag)}] ${escapeHtml(it.title_zh)}</strong> ${jumpLink}<br><span style="color:#cbd5e1;">${escapeHtml(it.summary_zh)}</span></li>`;
+              }).join("")
+            : `<li style="color:#94a3b8;">當日無極端異常新聞</li>`;
+
+          return `
+            <div class="intel-hist-day">
+              <div class="intel-hist-head">
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <span style="font-size:17px; font-weight:800; color:#f8fafc;">📅 ${escapeHtml(h.date)}</span>
+                  <span class="intel-bar-badge ${stCls}">${escapeHtml(st)}</span>
+                  <span style="font-size:16px; font-weight:700; color:#e2e8f0;">${escapeHtml(h.headline)}</span>
+                </div>
+              </div>
+              <ul style="margin:6px 0 0; padding-left:20px; font-size:15.5px; color:#f8fafc;">${subList}</ul>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    async function loadIntelRadar() {
+      const bar = document.getElementById("intelAlertBar");
+      const badge = document.getElementById("intelBarBadge");
+      const headlineEl = document.getElementById("intelBarHeadline");
+      const barLeft = document.getElementById("intelBarLeft");
+      const modalBadge = document.getElementById("intelModalStatusBadge");
+
+      try {
+        const resp = await fetch("macro_intel.json?t=" + Date.now());
+        if (!resp.ok) throw new Error("尚未建立 macro_intel.json");
+        INTEL_DATA = await resp.json();
+
+        const card = INTEL_DATA.alert_card || {};
+        const items = INTEL_DATA.modal_items || [];
+        const status = ["GREEN", "YELLOW", "RED"].includes(card.status) ? card.status : "GREEN";
+        const statusLabel = status === "RED" ? `🔴 極端警報 (${items.length}則)` :
+                            (status === "YELLOW" ? `🟡 焦點警示 (${items.length}則)` :
+                            (items.length ? `🟢 情報 (${items.length}則)` : "🟢 情報平穩"));
+
+        bar.className = `intel-alert-bar intel-${status}`;
+        badge.className = `intel-bar-badge b-${status}`;
+        badge.textContent = statusLabel;
+        modalBadge.className = `intel-bar-badge b-${status}`;
+        modalBadge.textContent = statusLabel;
+        headlineEl.textContent = card.headline || "今日無異常總經事件";
+
+        // 附加最多 2 個倒數預告標籤在警示列上
+        barLeft.querySelectorAll(".intel-countdown-chip").forEach(el => el.remove());
+        (card.countdown_events || []).slice(0, 2).forEach(ev => {
+          const chip = document.createElement("span");
+          chip.className = "intel-countdown-chip";
+          chip.textContent = "⏳ " + ev;
+          barLeft.appendChild(chip);
+        });
+
+        // 在對應的副圖 1~7 標題旁亮起新聞標籤
+        for (let i = 1; i <= 7; i++) {
+          const el = document.getElementById(`intel-tag-${i}`);
+          if (el) el.classList.remove("active");
+        }
+        items.forEach(it => {
+          const n = Number(it.jump_to_chart);
+          if (n >= 1 && n <= 7) {
+            const el = document.getElementById(`intel-tag-${n}`);
+            if (el) el.classList.add("active");
+          }
+        });
+      } catch (err) {
+        badge.textContent = "📡 情報待啟動";
+        headlineEl.textContent = "等待排程產生 macro_intel.json（不影響主圖與 7 副圖運作）";
+      }
     }
 
     function makeLayout(extra = {}) {
@@ -1118,11 +1292,9 @@
       }).join("");
     }
 
-    // 依 A -> B -> C 順序即時診斷 6 大核心總經指標 + WTI 原油溫度計，回傳一致狀態與彈窗內容
     function buildAndRenderMacroDiagnostics(st, m, series) {
       const items = [];
 
-      // 1. 日圓 5 日急升速度（門檻 <= -1.8%）
       let jpyStatus = "ok", jpyLabel = "平穩";
       let jpyDesc = `最新匯率 ${m.usdjpy}，5 日變動 ${fmtSign(m.jpy_5d_pct)}%。日圓波動溫和，尚未觸及 -1.8% 套息平倉警戒線，目前未見對沖基金被迫砍倉科技股的匯率提款壓力。`;
       if (m.jpy_5d_pct <= -1.8) {
@@ -1140,7 +1312,6 @@
         desc: jpyDesc
       });
 
-      // 2. 美債 10Y 殖利率 10 日跳升（門檻 >= +25bp）
       let bondStatus = "ok", bondLabel = "平穩";
       let bondDesc = `目前殖利率 ${m.us10y}%，10 日變動 ${fmtSign(m.us10y_10d_bps, 1)}bp（門檻 +25bp）。長端利率走勢尚稱溫和，未造成折現率急跳與半導體高估值被突然壓縮的風險。`;
       if (m.us10y_10d_bps >= 25) {
@@ -1158,7 +1329,6 @@
         desc: bondDesc
       });
 
-      // 3. 企業信用壓力 HYG/IEF 偏離季線（門檻 < 0%）
       let credStatus = "ok", credLabel = "健康";
       let credDesc = `HYG/IEF 偏離季線 ${fmtSign(m.hyg_ief_vs_60d)}%（5 日衝擊 ${fmtSign(m.credit_5d)}%）。機構資金仍留在企業高收益債中，未出現系統性撤往安全美債避險的現象。`;
       if (m.hyg_ief_vs_60d < 0 && m.credit_5d <= -1.0) {
@@ -1176,7 +1346,6 @@
         desc: credDesc
       });
 
-      // 4. 銀行隔夜拆款壓力 SOFR - DFF（門檻 >= +6bp）
       let sofrStatus = "ok", sofrLabel = "平穩";
       let sofrMetric = m.sofr_dff_bps === null ? "讀取中" : `${fmtSign(m.sofr_dff_bps, 1)} bps`;
       let sofrDesc = "SOFR - DFF 利差目前維持在正常平穩區間，銀行體系隔夜現金週轉順暢，未出現美元拆款緊繃或機構搶現金現象。";
@@ -1199,7 +1368,6 @@
         desc: sofrDesc
       });
 
-      // 5. 美元淨流動性 4 週變化（門檻 < 0 B）
       let liqStatus = "ok", liqLabel = "寬鬆正增";
       let liqMetric = m.net_liq_20d_b === null ? "讀取中" : `${fmtSign(m.net_liq_20d_b, 1)} B`;
       let liqDesc = "美元淨流動性資料讀取中。";
@@ -1222,7 +1390,6 @@
         desc: liqDesc
       });
 
-      // 6. 10Y - 3M 公債利差（門檻 0%）
       let ycStatus = "ok", ycLabel = "正常正利差";
       let ycMetric = m.t10y3m === null ? "讀取中" : `${fmtSign(m.t10y3m)}%`;
       let ycDesc = "公債利差資料讀取中。";
@@ -1242,13 +1409,10 @@
         desc: ycDesc
       });
 
-      // 統計 6 大核心指標一致狀態（排除第 7 項無紅線的原油溫度計）
       const alertCount = items.filter(i => i.status === "alert").length;
       const weakCount = items.filter(i => i.status === "weak").length;
 
-      let overallClass = "is-ok";
-      let overallBtnState = "state-ok";
-      let overallText = "● 全數平穩";
+      let overallClass = "is-ok", overallBtnState = "state-ok", overallText = "● 全數平穩";
       if (alertCount > 0) {
         overallClass = "is-alert";
         overallBtnState = "state-alert";
@@ -1259,19 +1423,14 @@
         overallText = `● ${weakCount}項偏弱`;
       }
 
-      // 更新主橫幅格 4 按鈕與彈窗頂部標籤
       const badgeEl = document.getElementById("pipeStatusBadge");
       badgeEl.textContent = overallText;
       badgeEl.className = `pipe-badge ${overallClass}`;
-
-      const btnEl = document.getElementById("macroCheckBtn");
-      btnEl.className = `grid-card pipe-summary-btn ${overallBtnState}`;
-
+      document.getElementById("macroCheckBtn").className = `grid-card pipe-summary-btn ${overallBtnState}`;
       const modalBadge = document.getElementById("modalOverallBadge");
       modalBadge.textContent = overallText;
       modalBadge.className = `pipe-badge ${overallClass}`;
 
-      // 7. WTI 原油溫度計（計算近 20 日斜率輔助判讀）
       let oilDesc = `WTI 原油最新報價 $${m.wti_oil}。原油屬於實體景氣與通膨溫度計（無固定紅虛線），需觀察趨勢斜率：急漲會推高通膨與美債殖利率，無利空破底則反映需求急凍。`;
       if (series && Array.isArray(series.wti_oil) && series.wti_oil.length >= 21) {
         const arr = series.wti_oil;
@@ -1296,7 +1455,6 @@
         desc: oilDesc
       });
 
-      // 渲染彈跳視窗內容（嚴格依照 A -> B -> C 分組順序）
       const activePipeSummary = (st.active_pipes && st.active_pipes.length) ? st.active_pipes.join("、") : "水管平穩";
       const renderGroupBlock = (grpKey, titleText, grpCls) => {
         const grpItems = items.filter(i => i.group === grpKey);
@@ -1324,8 +1482,7 @@
         `;
       };
 
-      const modalBody = document.getElementById("macroModalBody");
-      modalBody.innerHTML = `
+      document.getElementById("macroModalBody").innerHTML = `
         <div class="diag-summary-banner">
           <div>📌 系統結論（${st.label_tw}）：${st.crisis_note}</div>
           <div style="margin-top:4px; color:#cbd5e1; font-weight:600;">急性水管狀態：${activePipeSummary} ｜ 點擊各項右側「↘ 看走勢」可直接跳至下方對應圖表</div>
@@ -1362,11 +1519,9 @@
       renderSummaryKpis(st.summary_line);
 
       const s = data.series;
-      // 建構總經 6+1 指標體檢與中央彈窗，並同步更新格 4 按鈕一致性標籤
       buildAndRenderMacroDiagnostics(st, m, s);
 
       const dateIdxMap = new Map(dates.map((d, i) => [d, i]));
-
       const c3Dates = data.c3_trigger_dates || [];
       const b1Dates = data.b1_trigger_dates || [];
       const s3Dates = data.s3_trigger_dates || [];
@@ -1379,18 +1534,14 @@
       let redOrangeLabel = "紅／橘燈";
       if (latestH2 && latestA3) {
         if (latestH2.idx >= latestA3.idx) {
-          latestRedOrange = latestH2;
-          redOrangeLabel = "紅／橘燈 (H2)";
+          latestRedOrange = latestH2; redOrangeLabel = "紅／橘燈 (H2)";
         } else {
-          latestRedOrange = latestA3;
-          redOrangeLabel = "紅／橘燈 (A3)";
+          latestRedOrange = latestA3; redOrangeLabel = "紅／橘燈 (A3)";
         }
       } else if (latestH2) {
-        latestRedOrange = latestH2;
-        redOrangeLabel = "紅／橘燈 (H2)";
+        latestRedOrange = latestH2; redOrangeLabel = "紅／橘燈 (H2)";
       } else if (latestA3) {
-        latestRedOrange = latestA3;
-        redOrangeLabel = "紅／橘燈 (A3)";
+        latestRedOrange = latestA3; redOrangeLabel = "紅／橘燈 (A3)";
       } else if (st.last_red_date) {
         latestRedOrange = { date: st.last_red_date, daysAgo: st.days_since_red };
       }
@@ -1401,37 +1552,10 @@
       const latestB1 = findLatestSignal(b1Dates, dateIdxMap, dates.length);
 
       renderSignalCards([
-        {
-          cssClass: "sig-red",
-          icon: "🔴",
-          label: redOrangeLabel,
-          date: latestRedOrange ? latestRedOrange.date : null,
-          daysAgo: latestRedOrange ? latestRedOrange.daysAgo : null
-        },
-        {
-          cssClass: "sig-s3",
-          icon: "▼",
-          iconColor: "#e879f9",
-          label: "S3 費半領跌",
-          date: latestS3 ? latestS3.date : null,
-          daysAgo: latestS3 ? latestS3.daysAgo : null
-        },
-        {
-          cssClass: "sig-c3",
-          icon: "▲",
-          iconColor: "#22d3ee",
-          label: "C3 追多訊號",
-          date: latestC3 ? latestC3.date : null,
-          daysAgo: latestC3 ? latestC3.daysAgo : null
-        },
-        {
-          cssClass: "sig-b1",
-          icon: "◆",
-          iconColor: "#34d399",
-          label: "B1 綠燈領漲",
-          date: latestB1 ? latestB1.date : null,
-          daysAgo: latestB1 ? latestB1.daysAgo : null
-        }
+        { cssClass: "sig-red", icon: "🔴", label: redOrangeLabel, date: latestRedOrange ? latestRedOrange.date : null, daysAgo: latestRedOrange ? latestRedOrange.daysAgo : null },
+        { cssClass: "sig-s3", icon: "▼", iconColor: "#e879f9", label: "S3 費半領跌", date: latestS3 ? latestS3.date : null, daysAgo: latestS3 ? latestS3.daysAgo : null },
+        { cssClass: "sig-c3", icon: "▲", iconColor: "#22d3ee", label: "C3 追多訊號", date: latestC3 ? latestC3.date : null, daysAgo: latestC3 ? latestC3.daysAgo : null },
+        { cssClass: "sig-b1", icon: "◆", iconColor: "#34d399", label: "B1 綠燈領漲", date: latestB1 ? latestB1.date : null, daysAgo: latestB1 ? latestB1.daysAgo : null }
       ]);
 
       const mapTwY = (arr) => arr.map(d => {
@@ -1440,68 +1564,24 @@
       });
 
       const mainTraces = [
-        {
-          x: dates, y: s.sox_norm_pct, name: "費城半導體 SOX (%)",
-          type: "scatter", mode: "lines", hoverinfo: "none",
-          line: { color: "#FFEE58", width: 2.5 }
-        },
-        {
-          x: dates, y: s.tw_norm_pct, name: "台股加權 TAIEX (%)",
-          type: "scatter", mode: "lines", hoverinfo: "none",
-          line: { color: "#C084FC", width: 2.5 }
-        },
-        {
-          x: c3Dates, y: mapTwY(c3Dates), name: '<span style="color:#22d3ee">C3 追多 (78%勝率)</span>',
-          type: "scatter", mode: "markers", hoverinfo: "none",
-          marker: { symbol: "triangle-up", size: 13, color: "#22d3ee", line: { color: "#0f172a", width: 1.5 } }
-        },
-        {
-          x: b1Dates, y: mapTwY(b1Dates), name: '<span style="color:#34d399">B1 綠燈領漲</span>',
-          type: "scatter", mode: "markers", hoverinfo: "none",
-          marker: { symbol: "diamond", size: 10, color: "#34d399", line: { color: "#0f172a", width: 1.4 } }
-        },
-        {
-          x: s3Dates, y: mapTwY(s3Dates), name: '<span style="color:#e879f9">S3 費半領跌</span>',
-          type: "scatter", mode: "markers", hoverinfo: "none",
-          marker: { symbol: "triangle-down", size: 13, color: "#e879f9", line: { color: "#0f172a", width: 1.5 } }
-        }
+        { x: dates, y: s.sox_norm_pct, name: "費城半導體 SOX (%)", type: "scatter", mode: "lines", hoverinfo: "none", line: { color: "#FFEE58", width: 2.5 } },
+        { x: dates, y: s.tw_norm_pct, name: "台股加權 TAIEX (%)", type: "scatter", mode: "lines", hoverinfo: "none", line: { color: "#C084FC", width: 2.5 } },
+        { x: c3Dates, y: mapTwY(c3Dates), name: '<span style="color:#22d3ee">C3 追多 (78%勝率)</span>', type: "scatter", mode: "markers", hoverinfo: "none", marker: { symbol: "triangle-up", size: 13, color: "#22d3ee", line: { color: "#0f172a", width: 1.5 } } },
+        { x: b1Dates, y: mapTwY(b1Dates), name: '<span style="color:#34d399">B1 綠燈領漲</span>', type: "scatter", mode: "markers", hoverinfo: "none", marker: { symbol: "diamond", size: 10, color: "#34d399", line: { color: "#0f172a", width: 1.4 } } },
+        { x: s3Dates, y: mapTwY(s3Dates), name: '<span style="color:#e879f9">S3 費半領跌</span>', type: "scatter", mode: "markers", hoverinfo: "none", marker: { symbol: "triangle-down", size: 13, color: "#e879f9", line: { color: "#0f172a", width: 1.5 } } }
       ];
 
       const mainShapes = buildY1Shapes(dates, data.y1_flags);
       const mainAnnotations = [];
-
-      const h2Set = new Set(h2Dates);
-      const a3Set = new Set(a3Dates);
-      const s3Set = new Set(s3Dates);
-      const c3Set = new Set(c3Dates);
-      const b1Set = new Set(b1Dates);
+      const h2Set = new Set(h2Dates), a3Set = new Set(a3Dates), s3Set = new Set(s3Dates), c3Set = new Set(c3Dates), b1Set = new Set(b1Dates);
 
       for (const rDate of h2Dates) {
-        mainShapes.push({
-          type: "line", xref: "x", yref: "paper",
-          x0: rDate, x1: rDate, y0: 0, y1: 1,
-          line: { color: "#ef4444", width: 2.2, dash: "dash" }
-        });
-        mainAnnotations.push({
-          x: rDate, y: 0.98, xref: "x", yref: "paper",
-          text: "H2", showarrow: false, yanchor: "top",
-          font: { color: "#fca5a5", size: 12, family: "sans-serif" },
-          bgcolor: "rgba(127, 29, 29, 0.85)", bordercolor: "#ef4444", borderwidth: 1, borderpad: 2
-        });
+        mainShapes.push({ type: "line", xref: "x", yref: "paper", x0: rDate, x1: rDate, y0: 0, y1: 1, line: { color: "#ef4444", width: 2.2, dash: "dash" } });
+        mainAnnotations.push({ x: rDate, y: 0.98, xref: "x", yref: "paper", text: "H2", showarrow: false, yanchor: "top", font: { color: "#fca5a5", size: 12, family: "sans-serif" }, bgcolor: "rgba(127, 29, 29, 0.85)", bordercolor: "#ef4444", borderwidth: 1, borderpad: 2 });
       }
-
       for (const aDate of a3Dates) {
-        mainShapes.push({
-          type: "line", xref: "x", yref: "paper",
-          x0: aDate, x1: aDate, y0: 0, y1: 1,
-          line: { color: "#fb923c", width: 2.2, dash: "dash" }
-        });
-        mainAnnotations.push({
-          x: aDate, y: 0.98, xref: "x", yref: "paper",
-          text: "A3", showarrow: false, yanchor: "top",
-          font: { color: "#ffedd5", size: 12, family: "sans-serif" },
-          bgcolor: "rgba(154, 52, 18, 0.85)", bordercolor: "#fb923c", borderwidth: 1, borderpad: 2
-        });
+        mainShapes.push({ type: "line", xref: "x", yref: "paper", x0: aDate, x1: aDate, y0: 0, y1: 1, line: { color: "#fb923c", width: 2.2, dash: "dash" } });
+        mainAnnotations.push({ x: aDate, y: 0.98, xref: "x", yref: "paper", text: "A3", showarrow: false, yanchor: "top", font: { color: "#ffedd5", size: 12, family: "sans-serif" }, bgcolor: "rgba(154, 52, 18, 0.85)", bordercolor: "#fb923c", borderwidth: 1, borderpad: 2 });
       }
 
       const mainLayout = makeLayout({
@@ -1576,6 +1656,8 @@
       );
     }
 
+    // 獨立非阻塞載入：即使 macro_intel.json 還沒產生，也不影響主圖與 7 副圖顯示
+    loadIntelRadar();
     loadDashboard().catch(err => {
       document.getElementById("statusPill").textContent = "資料載入失敗";
       document.getElementById("actionText").textContent = err.message;
