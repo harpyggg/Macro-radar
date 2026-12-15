@@ -1,17 +1,17 @@
 # ==============================================================================
-# 專案名稱：Project 2 Macro-radar 清晨雙保險日更排程
-# 檔名：.github/workflows/macro_daily.yml（請直接覆蓋您原本的 Daily Macro Radar Update 檔案）
-# 目的用途：週二至週六台灣時間 06:42 與 07:17 自動執行 update_macro.py 更新總經數據。
+# 目的：Project 2 Macro-radar 清晨雙保險排程（整合純總經情報雷達）
+# 用途：覆蓋 .github/workflows/daily_macro.yml
+# 排程：週二至週六台灣時間 06:42（主班）與 07:55（避開整點尖峰之補跑班）
 # ==============================================================================
 
 name: Daily Macro Radar Update
 
 on:
   schedule:
-    # UTC 22:42 週一至週五 = 台灣時間 06:42 週二至週六 (美股收盤後主班)
+    # UTC 22:42 週一至週五 = 台灣時間 06:42 週二至週六
     - cron: "42 22 * * 1-5"
-    # UTC 23:17 週一至週五 = 台灣時間 07:17 週二至週六 (錯開 :15 尖峰之備援補跑)
-    - cron: "17 23 * * 1-5"
+    # UTC 23:55 週一至週五 = 台灣時間 07:55 週二至週六
+    - cron: "55 23 * * 1-5"
   workflow_dispatch:
 
 permissions:
@@ -37,15 +37,24 @@ jobs:
       - name: Run macro update script
         run: python update_macro.py
 
+      - name: Run market intelligence radar
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python update_intel.py
+
       - name: Commit and push updated JSON
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add macro_data.json macro_status.json
+          if [ -f macro_intel.json ]; then
+            git add macro_intel.json
+          fi
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore: daily macro radar update"
+            git commit -m "chore: daily macro & intel radar update"
             git pull --rebase
             git push
           fi
