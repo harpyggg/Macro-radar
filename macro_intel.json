@@ -1,78 +1,29 @@
 {
-  "updated_tw": "2026-12-15 13:48",
-  "today_date": "2026-12-15",
+  "updated_tw": "2026-12-16 00:17",
+  "today_date": "2026-12-16",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "短線市場受AI產業疑慮及信用利差擴大影響，美韓股市與費半重挫，關注美、日通膨與央行決策事件",
+    "headline": "信用市場持續警示，短端流動性與日銀升息預期升溫",
     "countdown_events": [
-      "12/15 21:30 TW USD | Core PPI m/m",
-      "12/15 21:30 TW USD | PPI m/m",
-      "12/16 21:30 TW USD | Core Retail Sales m/m",
-      "12/16 21:30 TW USD | Retail Sales m/m",
-      "12/18 11:30 TW JPY | BOJ Policy Rate",
-      "12/18 11:30 TW JPY | Monetary Policy Statement",
-      "12/18 14:30 TW JPY | BOJ Press Conference"
+      "12/16 21:30 TW 美國核心零售銷售",
+      "12/18 11:30 TW 日本央行利率決策與記者會"
     ]
   },
   "modal_items": [
     {
-      "tag": "極端異動",
-      "title_zh": "費城半導體指數單日重挫 3.07%",
-      "summary_zh": "受AI族群疑慮與美股修正拖累，費半單日大跌逾3%，跌破短期均線並引發亞洲供應鏈連動修正。",
+      "tag": "信用危機 / 流動性",
+      "title_zh": "企業信用拋售壓力持續，垃圾債利差擴大警報亮起",
+      "summary_zh": "HYG/IEF 相對 60 日表現走弱且信用拋售指標達 1.4%，顯示避險情緒升溫與企業融資成本壓力。",
       "detail_points": [
-        "費半指數收在 8886.08 點，10日跌幅擴大至 -5.85%。",
-        "市場擔憂AI資本回報與高估值，美銀等機構警示相關泡沫風險。"
+        "信用拋售指標觸發 1.4% 警戒水準",
+        "HYG/IEF 比值相較 60 日高點下滑 2.36%"
       ],
       "sources": [
         {
-          "title": "Could AI speed up a financial crisis? - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5ua3pwR0VQdFhEbkM4MGV1N3hpYmF5eDdfT1BBYzB1b2pQYUo4NUdHUVNYZWhfUHFHNHRiQ0pienJLUE8tdHlHa3UzbTV4d2pueFM0WTBhX1VfQ3RESkpBTWRWNHZZUVhtMWVvQ3dkWllSNnktUmRjREJB?oc=5",
-          "date": "Mon, 14 Dec 2026 08:43:52 GMT"
-        },
-        {
-          "title": "AI熱潮後繼無力、似次貸危機？美銀示警硬著陸",
-          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=e38f77ee-1ada-4204-9fc3-19ee30535fca&c=MB020000",
+          "title": "大多頭時放空慘賠 華爾街老將陷債務危機",
+          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=8d827d79-29bf-4b10-b814-86c918bcb811&c=MB020000",
           "date": "MoneyDJ 國際財經"
-        }
-      ],
-      "jump_to_chart": null
-    },
-    {
-      "tag": "極端異動",
-      "title_zh": "韓股 KOSPI 指數單日大跌 3.43%",
-      "summary_zh": "受亞洲AI交易熱潮降溫及地緣與政治變數夾擊，KOSPI跌至三週低點。",
-      "detail_points": [
-        "南韓總統彈劾審判與軍事指揮體系調整雜音干擾市場信心。",
-        "亞洲半導體股同步承壓，反映外資對AI晶鏈高檔獲利了結。"
-      ],
-      "sources": [
-        {
-          "title": "Doubt abounds in Asia's once-hot AI trade as governments step in - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPZmxieUpyTEh1UzBKWk9DZnZRMjZlVUhQNTlrTnJiWWpNLWZubmZXeFdLV1gzNlVhQkJiNFMtUDQ0amMtZy1xT3pLT1o3NjVzNGtkaEpYNzF1UmtkU2VLTUdBY1FZMXBmQm1udDVQODhPa2szQ1RSNFludDNRYURtemFURDhZWnhFSGhzRWNSbmItZHhJOXk1cUtqMDBxaVJRa2Y2eTh1Tkx2VTA?oc=5",
-          "date": "Sun, 13 Dec 2026 23:32:00 GMT"
         },
-        {
-          "title": "Asia stocks hit 3-week low, Oracle fails to soothe AI worries - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQWnVEZ2YwcUxkRXYyYks4U09MWFNxMnhObWtHSk9rNUtlLU5lbjFJRVdYSTcyMkpOOG1pX1hFYXlHekhNeXZFQ3UxMG80akNFRWFSMTNTZ3AtdDhLNUpBaVFMZF8xM1h3dGxsQi04aE1SU0ozQjhlT1hyRzlGcGN1UnlRSQ?oc=5",
-          "date": "Tue, 15 Dec 2026 04:17:46 GMT"
-        },
-        {
-          "title": "Explainer: How will South Korea's unprecedented impeachment trial of its chief justice unfold? - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOTUlxQW1yUkJueXVJc2FrcEZYNU1zLXUzSl8zYmVsZlVZSnhIQ19uVkNOYUdkNUNySC0tdWhDWFF3VlE1d1RURnBvR3ZDVG1xdjNQdDVyYmEzNFl6WkF5aXBZY1RlVUUwam51UENhbVBtTWVTb1JQdjdYY0FFN1BXLXpkSFhCWjlTalFoMjctWUlRc3ktZmVMWmNwVVdIelNoYmgtUTktZkhTczJjWWw2VTg2ZnNBU2hyTDllTlJhV2JDZUx6M1MybVZRc25VZw?oc=5",
-          "date": "Mon, 14 Dec 2026 06:43:04 GMT"
-        }
-      ],
-      "jump_to_chart": null
-    },
-    {
-      "tag": "流動性",
-      "title_zh": "企業信用利差警戒：HYG/IEF相對走弱與信用拋售",
-      "summary_zh": "高收益債相對公債表現疲軟，信用利差擴大觸發戰情室黃燈警報，顯示資金轉趨防禦。",
-      "detail_points": [
-        "戰情室顯示信用5日變化達 +1.23%，信用拋售水管被觸發。",
-        "高風險債券承壓傳導至整體風險偏好，壓抑高貝塔係數資產表現。"
-      ],
-      "sources": [
         {
           "title": "AI熱潮後繼無力、似次貸危機？美銀示警硬著陸",
           "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=e38f77ee-1ada-4204-9fc3-19ee30535fca&c=MB020000",
@@ -82,29 +33,129 @@
       "jump_to_chart": 3
     },
     {
-      "tag": "政策轉折",
-      "title_zh": "日本企業景氣信心創35年新高 支撐日銀升息預期",
-      "summary_zh": "短観調查顯示日本企業營商情緒強勁，進一步鞏固市場對本週日銀推進貨幣政策正常化的預期。",
+      "tag": "政策轉折 / 日圓觀察",
+      "title_zh": "日本商界景氣達35年高點，支撐日銀升息預期",
+      "summary_zh": "日本短觀調查顯示企業信心強勁，市場高度關注 12/18 日銀利率決策與貨幣政策轉向。",
       "detail_points": [
-        "日本短観（Dec.）數據顯示商業情緒達到35年來最高水準。",
-        "市場高度關注12月18日日銀利率決策與會後記者會之政策立場。"
+        "短觀（Tankan）調查顯示日本企業景氣創 35 年新高",
+        "日圓 5 日升幅達 1.0%，套息交易平倉壓力持續牽動市場"
       ],
       "sources": [
-        {
-          "title": "Tankan (Dec.): Comprehensive Data Set",
-          "url": "http://www.boj.or.jp/en/statistics/tk/tankan12b.htm",
-          "date": "Tue, 15 Dec 2026 08:50:00 +0900"
-        },
         {
           "title": "Japan business mood hits 35-year high, cementing case for higher BOJ rates - Reuters",
           "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbFFCbVZOd1dwWS1scUtzNVJYSkh1SFlzOE4tcVJWbzRrbWM3SUo1TmV5SGJqZHRURmlqdThNRE45Tk02T3QyRDhzdjZaMnRTbHVkYlVjczUyTnM0dGtCc1FudnpYTkRZS3VCdjZvSlh6azJrNWZyVWhtZ25BeFpEM2NVcEoyUzIwcGFETjN1UGI0bmVOYmFiVGlMRmw?oc=5",
           "date": "Mon, 14 Dec 2026 02:12:39 GMT"
+        },
+        {
+          "title": "Tankan (Dec.): Comprehensive Data Set",
+          "url": "http://www.boj.or.jp/en/statistics/tk/tankan12b.htm",
+          "date": "Tue, 15 Dec 2026 08:50:00 +0900"
         }
       ],
       "jump_to_chart": 1
+    },
+    {
+      "tag": "通膨溫度計",
+      "title_zh": "沙烏地阿拉伯大降產量，原油期貨受供給與過剩預期拉鋸",
+      "summary_zh": "WTI 原油維持在 76 美元附近震盪，沙國 11 月大幅減產但市場仍憂心長期供給過剩。",
+      "detail_points": [
+        "WTI 原油單日下跌 1.64% 報 76.25 美元",
+        "沙烏地阿拉伯 11 月 sharply cuts oil production"
+      ],
+      "sources": [
+        {
+          "title": "Oil prices fall on surplus concerns, even as Saudi Arabia cuts output - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQQThWa2w2VEJsZ1RtUHE5SzY1cGdTMlJvZXJXUDJUVlltYWg0RV9wajJNTG1LV2NUWXUwQ0hXRk80blJucko4bUNaVUdxZ3d1ckd3RUR2Ty1QUjN1TE1QbkFEWGNtcnppcnVOMVZ6dnBBSlhvaHhNSDYtTWFnRWhPOU1aMlNFcWpCaEVfSFNNSW04SmtMQ25MQm9BaU41RGJWMU9BSEp4b2ZITkli?oc=5",
+          "date": "Tue, 15 Dec 2026 13:56:18 GMT"
+        },
+        {
+          "title": "Saudi Arabia cuts oil production sharply in November - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQQWhXcWNydDNIdl9Ld2l5WmJIRHpzV2wyOGtxVEU0NWdqZUI1N09lM2tST0h1MEFHdXZIanlzOWU0WU5LX1FHMGxQcmRaVmtILWpZR1VseE1ja2JBMXpwb3UwRFRqODFwN2xnRU1QejVjQzhGT2FwTWd5QUx0czRyU1V2UzlnUHF3T0dYU3IwTnpDaDA1QVQtQU9GWUJBVnJVbXY5RzZ3?oc=5",
+          "date": "Mon, 14 Dec 2026 15:06:52 GMT"
+        }
+      ],
+      "jump_to_chart": 7
     }
   ],
   "history": [
+    {
+      "date": "2026-12-16",
+      "updated_tw": "2026-12-16 00:17",
+      "status": "YELLOW",
+      "headline": "信用市場持續警示，短端流動性與日銀升息預期升溫",
+      "countdown_events": [
+        "12/16 21:30 TW 美國核心零售銷售",
+        "12/18 11:30 TW 日本央行利率決策與記者會"
+      ],
+      "items": [
+        {
+          "tag": "信用危機 / 流動性",
+          "title_zh": "企業信用拋售壓力持續，垃圾債利差擴大警報亮起",
+          "summary_zh": "HYG/IEF 相對 60 日表現走弱且信用拋售指標達 1.4%，顯示避險情緒升溫與企業融資成本壓力。",
+          "detail_points": [
+            "信用拋售指標觸發 1.4% 警戒水準",
+            "HYG/IEF 比值相較 60 日高點下滑 2.36%"
+          ],
+          "sources": [
+            {
+              "title": "大多頭時放空慘賠 華爾街老將陷債務危機",
+              "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=8d827d79-29bf-4b10-b814-86c918bcb811&c=MB020000",
+              "date": "MoneyDJ 國際財經"
+            },
+            {
+              "title": "AI熱潮後繼無力、似次貸危機？美銀示警硬著陸",
+              "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=e38f77ee-1ada-4204-9fc3-19ee30535fca&c=MB020000",
+              "date": "MoneyDJ 國際財經"
+            }
+          ],
+          "jump_to_chart": 3
+        },
+        {
+          "tag": "政策轉折 / 日圓觀察",
+          "title_zh": "日本商界景氣達35年高點，支撐日銀升息預期",
+          "summary_zh": "日本短觀調查顯示企業信心強勁，市場高度關注 12/18 日銀利率決策與貨幣政策轉向。",
+          "detail_points": [
+            "短觀（Tankan）調查顯示日本企業景氣創 35 年新高",
+            "日圓 5 日升幅達 1.0%，套息交易平倉壓力持續牽動市場"
+          ],
+          "sources": [
+            {
+              "title": "Japan business mood hits 35-year high, cementing case for higher BOJ rates - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbFFCbVZOd1dwWS1scUtzNVJYSkh1SFlzOE4tcVJWbzRrbWM3SUo1TmV5SGJqZHRURmlqdThNRE45Tk02T3QyRDhzdjZaMnRTbHVkYlVjczUyTnM0dGtCc1FudnpYTkRZS3VCdjZvSlh6azJrNWZyVWhtZ25BeFpEM2NVcEoyUzIwcGFETjN1UGI0bmVOYmFiVGlMRmw?oc=5",
+              "date": "Mon, 14 Dec 2026 02:12:39 GMT"
+            },
+            {
+              "title": "Tankan (Dec.): Comprehensive Data Set",
+              "url": "http://www.boj.or.jp/en/statistics/tk/tankan12b.htm",
+              "date": "Tue, 15 Dec 2026 08:50:00 +0900"
+            }
+          ],
+          "jump_to_chart": 1
+        },
+        {
+          "tag": "通膨溫度計",
+          "title_zh": "沙烏地阿拉伯大降產量，原油期貨受供給與過剩預期拉鋸",
+          "summary_zh": "WTI 原油維持在 76 美元附近震盪，沙國 11 月大幅減產但市場仍憂心長期供給過剩。",
+          "detail_points": [
+            "WTI 原油單日下跌 1.64% 報 76.25 美元",
+            "沙烏地阿拉伯 11 月 sharply cuts oil production"
+          ],
+          "sources": [
+            {
+              "title": "Oil prices fall on surplus concerns, even as Saudi Arabia cuts output - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQQThWa2w2VEJsZ1RtUHE5SzY1cGdTMlJvZXJXUDJUVlltYWg0RV9wajJNTG1LV2NUWXUwQ0hXRk80blJucko4bUNaVUdxZ3d1ckd3RUR2Ty1QUjN1TE1QbkFEWGNtcnppcnVOMVZ6dnBBSlhvaHhNSDYtTWFnRWhPOU1aMlNFcWpCaEVfSFNNSW04SmtMQ25MQm9BaU41RGJWMU9BSEp4b2ZITkli?oc=5",
+              "date": "Tue, 15 Dec 2026 13:56:18 GMT"
+            },
+            {
+              "title": "Saudi Arabia cuts oil production sharply in November - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQQWhXcWNydDNIdl9Ld2l5WmJIRHpzV2wyOGtxVEU0NWdqZUI1N09lM2tST0h1MEFHdXZIanlzOWU0WU5LX1FHMGxQcmRaVmtILWpZR1VseE1ja2JBMXpwb3UwRFRqODFwN2xnRU1QejVjQzhGT2FwTWd5QUx0czRyU1V2UzlnUHF3T0dYU3IwTnpDaDA1QVQtQU9GWUJBVnJVbXY5RzZ3?oc=5",
+              "date": "Mon, 14 Dec 2026 15:06:52 GMT"
+            }
+          ],
+          "jump_to_chart": 7
+        }
+      ]
+    },
     {
       "date": "2026-12-15",
       "updated_tw": "2026-12-15 13:48",
