@@ -1,46 +1,107 @@
 {
-  "updated_tw": "2026-12-16 22:40",
-  "today_date": "2026-12-16",
+  "updated_tw": "2026-12-17 06:49",
+  "today_date": "2026-12-17",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "中東油輪襲擊推升原油期貨，TGA單日抽水顯著，短線聚焦日銀利率決策",
+    "headline": "原油單日大漲逾3%且中東供應憂慮升溫，配合TGA大幅抽水24B，黃燈警戒維持",
     "countdown_events": [
-      "12/18 11:30 TW JPY | BOJ Policy Rate",
-      "12/18 11:30 TW JPY | Monetary Policy Statement",
-      "12/18 14:30 TW JPY | BOJ Press Conference"
+      "12/18 11:30 TW JPY BOJ Policy Rate",
+      "12/18 11:30 TW JPY Monetary Policy Statement",
+      "12/18 14:30 TW JPY BOJ Press Conference"
     ]
   },
   "modal_items": [
     {
       "tag": "通膨溫度計",
-      "title_zh": "中東油輪遭遇攻擊，WTI原油單日大漲2.63%",
-      "summary_zh": "受中東地緣政治與實質供給衝擊影響，WTI原油價格攀升至78美元附近，增添短線通膨傳導壓力。",
+      "title_zh": "WTI原油單日大漲3.47%：中東油輪遭攻擊與庫存下降引發供應擔憂",
+      "summary_zh": "受中東地緣政治衝突（葉門/伊拉克附近油輪受攻擊）及美國原油庫存意外下降影響，WTI原油收在78.72美元，增添輸入性通膨壓力。",
       "detail_points": [
-        "WTI 原油期貨單日上漲 2.63% 至 78.08 美元。",
-        "市場擔憂中東局勢對原油實質運輸與供給造成持續性干擾。"
+        "WTI原油單日上揚 3.47%，創近期波段較大變動",
+        "伊拉克巴斯拉港附近油輪遭無人機襲擊，引發實質供給中斷疑慮"
       ],
       "sources": [
         {
-          "title": "Oil prices rise almost 3% on Middle East tanker attacks - Reuters",
+          "title": "Oil settles 3% higher on surprise US crude draw, Middle East tanker attacks - Reuters",
           "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNRzFmcW5ReEdUZGVLa0lmQ2M3VkdBNVNMbWRFbElVdU5kSVlJODcwbjdEUElyWm9QT3FkUktsQ0JGUXl1UTVfaGdtVEY1Z3JfbXVhVm9lQWhTVTVGdm9zYlFLUjJuWjRGRTBUQllzSEFUbm5fN0hMNHk1cmRtX1dnNVdyX1QzYUw3UW11elRILUkxS3hlX21V?oc=5",
-          "date": "Wed, 16 Dec 2026 13:45:35 GMT"
+          "date": "Wed, 16 Dec 2026 20:15:54 GMT"
+        },
+        {
+          "title": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLTRKeWxZenBHZDVzMmVqeVBXYlVfcllqUkJOVnF4bDBRcFY3Vy1yQ1BPSjlXN1lSVmp6OGU4cTNtVGtaN0hnZGswczU3UEtnTmlDLWV2MzdoS1c2OUJFc3F0bTNCLVJzdGlNOFRiYURrWVRLbFhXRjdkOUJPLVpKSU9nZC01VjZ6VUtIeElHbmlBc01yWTVyNjFvcVZERV8yNGZ1V3h3MUJaRDdVQm5STmU1OVUwbmZxUjJpN0h0SQ?oc=5",
+          "date": "Wed, 16 Dec 2026 20:17:22 GMT"
+        },
+        {
+          "title": "Iran says oil tankers on fire in Hormuz, announces new 'phase of management' - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxObG4xeUNlUFNQZHBsbHgzZWUwZHlmUDRFNW8xeXhUdWJLR1hkakRocE1MZ1VseWtHa1VScm9ET2QxLVBMNHhqdHhmYXljaTBwR0JsT2hFNnl2ek5BT2RHMnJ1WW5VUk1JcUg4Z3o1Nm1wOTFTdU9USWZSVWpveWRnY1BBZ2tyZnRPTzN5eDRSelNIRkwyak03T2hSSlZSRnA1SVdsSGYwdkFrZ0hCRVI2Y3FCZWFQNDNsNXc?oc=5",
+          "date": "Wed, 16 Dec 2026 18:26:27 GMT"
         }
       ],
       "jump_to_chart": 7
     },
     {
       "tag": "流動性",
-      "title_zh": "美國TGA帳戶單日大幅抽水 36.33 億美元",
-      "summary_zh": "財政總帳戶（TGA）單日變動顯著增加，短期內對美元淨流動性造成吸水效應。",
+      "title_zh": "TGA帳戶單日大幅抽水87.9億美元，淨流動性持續承壓",
+      "summary_zh": "美國財政部TGA帳戶餘額單日變動高達+87.93B美元，使4週淨流動性維持在-23.9B的抽水狀態，牽動市場資金面。",
       "detail_points": [
-        "TGA 最新餘額達 847.8B 美元，單日大幅變動 +36.33B 美元。",
-        "大額資金回籠財政部，可能牽動短期金融體系準備金與資金利率變化。"
+        "TGA最新餘額達 935.7B 美元，單日大幅增加 87.93B 美元",
+        "四週淨流動性變化維持 -23.9B 的負值水管觸發狀態"
       ],
       "sources": [],
       "jump_to_chart": 5
     }
   ],
   "history": [
+    {
+      "date": "2026-12-17",
+      "updated_tw": "2026-12-17 06:49",
+      "status": "YELLOW",
+      "headline": "原油單日大漲逾3%且中東供應憂慮升溫，配合TGA大幅抽水24B，黃燈警戒維持",
+      "countdown_events": [
+        "12/18 11:30 TW JPY BOJ Policy Rate",
+        "12/18 11:30 TW JPY Monetary Policy Statement",
+        "12/18 14:30 TW JPY BOJ Press Conference"
+      ],
+      "items": [
+        {
+          "tag": "通膨溫度計",
+          "title_zh": "WTI原油單日大漲3.47%：中東油輪遭攻擊與庫存下降引發供應擔憂",
+          "summary_zh": "受中東地緣政治衝突（葉門/伊拉克附近油輪受攻擊）及美國原油庫存意外下降影響，WTI原油收在78.72美元，增添輸入性通膨壓力。",
+          "detail_points": [
+            "WTI原油單日上揚 3.47%，創近期波段較大變動",
+            "伊拉克巴斯拉港附近油輪遭無人機襲擊，引發實質供給中斷疑慮"
+          ],
+          "sources": [
+            {
+              "title": "Oil settles 3% higher on surprise US crude draw, Middle East tanker attacks - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNRzFmcW5ReEdUZGVLa0lmQ2M3VkdBNVNMbWRFbElVdU5kSVlJODcwbjdEUElyWm9QT3FkUktsQ0JGUXl1UTVfaGdtVEY1Z3JfbXVhVm9lQWhTVTVGdm9zYlFLUjJuWjRGRTBUQllzSEFUbm5fN0hMNHk1cmRtX1dnNVdyX1QzYUw3UW11elRILUkxS3hlX21V?oc=5",
+              "date": "Wed, 16 Dec 2026 20:15:54 GMT"
+            },
+            {
+              "title": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLTRKeWxZenBHZDVzMmVqeVBXYlVfcllqUkJOVnF4bDBRcFY3Vy1yQ1BPSjlXN1lSVmp6OGU4cTNtVGtaN0hnZGswczU3UEtnTmlDLWV2MzdoS1c2OUJFc3F0bTNCLVJzdGlNOFRiYURrWVRLbFhXRjdkOUJPLVpKSU9nZC01VjZ6VUtIeElHbmlBc01yWTVyNjFvcVZERV8yNGZ1V3h3MUJaRDdVQm5STmU1OVUwbmZxUjJpN0h0SQ?oc=5",
+              "date": "Wed, 16 Dec 2026 20:17:22 GMT"
+            },
+            {
+              "title": "Iran says oil tankers on fire in Hormuz, announces new 'phase of management' - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxObG4xeUNlUFNQZHBsbHgzZWUwZHlmUDRFNW8xeXhUdWJLR1hkakRocE1MZ1VseWtHa1VScm9ET2QxLVBMNHhqdHhmYXljaTBwR0JsT2hFNnl2ek5BT2RHMnJ1WW5VUk1JcUg4Z3o1Nm1wOTFTdU9USWZSVWpveWRnY1BBZ2tyZnRPTzN5eDRSelNIRkwyak03T2hSSlZSRnA1SVdsSGYwdkFrZ0hCRVI2Y3FCZWFQNDNsNXc?oc=5",
+              "date": "Wed, 16 Dec 2026 18:26:27 GMT"
+            }
+          ],
+          "jump_to_chart": 7
+        },
+        {
+          "tag": "流動性",
+          "title_zh": "TGA帳戶單日大幅抽水87.9億美元，淨流動性持續承壓",
+          "summary_zh": "美國財政部TGA帳戶餘額單日變動高達+87.93B美元，使4週淨流動性維持在-23.9B的抽水狀態，牽動市場資金面。",
+          "detail_points": [
+            "TGA最新餘額達 935.7B 美元，單日大幅增加 87.93B 美元",
+            "四週淨流動性變化維持 -23.9B 的負值水管觸發狀態"
+          ],
+          "sources": [],
+          "jump_to_chart": 5
+        }
+      ]
+    },
     {
       "date": "2026-12-16",
       "updated_tw": "2026-12-16 22:40",
