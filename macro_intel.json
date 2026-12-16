@@ -1,44 +1,40 @@
 {
-  "updated_tw": "2026-12-16 18:39",
+  "updated_tw": "2026-12-16 22:40",
   "today_date": "2026-12-16",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "費半重挫觸發極端異動，TGA流動性單日大幅抽水36B美元，市場風險偏好轉弱。",
+    "headline": "中東油輪襲擊推升原油期貨，TGA單日抽水顯著，短線聚焦日銀利率決策",
     "countdown_events": [
-      "12/18 11:30 TW 日銀利率決策",
-      "12/18 14:30 TW 日銀總裁記者會"
+      "12/18 11:30 TW JPY | BOJ Policy Rate",
+      "12/18 11:30 TW JPY | Monetary Policy Statement",
+      "12/18 14:30 TW JPY | BOJ Press Conference"
     ]
   },
   "modal_items": [
     {
-      "tag": "極端異動",
-      "title_zh": "費城半導體指數單日重挫 3.07%",
-      "summary_zh": "費半指數單日跌幅超過 3%，主要受能源股拖累及 AI 相關市場情緒持續波動影響，需留意對台股科技供應鏈的連動效應。",
+      "tag": "通膨溫度計",
+      "title_zh": "中東油輪遭遇攻擊，WTI原油單日大漲2.63%",
+      "summary_zh": "受中東地緣政治與實質供給衝擊影響，WTI原油價格攀升至78美元附近，增添短線通膨傳導壓力。",
       "detail_points": [
-        "費半 10 日跌幅已達 -5.85%，技術面呈現弱勢格局。",
-        "市場持續消化 AI 晶片需求與能源成本對企業獲利的影響。"
+        "WTI 原油期貨單日上漲 2.63% 至 78.08 美元。",
+        "市場擔憂中東局勢對原油實質運輸與供給造成持續性干擾。"
       ],
       "sources": [
         {
-          "title": "Oracle jumps but US stocks close down as energy shares weigh - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQT3A3Tl9NbTNHdExmQUhVQ1pIOUdqbFJtZFpPcjQydnBYTlpVdkktaHFiZE5DOV9SRGE3RXhtZUN2OHNnMjlYeThDZVJieUEzTXBmWkFPUm81WFFBQ0QyUlhlODZFQ0x3QVVWZDJQNmVhRTI4Mzk1LUd3RlZwRmw0eFZ5NENHUjZhdlBWWV8xMS1VWm5LWWd5MWYtZl9fZzlJTUZxNFN3?oc=5",
-          "date": "Wed, 16 Dec 2026 00:55:21 GMT"
-        },
-        {
-          "title": "Wall Street indexes fall 1% as AI concerns persist - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQQW1jTUFXdkxfTFRHUm4zR3B0SU1rQ2FyQnBBMmI3ZmRmUFBYSnhrZ1ZHSTQwR1Eyc3hlTXdQRVlxMjdyMHU1VmY5TmswZy1mRHdNMTZpWExpNW5BeGtERHpXWldxQ2UyTUZjZ1dHWUx5Nm50QmFjSEdiUW90X3JXbGtBT1hOZHg5d3dnVmxMUEhjV1VOMVhCR0NsaW5kOUU?oc=5",
-          "date": "Mon, 14 Dec 2026 11:11:00 GMT"
+          "title": "Oil prices rise almost 3% on Middle East tanker attacks - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNRzFmcW5ReEdUZGVLa0lmQ2M3VkdBNVNMbWRFbElVdU5kSVlJODcwbjdEUElyWm9QT3FkUktsQ0JGUXl1UTVfaGdtVEY1Z3JfbXVhVm9lQWhTVTVGdm9zYlFLUjJuWjRGRTBUQllzSEFUbm5fN0hMNHk1cmRtX1dnNVdyX1QzYUw3UW11elRILUkxS3hlX21V?oc=5",
+          "date": "Wed, 16 Dec 2026 13:45:35 GMT"
         }
       ],
-      "jump_to_chart": null
+      "jump_to_chart": 7
     },
     {
       "tag": "流動性",
-      "title_zh": "TGA 帳戶單日大幅抽水 36.33B 美元",
-      "summary_zh": "美國財政部 TGA 帳戶單日變動超過 30B 美元門檻，顯示財政部大規模吸納市場流動性，可能對短期資金面造成壓力。",
+      "title_zh": "美國TGA帳戶單日大幅抽水 36.33 億美元",
+      "summary_zh": "財政總帳戶（TGA）單日變動顯著增加，短期內對美元淨流動性造成吸水效應。",
       "detail_points": [
-        "TGA 餘額升至 847.8B 美元，需密切觀察後續對銀行準備金與市場流動性的排擠效應。",
-        "目前美股處於黃燈警戒狀態，流動性緊縮將加劇市場波動。"
+        "TGA 最新餘額達 847.8B 美元，單日大幅變動 +36.33B 美元。",
+        "大額資金回籠財政部，可能牽動短期金融體系準備金與資金利率變化。"
       ],
       "sources": [],
       "jump_to_chart": 5
@@ -47,43 +43,39 @@
   "history": [
     {
       "date": "2026-12-16",
-      "updated_tw": "2026-12-16 18:39",
+      "updated_tw": "2026-12-16 22:40",
       "status": "YELLOW",
-      "headline": "費半重挫觸發極端異動，TGA流動性單日大幅抽水36B美元，市場風險偏好轉弱。",
+      "headline": "中東油輪襲擊推升原油期貨，TGA單日抽水顯著，短線聚焦日銀利率決策",
       "countdown_events": [
-        "12/18 11:30 TW 日銀利率決策",
-        "12/18 14:30 TW 日銀總裁記者會"
+        "12/18 11:30 TW JPY | BOJ Policy Rate",
+        "12/18 11:30 TW JPY | Monetary Policy Statement",
+        "12/18 14:30 TW JPY | BOJ Press Conference"
       ],
       "items": [
         {
-          "tag": "極端異動",
-          "title_zh": "費城半導體指數單日重挫 3.07%",
-          "summary_zh": "費半指數單日跌幅超過 3%，主要受能源股拖累及 AI 相關市場情緒持續波動影響，需留意對台股科技供應鏈的連動效應。",
+          "tag": "通膨溫度計",
+          "title_zh": "中東油輪遭遇攻擊，WTI原油單日大漲2.63%",
+          "summary_zh": "受中東地緣政治與實質供給衝擊影響，WTI原油價格攀升至78美元附近，增添短線通膨傳導壓力。",
           "detail_points": [
-            "費半 10 日跌幅已達 -5.85%，技術面呈現弱勢格局。",
-            "市場持續消化 AI 晶片需求與能源成本對企業獲利的影響。"
+            "WTI 原油期貨單日上漲 2.63% 至 78.08 美元。",
+            "市場擔憂中東局勢對原油實質運輸與供給造成持續性干擾。"
           ],
           "sources": [
             {
-              "title": "Oracle jumps but US stocks close down as energy shares weigh - Reuters",
-              "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQT3A3Tl9NbTNHdExmQUhVQ1pIOUdqbFJtZFpPcjQydnBYTlpVdkktaHFiZE5DOV9SRGE3RXhtZUN2OHNnMjlYeThDZVJieUEzTXBmWkFPUm81WFFBQ0QyUlhlODZFQ0x3QVVWZDJQNmVhRTI4Mzk1LUd3RlZwRmw0eFZ5NENHUjZhdlBWWV8xMS1VWm5LWWd5MWYtZl9fZzlJTUZxNFN3?oc=5",
-              "date": "Wed, 16 Dec 2026 00:55:21 GMT"
-            },
-            {
-              "title": "Wall Street indexes fall 1% as AI concerns persist - Reuters",
-              "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQQW1jTUFXdkxfTFRHUm4zR3B0SU1rQ2FyQnBBMmI3ZmRmUFBYSnhrZ1ZHSTQwR1Eyc3hlTXdQRVlxMjdyMHU1VmY5TmswZy1mRHdNMTZpWExpNW5BeGtERHpXWldxQ2UyTUZjZ1dHWUx5Nm50QmFjSEdiUW90X3JXbGtBT1hOZHg5d3dnVmxMUEhjV1VOMVhCR0NsaW5kOUU?oc=5",
-              "date": "Mon, 14 Dec 2026 11:11:00 GMT"
+              "title": "Oil prices rise almost 3% on Middle East tanker attacks - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNRzFmcW5ReEdUZGVLa0lmQ2M3VkdBNVNMbWRFbElVdU5kSVlJODcwbjdEUElyWm9QT3FkUktsQ0JGUXl1UTVfaGdtVEY1Z3JfbXVhVm9lQWhTVTVGdm9zYlFLUjJuWjRGRTBUQllzSEFUbm5fN0hMNHk1cmRtX1dnNVdyX1QzYUw3UW11elRILUkxS3hlX21V?oc=5",
+              "date": "Wed, 16 Dec 2026 13:45:35 GMT"
             }
           ],
-          "jump_to_chart": null
+          "jump_to_chart": 7
         },
         {
           "tag": "流動性",
-          "title_zh": "TGA 帳戶單日大幅抽水 36.33B 美元",
-          "summary_zh": "美國財政部 TGA 帳戶單日變動超過 30B 美元門檻，顯示財政部大規模吸納市場流動性，可能對短期資金面造成壓力。",
+          "title_zh": "美國TGA帳戶單日大幅抽水 36.33 億美元",
+          "summary_zh": "財政總帳戶（TGA）單日變動顯著增加，短期內對美元淨流動性造成吸水效應。",
           "detail_points": [
-            "TGA 餘額升至 847.8B 美元，需密切觀察後續對銀行準備金與市場流動性的排擠效應。",
-            "目前美股處於黃燈警戒狀態，流動性緊縮將加劇市場波動。"
+            "TGA 最新餘額達 847.8B 美元，單日大幅變動 +36.33B 美元。",
+            "大額資金回籠財政部，可能牽動短期金融體系準備金與資金利率變化。"
           ],
           "sources": [],
           "jump_to_chart": 5
