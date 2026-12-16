@@ -1,6 +1,6 @@
 {
   "status": {
-    "updated_tw": "2026-12-17 06:46",
+    "updated_tw": "2026-12-17 07:52",
     "us_close_date": "2026-12-16",
     "level": "YELLOW",
     "red_subtype": null,
@@ -35,7 +35,7 @@
       "net_liq_20d_b": -23.9,
       "sofr_dff_bps": 6.0,
       "t10y3m": 0.62,
-      "wti_oil": 78.72
+      "wti_oil": 78.81
     }
   },
   "dates": [
@@ -7668,7 +7668,7 @@
       77.2,
       77.52,
       76.08,
-      78.72
+      78.81
     ]
   }
 }
