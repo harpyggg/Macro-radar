@@ -1,41 +1,44 @@
 {
-  "updated_tw": "2026-12-16 18:00",
+  "updated_tw": "2026-12-16 18:39",
   "today_date": "2026-12-16",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "費半單日重挫逾3%觸發追因，且TGA單日抽水逾300億美元、企業信用偏弱警戒中",
+    "headline": "費半重挫觸發極端異動，TGA流動性單日大幅抽水36B美元，市場風險偏好轉弱。",
     "countdown_events": [
-      "12/16 21:30 TW 美國 Core Retail Sales m/m",
-      "12/16 21:30 TW 美國 Retail Sales m/m",
-      "12/18 11:30 JPY 日銀利率決策與貨幣政策聲明",
-      "12/18 14:30 JPY 日銀總裁記者會"
+      "12/18 11:30 TW 日銀利率決策",
+      "12/18 14:30 TW 日銀總裁記者會"
     ]
   },
   "modal_items": [
     {
       "tag": "極端異動",
       "title_zh": "費城半導體指數單日重挫 3.07%",
-      "summary_zh": "費半單日跌幅達 -3.07% 觸發極端追因，主要受能源股拖累及美股整體拉回影響，加重科技股短線修正壓力。",
+      "summary_zh": "費半指數單日跌幅超過 3%，主要受能源股拖累及 AI 相關市場情緒持續波動影響，需留意對台股科技供應鏈的連動效應。",
       "detail_points": [
-        "費半指數收在 8,886.08 點，10日跌幅擴大至 -5.85%。",
-        "市場盤勢受到能源股走弱與大型科技股回檔之拖累。"
+        "費半 10 日跌幅已達 -5.85%，技術面呈現弱勢格局。",
+        "市場持續消化 AI 晶片需求與能源成本對企業獲利的影響。"
       ],
       "sources": [
         {
           "title": "Oracle jumps but US stocks close down as energy shares weigh - Reuters",
           "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQT3A3Tl9NbTNHdExmQUhVQ1pIOUdqbFJtZFpPcjQydnBYTlpVdkktaHFiZE5DOV9SRGE3RXhtZUN2OHNnMjlYeThDZVJieUEzTXBmWkFPUm81WFFBQ0QyUlhlODZFQ0x3QVVWZDJQNmVhRTI4Mzk1LUd3RlZwRmw0eFZ5NENHUjZhdlBWWV8xMS1VWm5LWWd5MWYtZl9fZzlJTUZxNFN3?oc=5",
           "date": "Wed, 16 Dec 2026 00:55:21 GMT"
+        },
+        {
+          "title": "Wall Street indexes fall 1% as AI concerns persist - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQQW1jTUFXdkxfTFRHUm4zR3B0SU1rQ2FyQnBBMmI3ZmRmUFBYSnhrZ1ZHSTQwR1Eyc3hlTXdQRVlxMjdyMHU1VmY5TmswZy1mRHdNMTZpWExpNW5BeGtERHpXWldxQ2UyTUZjZ1dHWUx5Nm50QmFjSEdiUW90X3JXbGtBT1hOZHg5d3dnVmxMUEhjV1VOMVhCR0NsaW5kOUU?oc=5",
+          "date": "Mon, 14 Dec 2026 11:11:00 GMT"
         }
       ],
       "jump_to_chart": null
     },
     {
       "tag": "流動性",
-      "title_zh": "TGA 帳戶單日大幅抽水 36.33 億美元",
-      "summary_zh": "美國財政部一般帳戶（TGA）單日變動達到 +36.33B 美元，餘額升至 847.8B 美元，加短期金融體系流動性緊縮壓力。",
+      "title_zh": "TGA 帳戶單日大幅抽水 36.33B 美元",
+      "summary_zh": "美國財政部 TGA 帳戶單日變動超過 30B 美元門檻，顯示財政部大規模吸納市場流動性，可能對短期資金面造成壓力。",
       "detail_points": [
-        "TGA 餘額來到 847.8B 美元，單日抽水金額超過 ±30B 門檻。",
-        "短期資金回籠財政部帳戶，可能對銀行準備金與短期利率造成波動。"
+        "TGA 餘額升至 847.8B 美元，需密切觀察後續對銀行準備金與市場流動性的排擠效應。",
+        "目前美股處於黃燈警戒狀態，流動性緊縮將加劇市場波動。"
       ],
       "sources": [],
       "jump_to_chart": 5
@@ -44,40 +47,43 @@
   "history": [
     {
       "date": "2026-12-16",
-      "updated_tw": "2026-12-16 18:00",
+      "updated_tw": "2026-12-16 18:39",
       "status": "YELLOW",
-      "headline": "費半單日重挫逾3%觸發追因，且TGA單日抽水逾300億美元、企業信用偏弱警戒中",
+      "headline": "費半重挫觸發極端異動，TGA流動性單日大幅抽水36B美元，市場風險偏好轉弱。",
       "countdown_events": [
-        "12/16 21:30 TW 美國 Core Retail Sales m/m",
-        "12/16 21:30 TW 美國 Retail Sales m/m",
-        "12/18 11:30 JPY 日銀利率決策與貨幣政策聲明",
-        "12/18 14:30 JPY 日銀總裁記者會"
+        "12/18 11:30 TW 日銀利率決策",
+        "12/18 14:30 TW 日銀總裁記者會"
       ],
       "items": [
         {
           "tag": "極端異動",
           "title_zh": "費城半導體指數單日重挫 3.07%",
-          "summary_zh": "費半單日跌幅達 -3.07% 觸發極端追因，主要受能源股拖累及美股整體拉回影響，加重科技股短線修正壓力。",
+          "summary_zh": "費半指數單日跌幅超過 3%，主要受能源股拖累及 AI 相關市場情緒持續波動影響，需留意對台股科技供應鏈的連動效應。",
           "detail_points": [
-            "費半指數收在 8,886.08 點，10日跌幅擴大至 -5.85%。",
-            "市場盤勢受到能源股走弱與大型科技股回檔之拖累。"
+            "費半 10 日跌幅已達 -5.85%，技術面呈現弱勢格局。",
+            "市場持續消化 AI 晶片需求與能源成本對企業獲利的影響。"
           ],
           "sources": [
             {
               "title": "Oracle jumps but US stocks close down as energy shares weigh - Reuters",
               "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQT3A3Tl9NbTNHdExmQUhVQ1pIOUdqbFJtZFpPcjQydnBYTlpVdkktaHFiZE5DOV9SRGE3RXhtZUN2OHNnMjlYeThDZVJieUEzTXBmWkFPUm81WFFBQ0QyUlhlODZFQ0x3QVVWZDJQNmVhRTI4Mzk1LUd3RlZwRmw0eFZ5NENHUjZhdlBWWV8xMS1VWm5LWWd5MWYtZl9fZzlJTUZxNFN3?oc=5",
               "date": "Wed, 16 Dec 2026 00:55:21 GMT"
+            },
+            {
+              "title": "Wall Street indexes fall 1% as AI concerns persist - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQQW1jTUFXdkxfTFRHUm4zR3B0SU1rQ2FyQnBBMmI3ZmRmUFBYSnhrZ1ZHSTQwR1Eyc3hlTXdQRVlxMjdyMHU1VmY5TmswZy1mRHdNMTZpWExpNW5BeGtERHpXWldxQ2UyTUZjZ1dHWUx5Nm50QmFjSEdiUW90X3JXbGtBT1hOZHg5d3dnVmxMUEhjV1VOMVhCR0NsaW5kOUU?oc=5",
+              "date": "Mon, 14 Dec 2026 11:11:00 GMT"
             }
           ],
           "jump_to_chart": null
         },
         {
           "tag": "流動性",
-          "title_zh": "TGA 帳戶單日大幅抽水 36.33 億美元",
-          "summary_zh": "美國財政部一般帳戶（TGA）單日變動達到 +36.33B 美元，餘額升至 847.8B 美元，加短期金融體系流動性緊縮壓力。",
+          "title_zh": "TGA 帳戶單日大幅抽水 36.33B 美元",
+          "summary_zh": "美國財政部 TGA 帳戶單日變動超過 30B 美元門檻，顯示財政部大規模吸納市場流動性，可能對短期資金面造成壓力。",
           "detail_points": [
-            "TGA 餘額來到 847.8B 美元，單日抽水金額超過 ±30B 門檻。",
-            "短期資金回籠財政部帳戶，可能對銀行準備金與短期利率造成波動。"
+            "TGA 餘額升至 847.8B 美元，需密切觀察後續對銀行準備金與市場流動性的排擠效應。",
+            "目前美股處於黃燈警戒狀態，流動性緊縮將加劇市場波動。"
           ],
           "sources": [],
           "jump_to_chart": 5
