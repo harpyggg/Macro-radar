@@ -1,5 +1,5 @@
 {
-  "updated_tw": "2026-12-18 06:46",
+  "updated_tw": "2026-12-18 07:52",
   "us_close_date": "2026-12-17",
   "level": "YELLOW",
   "red_subtype": null,
@@ -27,13 +27,13 @@
     "vix": 20.38,
     "hyg_ief_vs_60d": -1.12,
     "credit_5d": -0.79,
-    "usdjpy": 161.45,
-    "jpy_5d_pct": 0.22,
+    "usdjpy": 161.51,
+    "jpy_5d_pct": 0.26,
     "us10y": 4.97,
     "us10y_10d_bps": -10.5,
     "net_liq_20d_b": -47.1,
     "sofr_dff_bps": 4.0,
     "t10y3m": 0.69,
-    "wti_oil": 80.64
+    "wti_oil": 80.44
   }
 }

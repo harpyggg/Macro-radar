@@ -1,9 +1,9 @@
 {
-  "updated_tw": "2026-12-18 06:49",
+  "updated_tw": "2026-12-18 07:55",
   "today_date": "2026-12-18",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "中東局勢升溫致原油與期銅極端異動，短線通膨預期與能源傳導壓力增加",
+    "headline": "中東地緣政治衝擊推升原油與期銅價格，搭配美股強彈與淨流動性抽水警報，市場處於波動警戒狀態",
     "countdown_events": [
       "12/18 11:30 TW JPY | BOJ Policy Rate",
       "12/18 11:30 TW JPY | Monetary Policy Statement",
@@ -12,12 +12,12 @@
   },
   "modal_items": [
     {
-      "tag": "實質政策或流動性機制轉折",
-      "title_zh": "中東油輪遭遇攻擊事件頻傳，引發實質供給衝擊",
-      "summary_zh": "多艘油輪在波斯灣及伊拉克港口附近遭到無人機與水雷攻擊，推升地緣政治風險，直接對WTI原油與商品價格形成實質供給壓力。",
+      "tag": "通膨溫度計",
+      "title_zh": "中東局勢升溫傳導供給衝擊，WTI原油與期銅同步大漲",
+      "summary_zh": "荷姆茲海峽油輪遭襲事件頻傳引發實質供給擔憂，WTI原油單日大漲2.68%至80.44美元，紐約期銅亦飆升4.97%，加劇全球輸入性通膨與成本壓力。",
       "detail_points": [
-        "WTI原油單日大漲2.94%至80.64美元，紐約期銅大漲5.06%至5.49美元。",
-        "多起油輪受襲事件引發荷姆茲海峽航運與能源輸運安全疑慮。"
+        "來源顯示伊朗在荷姆茲海峽及伊拉克港口附近針對多艘油輪發動襲擊或佈雷，直接衝擊中東原油運輸。",
+        "WTI原油收在80.44美元（單日+2.68%），期銅大漲4.97%，推升終端生產成本與通膨傳導風險。"
       ],
       "sources": [
         {
@@ -26,25 +26,47 @@
           "date": "Thu, 17 Dec 2026 20:01:35 GMT"
         },
         {
-          "title": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLTRKeWxZenBHZDVzMmVqeVBXYlVfcllqUkJOVnF4bDBRcFY3Vy1yQ1BPSjlXN1lSVmp6OGU4cTNtVGtaN0hnZGswczU3UEtnTmlDLWV2MzdoS1c2OUJFc3F0bTNCLVJzdGlNOFRiYURrWVRLbFhXRjdkOUJPLVpKSU9nZC01VjZ6VUtIeElHbmlBc01yWTVyNjFvcVZERV8yNGZ1V3h3MUJaRDdVQm5STmU1OVUwbmZxUjJpN0h0SQ?oc=5",
-          "date": "Thu, 17 Dec 2026 04:07:17 GMT"
-        },
-        {
           "title": "Iran hits at least eight oil tankers in a day, sources say - Reuters",
           "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbFU5VDMxWFU4aXgwaUR4QlhqRjFBdkU5THZGSjVhdWh3RlZfNmpOdTFhQVQtYmowR3FGODVXR200ZTdkTG5rdEVSdE9sUDdhU0RmbW90Q1FoZTQxc2RnbHgyVWF1TGdLbUtwTDk2ODVHcEl3SDZMZjZDbWU5a1lPU3BSb0VOeE5qYUg0Q0xnSDVqbE9RaWFBdU9jWkRhSGFPQ2xn?oc=5",
           "date": "Thu, 17 Dec 2026 18:40:11 GMT"
+        },
+        {
+          "title": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLTRKeWxZenBHZDVzMmVqeVBXYlVfcllqUkJOVnF4bDBRcFY3Vy1yQ1BPSjlXN1lSVmp6OGU4cTNtVGtaN0hnZGswczU3UEtnTmlDLWV2MzdoS1c2OUJFc3F0bTNCLVJzdGlNOFRiYURrWVRLbFhXRjdkOUJPLVpKSU9nZC01VjZ6VUtIeElHbmlBc01yWTVyNjFvcVZERV8yNGZ1V3h3MUJaRDdVQm5STmU1OVUwbmZxUjJpN0h0SQ?oc=5",
+          "date": "Thu, 17 Dec 2026 04:07:17 GMT"
         }
       ],
       "jump_to_chart": 7
+    },
+    {
+      "tag": "流動性",
+      "title_zh": "美元淨流動性持續抽水，10年期美債殖利率逼近5%大關",
+      "summary_zh": "當前4週美元淨流動性維持抽水狀態（-47B），搭配美股強彈使資金回流風險資產，10年期美債殖利率升至4.97%，對高估值資產與企業融資成本構成壓力。",
+      "detail_points": [
+        "淨流動性4週變化顯示20天流動性減少47.1億美元，持續對市場流動性水管造成抽水壓力。",
+        "10年期美債殖利率（US10Y）攀升至4.97%，逼近5%整數關卡，資金在股債之間劇烈拉扯。"
+      ],
+      "sources": [
+        {
+          "title": "《美債》美股回神資金撤出 10年債殖利率叩關5%",
+          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=517993ba-117e-4bc0-8278-2111b5e46563&c=MB020000",
+          "date": "MoneyDJ 國際財經"
+        },
+        {
+          "title": "US stocks jump with tech; US yields, dollar also rise - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPT09tQVZVeklabWNOaDlDUlYtU0plWW1CWGtYbnoxc1pGY0RvQVNKZElYbVRlVDNMN242V0czdGJ0WENvQWhQeDVDeExuSHMtZ3BKMHBhRF9QdTg4WGoyekdHTUgwM3ZDb3JCWTVOMUFoemxzdDFVMWtkS0xwM01NcFVZTQ?oc=5",
+          "date": "Wed, 16 Dec 2026 22:53:11 GMT"
+        }
+      ],
+      "jump_to_chart": 2
     }
   ],
   "history": [
     {
       "date": "2026-12-18",
-      "updated_tw": "2026-12-18 06:49",
+      "updated_tw": "2026-12-18 07:55",
       "status": "YELLOW",
-      "headline": "中東局勢升溫致原油與期銅極端異動，短線通膨預期與能源傳導壓力增加",
+      "headline": "中東地緣政治衝擊推升原油與期銅價格，搭配美股強彈與淨流動性抽水警報，市場處於波動警戒狀態",
       "countdown_events": [
         "12/18 11:30 TW JPY | BOJ Policy Rate",
         "12/18 11:30 TW JPY | Monetary Policy Statement",
@@ -52,12 +74,12 @@
       ],
       "items": [
         {
-          "tag": "實質政策或流動性機制轉折",
-          "title_zh": "中東油輪遭遇攻擊事件頻傳，引發實質供給衝擊",
-          "summary_zh": "多艘油輪在波斯灣及伊拉克港口附近遭到無人機與水雷攻擊，推升地緣政治風險，直接對WTI原油與商品價格形成實質供給壓力。",
+          "tag": "通膨溫度計",
+          "title_zh": "中東局勢升溫傳導供給衝擊，WTI原油與期銅同步大漲",
+          "summary_zh": "荷姆茲海峽油輪遭襲事件頻傳引發實質供給擔憂，WTI原油單日大漲2.68%至80.44美元，紐約期銅亦飆升4.97%，加劇全球輸入性通膨與成本壓力。",
           "detail_points": [
-            "WTI原油單日大漲2.94%至80.64美元，紐約期銅大漲5.06%至5.49美元。",
-            "多起油輪受襲事件引發荷姆茲海峽航運與能源輸運安全疑慮。"
+            "來源顯示伊朗在荷姆茲海峽及伊拉克港口附近針對多艘油輪發動襲擊或佈雷，直接衝擊中東原油運輸。",
+            "WTI原油收在80.44美元（單日+2.68%），期銅大漲4.97%，推升終端生產成本與通膨傳導風險。"
           ],
           "sources": [
             {
@@ -66,17 +88,39 @@
               "date": "Thu, 17 Dec 2026 20:01:35 GMT"
             },
             {
-              "title": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say - Reuters",
-              "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLTRKeWxZenBHZDVzMmVqeVBXYlVfcllqUkJOVnF4bDBRcFY3Vy1yQ1BPSjlXN1lSVmp6OGU4cTNtVGtaN0hnZGswczU3UEtnTmlDLWV2MzdoS1c2OUJFc3F0bTNCLVJzdGlNOFRiYURrWVRLbFhXRjdkOUJPLVpKSU9nZC01VjZ6VUtIeElHbmlBc01yWTVyNjFvcVZERV8yNGZ1V3h3MUJaRDdVQm5STmU1OVUwbmZxUjJpN0h0SQ?oc=5",
-              "date": "Thu, 17 Dec 2026 04:07:17 GMT"
-            },
-            {
               "title": "Iran hits at least eight oil tankers in a day, sources say - Reuters",
               "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbFU5VDMxWFU4aXgwaUR4QlhqRjFBdkU5THZGSjVhdWh3RlZfNmpOdTFhQVQtYmowR3FGODVXR200ZTdkTG5rdEVSdE9sUDdhU0RmbW90Q1FoZTQxc2RnbHgyVWF1TGdLbUtwTDk2ODVHcEl3SDZMZjZDbWU5a1lPU3BSb0VOeE5qYUg0Q0xnSDVqbE9RaWFBdU9jWkRhSGFPQ2xn?oc=5",
               "date": "Thu, 17 Dec 2026 18:40:11 GMT"
+            },
+            {
+              "title": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLTRKeWxZenBHZDVzMmVqeVBXYlVfcllqUkJOVnF4bDBRcFY3Vy1yQ1BPSjlXN1lSVmp6OGU4cTNtVGtaN0hnZGswczU3UEtnTmlDLWV2MzdoS1c2OUJFc3F0bTNCLVJzdGlNOFRiYURrWVRLbFhXRjdkOUJPLVpKSU9nZC01VjZ6VUtIeElHbmlBc01yWTVyNjFvcVZERV8yNGZ1V3h3MUJaRDdVQm5STmU1OVUwbmZxUjJpN0h0SQ?oc=5",
+              "date": "Thu, 17 Dec 2026 04:07:17 GMT"
             }
           ],
           "jump_to_chart": 7
+        },
+        {
+          "tag": "流動性",
+          "title_zh": "美元淨流動性持續抽水，10年期美債殖利率逼近5%大關",
+          "summary_zh": "當前4週美元淨流動性維持抽水狀態（-47B），搭配美股強彈使資金回流風險資產，10年期美債殖利率升至4.97%，對高估值資產與企業融資成本構成壓力。",
+          "detail_points": [
+            "淨流動性4週變化顯示20天流動性減少47.1億美元，持續對市場流動性水管造成抽水壓力。",
+            "10年期美債殖利率（US10Y）攀升至4.97%，逼近5%整數關卡，資金在股債之間劇烈拉扯。"
+          ],
+          "sources": [
+            {
+              "title": "《美債》美股回神資金撤出 10年債殖利率叩關5%",
+              "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=517993ba-117e-4bc0-8278-2111b5e46563&c=MB020000",
+              "date": "MoneyDJ 國際財經"
+            },
+            {
+              "title": "US stocks jump with tech; US yields, dollar also rise - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPT09tQVZVeklabWNOaDlDUlYtU0plWW1CWGtYbnoxc1pGY0RvQVNKZElYbVRlVDNMN242V0czdGJ0WENvQWhQeDVDeExuSHMtZ3BKMHBhRF9QdTg4WGoyekdHTUgwM3ZDb3JCWTVOMUFoemxzdDFVMWtkS0xwM01NcFVZTQ?oc=5",
+              "date": "Wed, 16 Dec 2026 22:53:11 GMT"
+            }
+          ],
+          "jump_to_chart": 2
         }
       ]
     },
