@@ -1,34 +1,34 @@
 {
-  "updated_tw": "2026-12-17 07:55",
+  "updated_tw": "2026-12-17 10:51",
   "today_date": "2026-12-17",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "🟡 淨流動性持續抽水，中東地緣政治風險推升WTI原油急彈逾3%",
+    "headline": "黃燈警戒：TGA單日大幅抽水且中東地緣衝突推升原油，留意流動性與通膨傳導",
     "countdown_events": [
-      "12/18 11:30 TW JPY BOJ Policy Rate",
-      "12/18 11:30 TW JPY Monetary Policy Statement",
-      "12/18 14:30 TW JPY BOJ Press Conference"
+      "[12/18 11:30 TW] JPY | BOJ Policy Rate",
+      "[12/18 11:30 TW] JPY | Monetary Policy Statement",
+      "[12/18 14:30 TW] JPY | BOJ Press Conference"
     ]
   },
   "modal_items": [
     {
       "tag": "流動性",
-      "title_zh": "TGA帳戶單日大幅抽水 879.3 億美元",
-      "summary_zh": "美國財政部TGA餘額單日暴增使整體美股淨流動性面臨短期緊縮壓力，增加短率波動風險。",
+      "title_zh": "美庫務總帳戶(TGA)單日巨幅抽水 879 億美元",
+      "summary_zh": "TGA 餘額暴增至 935.7B 美元、單日變動高達 +87.93B 美元，顯著收緊美元淨流動性，加劇市場資金成本壓力。",
       "detail_points": [
-        "TGA最新餘額達 935.7B 美元，單日變動高達 +87.93B 美元",
-        "4週淨流動性變化維持在負值區間（-23.9B），顯示資金面具備潛在抽水效應"
+        "TGA 單日抽水幅度超過 ±30B 的高警戒門檻。",
+        "配合當前淨流動抽水(-24B)水管狀態，短線金融機構融資與隔夜拆款利率需嚴防波動。"
       ],
       "sources": [],
       "jump_to_chart": 5
     },
     {
       "tag": "通膨溫度計",
-      "title_zh": "WTI 原油單日急彈 3.59%，受中東油輪攻擊事件影響",
-      "summary_zh": "伊拉克巴斯拉港附近油輪遭無人機襲擊引發實質供給擔憂，WTI原油收在78.81美元，增添通膨傳導壓力。",
+      "title_zh": "中東油輪遭無人機襲擊 波斯灣供應風險升溫推升油價",
+      "summary_zh": "伊拉克巴斯拉港附近油輪遇襲引發供給擔憂，WTI 原油與期銅同步走高，增添全球輸入性通膨壓力。",
       "detail_points": [
-        "美油收盤大漲 3.59%，創下顯著的單日極端異動表現",
-        "荷姆茲海峽傳出油輪起火與中東地緣衝突升溫，推動供給面實質溢價"
+        "紐約期銅單日大漲 3.95% 觸及極端異動門檻，反映實體經濟與基建原物料需求熱絡。",
+        "荷姆茲海峽地緣風險加劇，促使市場重新評估能源與航運成本對總經曲線的傳導。"
       ],
       "sources": [
         {
@@ -48,38 +48,60 @@
         }
       ],
       "jump_to_chart": 7
+    },
+    {
+      "tag": "政策轉折",
+      "title_zh": "高盛因官員談話調整 Fed 升息預期至一月",
+      "summary_zh": "受聯準會官員談話及通膨數據黏著影響，市場機構開始預期貨幣政策可能進一步收緊。",
+      "detail_points": [
+        "高盛將 Fed 升息預期提前至 1 月，對美債殖利率曲線與長短利差構成潛在牽動。",
+        "留意後續美國實質經濟數據與 Fed 官員立場對風險資產估值之影響。"
+      ],
+      "sources": [
+        {
+          "title": "Goldman Sachs shifts Fed rate hike forecast to January after Williams' remarks - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQeURPNUxiNVk5YlRyY3BjWFc1eXdCektHcERlOXZpUnhxa3piWm00VFRjcHZEd09JRXNUdkhNdUdtWXlQTk5VZWtZUmt2WlFrS2hKY3dVMTR0XzB0OVc5ZnRJaU1na2twSnVWZGg1VXNSN2RwclotQldmWEhkLWUwZUFhLUNZeGV3SHZxRm5qbDdwNy12YXhUX2d2Sy1wd2ZwSmw3eG1NMkFSOExNYlA1a1RXajZUaVlmZ3lZ?oc=5",
+          "date": "Wed, 16 Dec 2026 04:54:28 GMT"
+        },
+        {
+          "title": "Fed's Bowman closely watching inflation for clues on next interest rate move - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOc3BLRV9PT2NXMXNkQW5hNEJiYmVjQzQ0bHhLU20yNHVfaFBXSzAwOTQ0bXZmM3RqSi1VNGN1RU5EeUhrOGs4STMzRUNMTnVzN1FZcXJuTnNhOWZueEZBeDJrV2ctMGo1UGhiM2x3R1dLdnRZTHphd0l3SDVBLTRGYlFGTGpVYVRxdmJDMWszR04zMEljWUdUTE9DV09kMlFfaUJnZzB2cVFmZjZXNjRRTA?oc=5",
+          "date": "Wed, 16 Dec 2026 16:06:43 GMT"
+        }
+      ],
+      "jump_to_chart": null
     }
   ],
   "history": [
     {
       "date": "2026-12-17",
-      "updated_tw": "2026-12-17 07:55",
+      "updated_tw": "2026-12-17 10:51",
       "status": "YELLOW",
-      "headline": "🟡 淨流動性持續抽水，中東地緣政治風險推升WTI原油急彈逾3%",
+      "headline": "黃燈警戒：TGA單日大幅抽水且中東地緣衝突推升原油，留意流動性與通膨傳導",
       "countdown_events": [
-        "12/18 11:30 TW JPY BOJ Policy Rate",
-        "12/18 11:30 TW JPY Monetary Policy Statement",
-        "12/18 14:30 TW JPY BOJ Press Conference"
+        "[12/18 11:30 TW] JPY | BOJ Policy Rate",
+        "[12/18 11:30 TW] JPY | Monetary Policy Statement",
+        "[12/18 14:30 TW] JPY | BOJ Press Conference"
       ],
       "items": [
         {
           "tag": "流動性",
-          "title_zh": "TGA帳戶單日大幅抽水 879.3 億美元",
-          "summary_zh": "美國財政部TGA餘額單日暴增使整體美股淨流動性面臨短期緊縮壓力，增加短率波動風險。",
+          "title_zh": "美庫務總帳戶(TGA)單日巨幅抽水 879 億美元",
+          "summary_zh": "TGA 餘額暴增至 935.7B 美元、單日變動高達 +87.93B 美元，顯著收緊美元淨流動性，加劇市場資金成本壓力。",
           "detail_points": [
-            "TGA最新餘額達 935.7B 美元，單日變動高達 +87.93B 美元",
-            "4週淨流動性變化維持在負值區間（-23.9B），顯示資金面具備潛在抽水效應"
+            "TGA 單日抽水幅度超過 ±30B 的高警戒門檻。",
+            "配合當前淨流動抽水(-24B)水管狀態，短線金融機構融資與隔夜拆款利率需嚴防波動。"
           ],
           "sources": [],
           "jump_to_chart": 5
         },
         {
           "tag": "通膨溫度計",
-          "title_zh": "WTI 原油單日急彈 3.59%，受中東油輪攻擊事件影響",
-          "summary_zh": "伊拉克巴斯拉港附近油輪遭無人機襲擊引發實質供給擔憂，WTI原油收在78.81美元，增添通膨傳導壓力。",
+          "title_zh": "中東油輪遭無人機襲擊 波斯灣供應風險升溫推升油價",
+          "summary_zh": "伊拉克巴斯拉港附近油輪遇襲引發供給擔憂，WTI 原油與期銅同步走高，增添全球輸入性通膨壓力。",
           "detail_points": [
-            "美油收盤大漲 3.59%，創下顯著的單日極端異動表現",
-            "荷姆茲海峽傳出油輪起火與中東地緣衝突升溫，推動供給面實質溢價"
+            "紐約期銅單日大漲 3.95% 觸及極端異動門檻，反映實體經濟與基建原物料需求熱絡。",
+            "荷姆茲海峽地緣風險加劇，促使市場重新評估能源與航運成本對總經曲線的傳導。"
           ],
           "sources": [
             {
@@ -99,6 +121,28 @@
             }
           ],
           "jump_to_chart": 7
+        },
+        {
+          "tag": "政策轉折",
+          "title_zh": "高盛因官員談話調整 Fed 升息預期至一月",
+          "summary_zh": "受聯準會官員談話及通膨數據黏著影響，市場機構開始預期貨幣政策可能進一步收緊。",
+          "detail_points": [
+            "高盛將 Fed 升息預期提前至 1 月，對美債殖利率曲線與長短利差構成潛在牽動。",
+            "留意後續美國實質經濟數據與 Fed 官員立場對風險資產估值之影響。"
+          ],
+          "sources": [
+            {
+              "title": "Goldman Sachs shifts Fed rate hike forecast to January after Williams' remarks - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQeURPNUxiNVk5YlRyY3BjWFc1eXdCektHcERlOXZpUnhxa3piWm00VFRjcHZEd09JRXNUdkhNdUdtWXlQTk5VZWtZUmt2WlFrS2hKY3dVMTR0XzB0OVc5ZnRJaU1na2twSnVWZGg1VXNSN2RwclotQldmWEhkLWUwZUFhLUNZeGV3SHZxRm5qbDdwNy12YXhUX2d2Sy1wd2ZwSmw3eG1NMkFSOExNYlA1a1RXajZUaVlmZ3lZ?oc=5",
+              "date": "Wed, 16 Dec 2026 04:54:28 GMT"
+            },
+            {
+              "title": "Fed's Bowman closely watching inflation for clues on next interest rate move - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOc3BLRV9PT2NXMXNkQW5hNEJiYmVjQzQ0bHhLU20yNHVfaFBXSzAwOTQ0bXZmM3RqSi1VNGN1RU5EeUhrOGs4STMzRUNMTnVzN1FZcXJuTnNhOWZueEZBeDJrV2ctMGo1UGhiM2x3R1dLdnRZTHphd0l3SDVBLTRGYlFGTGpVYVRxdmJDMWszR04zMEljWUdUTE9DV09kMlFfaUJnZzB2cVFmZjZXNjRRTA?oc=5",
+              "date": "Wed, 16 Dec 2026 16:06:43 GMT"
+            }
+          ],
+          "jump_to_chart": null
         }
       ]
     },
