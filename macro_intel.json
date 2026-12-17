@@ -1,82 +1,85 @@
 {
-  "updated_tw": "2026-12-17 11:58",
-  "today_date": "2026-12-17",
+  "updated_tw": "2026-12-18 06:49",
+  "today_date": "2026-12-18",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "中東地緣政治引發原油供給疑慮，搭配TGA單日大幅抽水與企業信用警戒，維持黃燈警戒",
+    "headline": "中東局勢升溫致原油與期銅極端異動，短線通膨預期與能源傳導壓力增加",
     "countdown_events": [
-      "12/15 21:30 TW USD Core PPI",
-      "12/15 21:30 TW USD PPI",
-      "12/16 21:30 TW USD Core Retail Sales",
-      "12/16 21:30 TW USD Retail Sales",
-      "12/18 11:30 TW JPY BOJ Policy Rate",
-      "12/18 11:30 TW JPY Monetary Policy Statement",
-      "12/18 11:30 TW JPY BOJ Press Conference"
+      "12/18 11:30 TW JPY | BOJ Policy Rate",
+      "12/18 11:30 TW JPY | Monetary Policy Statement",
+      "12/18 14:30 TW JPY | BOJ Press Conference"
     ]
   },
   "modal_items": [
     {
-      "tag": "通膨溫度計",
-      "title_zh": "中東局勢與油輪攻擊升溫，WTI原油與期銅走揚",
-      "summary_zh": "中東油輪遭遇無人機攻擊與供給擔憂推升油價，紐約期銅單日大漲3.56%，增添實體通膨傳導壓力。",
+      "tag": "實質政策或流動性機制轉折",
+      "title_zh": "中東油輪遭遇攻擊事件頻傳，引發實質供給衝擊",
+      "summary_zh": "多艘油輪在波斯灣及伊拉克港口附近遭到無人機與水雷攻擊，推升地緣政治風險，直接對WTI原油與商品價格形成實質供給壓力。",
       "detail_points": [
-        "伊拉克巴士拉港附近油輪遭無人機襲擊，荷姆茲海峽局勢緊張引發供應疑慮。",
-        "WTI原油收在79.96美元，期銅單日大漲3.56%，反映原物料成本上行壓力。"
+        "WTI原油單日大漲2.94%至80.64美元，紐約期銅大漲5.06%至5.49美元。",
+        "多起油輪受襲事件引發荷姆茲海峽航運與能源輸運安全疑慮。"
       ],
       "sources": [
         {
-          "title": "Oil settles 3% higher on surprise US crude draw, Middle East tanker attacks - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNRzFmcW5ReEdUZGVLa0lmQ2M3VkdBNVNMbWRFbElVdU5kSVlJODcwbjdEUElyWm9QT3FkUktsQ0JGUXl1UTVfaGdtVEY1Z3JfbXVhVm9lQWhTVTVGdm9zYlFLUjJuWjRGRTBUQllzSEFUbm5fN0hMNHk1cmRtX1dnNVdyX1QzYUw3UW11elRILUkxS3hlX21V?oc=5",
-          "date": "Wed, 16 Dec 2026 20:15:54 GMT"
-        },
-        {
-          "title": "Oil prices rise as Middle East tanker attacks revive supply concerns - Reuters",
+          "title": "Oil prices settle up 4% as Middle East tanker attacks fan supply concerns - Reuters",
           "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNY3o5cV9hVjR0TVo2UVV0R0dmejV2aTREVzhIU1VyRmthVHFka0dDT2Zza0R6NGNsd3drWG40ZjgybnJFZnZyWDMzZ0l6bTRhYU0teEY4a1RCbkY1OUs2SWlzTEJIMkUzcmYyaVExd2Rkc2lRS09TcS1EMEs4MVY0VzFNMW03OXlmcEUwSTZQaGI4VHpNXzNTZ2tTdk9ocUdldVpOdlJzVVlBTklPX2N4TDd4VXJZV3Zk?oc=5",
-          "date": "Thu, 17 Dec 2026 01:28:18 GMT"
+          "date": "Thu, 17 Dec 2026 20:01:35 GMT"
         },
         {
           "title": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say - Reuters",
           "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLTRKeWxZenBHZDVzMmVqeVBXYlVfcllqUkJOVnF4bDBRcFY3Vy1yQ1BPSjlXN1lSVmp6OGU4cTNtVGtaN0hnZGswczU3UEtnTmlDLWV2MzdoS1c2OUJFc3F0bTNCLVJzdGlNOFRiYURrWVRLbFhXRjdkOUJPLVpKSU9nZC01VjZ6VUtIeElHbmlBc01yWTVyNjFvcVZERV8yNGZ1V3h3MUJaRDdVQm5STmU1OVUwbmZxUjJpN0h0SQ?oc=5",
-          "date": "Wed, 16 Dec 2026 20:17:22 GMT"
+          "date": "Thu, 17 Dec 2026 04:07:17 GMT"
         },
         {
-          "title": "Iran says oil tankers on fire in Hormuz, announces new 'phase of management' - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxObG4xeUNlUFNQZHBsbHgzZWUwZHlmUDRFNW8xeXhUdWJLR1hkakRocE1MZ1VseWtHa1VScm9ET2QxLVBMNHhqdHhmYXljaTBwR0JsT2hFNnl2ek5BT2RHMnJ1WW5VUk1JcUg4Z3o1Nm1wOTFTdU9USWZSVWpveWRnY1BBZ2tyZnRPTzN5eDRSelNIRkwyak03T2hSSlZSRnA1SVdsSGYwdkFrZ0hCRVI2Y3FCZWFQNDNsNXc?oc=5",
-          "date": "Wed, 16 Dec 2026 18:26:27 GMT"
+          "title": "Iran hits at least eight oil tankers in a day, sources say - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbFU5VDMxWFU4aXgwaUR4QlhqRjFBdkU5THZGSjVhdWh3RlZfNmpOdTFhQVQtYmowR3FGODVXR200ZTdkTG5rdEVSdE9sUDdhU0RmbW90Q1FoZTQxc2RnbHgyVWF1TGdLbUtwTDk2ODVHcEl3SDZMZjZDbWU5a1lPU3BSb0VOeE5qYUg0Q0xnSDVqbE9RaWFBdU9jWkRhSGFPQ2xn?oc=5",
+          "date": "Thu, 17 Dec 2026 18:40:11 GMT"
         }
       ],
       "jump_to_chart": 7
-    },
-    {
-      "tag": "流動性",
-      "title_zh": "美國TGA帳戶單日大幅抽水，流動性水位受壓",
-      "summary_zh": "美國財政部TGA帳戶餘額單日大幅變動增加87.93B美元，加劇市場流動性緊縮壓力。",
-      "detail_points": [
-        "TGA餘額達到935.7B美元，單日大幅抽水87.93B美元。",
-        "配合淨流動性持續監控，短線資金水管承受一定程度的吸水效應。"
-      ],
-      "sources": [],
-      "jump_to_chart": 5
-    },
-    {
-      "tag": "政策轉折",
-      "title_zh": "費半指數強彈與總經行事曆倒數，日本央行利率決策在即",
-      "summary_zh": "費城半導體指數單日大漲5.99%，市場聚焦即將到來的日本央行利率決策與貨幣政策立場。",
-      "detail_points": [
-        "費城半導體指數單日強彈5.99%，帶動科技股反彈氣勢。",
-        "預計於12月18日舉行日本央行（BOJ）利率決策與行長記者會，牽動日圓與全球資金動向。"
-      ],
-      "sources": [
-        {
-          "title": "US stocks rally, powered by tech shares - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObWJZSE1KUmZuVF9nclFsaDZkZHFESThiVjg5VXBseHIyVmVSTlFUd1ZSRHZ1V0RZaTYzRzFyYldxMEJiX1NjZE9RRXk3SFY3YmE4MUwtSGZfdVk5TmYxaG1qQ0VFNEJ4Y3FjMDlNNnRGNExFT1pFQWRqYkR1dGJZVVBMUl9ja3NyOVBvTy1IYVUzdVlFLVd0aA?oc=5",
-          "date": "Thu, 17 Dec 2026 00:14:49 GMT"
-        }
-      ],
-      "jump_to_chart": null
     }
   ],
   "history": [
+    {
+      "date": "2026-12-18",
+      "updated_tw": "2026-12-18 06:49",
+      "status": "YELLOW",
+      "headline": "中東局勢升溫致原油與期銅極端異動，短線通膨預期與能源傳導壓力增加",
+      "countdown_events": [
+        "12/18 11:30 TW JPY | BOJ Policy Rate",
+        "12/18 11:30 TW JPY | Monetary Policy Statement",
+        "12/18 14:30 TW JPY | BOJ Press Conference"
+      ],
+      "items": [
+        {
+          "tag": "實質政策或流動性機制轉折",
+          "title_zh": "中東油輪遭遇攻擊事件頻傳，引發實質供給衝擊",
+          "summary_zh": "多艘油輪在波斯灣及伊拉克港口附近遭到無人機與水雷攻擊，推升地緣政治風險，直接對WTI原油與商品價格形成實質供給壓力。",
+          "detail_points": [
+            "WTI原油單日大漲2.94%至80.64美元，紐約期銅大漲5.06%至5.49美元。",
+            "多起油輪受襲事件引發荷姆茲海峽航運與能源輸運安全疑慮。"
+          ],
+          "sources": [
+            {
+              "title": "Oil prices settle up 4% as Middle East tanker attacks fan supply concerns - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNY3o5cV9hVjR0TVo2UVV0R0dmejV2aTREVzhIU1VyRmthVHFka0dDT2Zza0R6NGNsd3drWG40ZjgybnJFZnZyWDMzZ0l6bTRhYU0teEY4a1RCbkY1OUs2SWlzTEJIMkUzcmYyaVExd2Rkc2lRS09TcS1EMEs4MVY0VzFNMW03OXlmcEUwSTZQaGI4VHpNXzNTZ2tTdk9ocUdldVpOdlJzVVlBTklPX2N4TDd4VXJZV3Zk?oc=5",
+              "date": "Thu, 17 Dec 2026 20:01:35 GMT"
+            },
+            {
+              "title": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLTRKeWxZenBHZDVzMmVqeVBXYlVfcllqUkJOVnF4bDBRcFY3Vy1yQ1BPSjlXN1lSVmp6OGU4cTNtVGtaN0hnZGswczU3UEtnTmlDLWV2MzdoS1c2OUJFc3F0bTNCLVJzdGlNOFRiYURrWVRLbFhXRjdkOUJPLVpKSU9nZC01VjZ6VUtIeElHbmlBc01yWTVyNjFvcVZERV8yNGZ1V3h3MUJaRDdVQm5STmU1OVUwbmZxUjJpN0h0SQ?oc=5",
+              "date": "Thu, 17 Dec 2026 04:07:17 GMT"
+            },
+            {
+              "title": "Iran hits at least eight oil tankers in a day, sources say - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbFU5VDMxWFU4aXgwaUR4QlhqRjFBdkU5THZGSjVhdWh3RlZfNmpOdTFhQVQtYmowR3FGODVXR200ZTdkTG5rdEVSdE9sUDdhU0RmbW90Q1FoZTQxc2RnbHgyVWF1TGdLbUtwTDk2ODVHcEl3SDZMZjZDbWU5a1lPU3BSb0VOeE5qYUg0Q0xnSDVqbE9RaWFBdU9jWkRhSGFPQ2xn?oc=5",
+              "date": "Thu, 17 Dec 2026 18:40:11 GMT"
+            }
+          ],
+          "jump_to_chart": 7
+        }
+      ]
+    },
     {
       "date": "2026-12-17",
       "updated_tw": "2026-12-17 11:58",
