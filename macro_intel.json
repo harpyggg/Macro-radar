@@ -1,77 +1,50 @@
 {
-  "updated_tw": "2026-12-18 09:48",
+  "updated_tw": "2026-12-18 11:18",
   "today_date": "2026-12-18",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "中東地緣政治引發原油供給疑慮，費半與美股強彈但流動性水管持續抽水",
+    "headline": "市場受費半大漲帶動風險情緒，惟淨流動性持續抽水且企業信用偏弱觀察中",
     "countdown_events": [
-      "12/15 21:30 TW 美國 Core PPI",
-      "12/16 21:30 TW 美國 Core Retail Sales",
-      "12/18 11:30 TW 日銀利率決策與聲明"
+      "12/18 11:30 TW JPY BOJ Policy Rate",
+      "12/18 11:30 TW JPY Monetary Policy Statement",
+      "12/18 14:30 TW JPY BOJ Press Conference"
     ]
   },
   "modal_items": [
     {
-      "tag": "通膨溫度計",
-      "title_zh": "中東油輪遇襲加劇供給憂慮，WTI原油與期銅單日大漲",
-      "summary_zh": "中東局勢緊張致多艘油輪受襲，推升原油與期銅價格大漲，增添全球實質通膨傳導壓力。",
+      "tag": "政策轉折",
+      "title_zh": "日本央行（BOJ）公布利率決策與貨幣政策聲明",
+      "summary_zh": "日本央行進行利率決策與貨幣政策修正，牽動全球資金套息交易與日圓匯率動向。",
       "detail_points": [
-        "WTI原油單日大漲2.92%至80.63美元，紐約期銅大漲4.86%。",
-        "荷姆茲海峽安全疑慮引發能源供給擔憂，牽動全球通膨預期與成本傳導。"
+        "預期利率水準維持在 1.50% 以下，市場高度關注總裁發言及貨幣市場操作指引",
+        "將直接影響日圓走勢與全球跨市場流動性"
       ],
       "sources": [
         {
-          "title": "Oil prices settle up 4% as Middle East tanker attacks fan supply concerns - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNY3o5cV9hVjR0TVo2UVV0R0dmejV2aTREVzhIU1VyRmthVHFka0dDT2Zza0R6NGNsd3drWG40ZjgybnJFZnZyWDMzZ0l6bTRhYU0teEY4a1RCbkY1OUs2SWlzTEJIMkUzcmYyaVExd2Rkc2lRS09TcS1EMEs4MVY0VzFNMW03OXlmcEUwSTZQaGI4VHpNXzNTZ2tTdk9ocUdldVpOdlJzVVlBTklPX2N4TDd4VXJZV3Zk?oc=5",
-          "date": "Thu, 17 Dec 2026 20:01:35 GMT"
+          "title": "(Reference) Change in the Guideline for Money Market Operations (December 2026 MPM)",
+          "url": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf",
+          "date": "Fri, 18 Dec 2026 11:53:00 +0900"
         },
         {
-          "title": "Iran hits at least eight oil tankers in a day, sources say - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbFU5VDMxWFU4aXgwaUR4QlhqRjFBdkU5THZGSjVhdWh3RlZfNmpOdTFhQVQtYmowR3FGODVXR200ZTdkTG5rdEVSdE9sUDdhU0RmbW90Q1FoZTQxc2RnbHgyVWF1TGdLbUtwTDk2ODVHcEl3SDZMZjZDbWU5a1lPU3BSb0VOeE5qYUg0Q0xnSDVqbE9RaWFBdU9jWkRhSGFPQ2xn?oc=5",
-          "date": "Thu, 17 Dec 2026 18:40:11 GMT"
-        },
-        {
-          "title": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLTRKeWxZenBHZDVzMmVqeVBXYlVfcllqUkJOVnF4bDBRcFY3Vy1yQ1BPSjlXN1lSVmp6OGU4cTNtVGtaN0hnZGswczU3UEtnTmlDLWV2MzdoS1c2OUJFc3F0bTNCLVJzdGlNOFRiYURrWVRLbFhXRjdkOUJPLVpKSU9nZC01VjZ6VUtIeElHbmlBc01yWTVyNjFvcVZERV8yNGZ1V3h3MUJaRDdVQm5STmU1OVUwbmZxUjJpN0h0SQ?oc=5",
-          "date": "Wed, 16 Dec 2026 13:04:00 GMT"
+          "title": "Change in the Guideline for Money Market Operations",
+          "url": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+          "date": "Fri, 18 Dec 2026 11:53:00 +0900"
         }
       ],
-      "jump_to_chart": 7
-    },
-    {
-      "tag": "流動性",
-      "title_zh": "美國淨流動性持續抽水，企業信用與殖利率高檔震盪",
-      "summary_zh": "當前美國淨流動性 4週變化處於淨抽水狀態(-47B)，10年期美債殖利率逼近5%大關。",
-      "detail_points": [
-        "淨流動抽水累積達 -47B，持續對市場資金面造成緊縮效應。",
-        "10年期美債殖利率高檔徘徊在4.97%附近，企業信用利差與流動性水管仍需密切監控。"
-      ],
-      "sources": [
-        {
-          "title": "《美債》美股回神資金撤出 10年債殖利率叩關5%",
-          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=517993ba-117e-4bc0-8278-2111b5e46563&c=MB020000",
-          "date": "MoneyDJ 國際財經"
-        }
-      ],
-      "jump_to_chart": 2
+      "jump_to_chart": 1
     },
     {
       "tag": "極端異動",
-      "title_zh": "費城半導體指數與美股強勢大漲，科技股領軍反彈",
-      "summary_zh": "受政策面消息激勵與科技股帶動，費半單日大漲8.65%，標普500大漲3.19%。",
+      "title_zh": "美股費城半導體指數單日大漲逾8%",
+      "summary_zh": "受政策面消息與AI晶片相關傳聞激勵，費半指數單日強勢飆升 +8.65%，帶動科技股風險偏好。",
       "detail_points": [
-        "費城半導體指數收在10,180.03點，單日強彈8.65%。",
-        "標普500指數單日大漲3.19%，市場風險偏好短線劇烈擺盪。"
+        "費城半導體指數收盤大漲 +8.65%，5日漲幅擴大至 +15.75%",
+        "市場傳出政策面利多化解部分監管疑慮，推升標普500大漲 +3.19%"
       ],
       "sources": [
         {
-          "title": "Nasdaq rises 4% as AI-linked shares rally, euro up after ECB hike - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9oZkpad2NhVl9Jc3cwMjZMWW9VWmpiUXF6a1BnQWs3bUFpMW9aTUJvejZ4Q3JWQkZDZDVVRWg0WGNVSzcyRXZsWEVrSTRCaGhfOU1BekwzX3JqODBPc1BEdW9pUS1JUjl6bzc5QkdVRnMtNmN3N0FQby0yQQ?oc=5",
-          "date": "Thu, 17 Dec 2026 22:29:27 GMT"
-        },
-        {
-          "title": "《美股》盧特尼克作證、輝達帶頭飆 費半漲逾8%",
-          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=60efe015-d063-4af8-ab07-350956cd90de&c=MB020000",
+          "title": "盧特尼克替黃仁勳解圍、貝森特暗示鬆綁 輝達飆",
+          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=090d18dc-1100-4d6e-a643-ca1922aafbb9&c=MB020000",
           "date": "MoneyDJ 國際財經"
         }
       ],
@@ -81,76 +54,49 @@
   "history": [
     {
       "date": "2026-12-18",
-      "updated_tw": "2026-12-18 09:48",
+      "updated_tw": "2026-12-18 11:18",
       "status": "YELLOW",
-      "headline": "中東地緣政治引發原油供給疑慮，費半與美股強彈但流動性水管持續抽水",
+      "headline": "市場受費半大漲帶動風險情緒，惟淨流動性持續抽水且企業信用偏弱觀察中",
       "countdown_events": [
-        "12/15 21:30 TW 美國 Core PPI",
-        "12/16 21:30 TW 美國 Core Retail Sales",
-        "12/18 11:30 TW 日銀利率決策與聲明"
+        "12/18 11:30 TW JPY BOJ Policy Rate",
+        "12/18 11:30 TW JPY Monetary Policy Statement",
+        "12/18 14:30 TW JPY BOJ Press Conference"
       ],
       "items": [
         {
-          "tag": "通膨溫度計",
-          "title_zh": "中東油輪遇襲加劇供給憂慮，WTI原油與期銅單日大漲",
-          "summary_zh": "中東局勢緊張致多艘油輪受襲，推升原油與期銅價格大漲，增添全球實質通膨傳導壓力。",
+          "tag": "政策轉折",
+          "title_zh": "日本央行（BOJ）公布利率決策與貨幣政策聲明",
+          "summary_zh": "日本央行進行利率決策與貨幣政策修正，牽動全球資金套息交易與日圓匯率動向。",
           "detail_points": [
-            "WTI原油單日大漲2.92%至80.63美元，紐約期銅大漲4.86%。",
-            "荷姆茲海峽安全疑慮引發能源供給擔憂，牽動全球通膨預期與成本傳導。"
+            "預期利率水準維持在 1.50% 以下，市場高度關注總裁發言及貨幣市場操作指引",
+            "將直接影響日圓走勢與全球跨市場流動性"
           ],
           "sources": [
             {
-              "title": "Oil prices settle up 4% as Middle East tanker attacks fan supply concerns - Reuters",
-              "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNY3o5cV9hVjR0TVo2UVV0R0dmejV2aTREVzhIU1VyRmthVHFka0dDT2Zza0R6NGNsd3drWG40ZjgybnJFZnZyWDMzZ0l6bTRhYU0teEY4a1RCbkY1OUs2SWlzTEJIMkUzcmYyaVExd2Rkc2lRS09TcS1EMEs4MVY0VzFNMW03OXlmcEUwSTZQaGI4VHpNXzNTZ2tTdk9ocUdldVpOdlJzVVlBTklPX2N4TDd4VXJZV3Zk?oc=5",
-              "date": "Thu, 17 Dec 2026 20:01:35 GMT"
+              "title": "(Reference) Change in the Guideline for Money Market Operations (December 2026 MPM)",
+              "url": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf",
+              "date": "Fri, 18 Dec 2026 11:53:00 +0900"
             },
             {
-              "title": "Iran hits at least eight oil tankers in a day, sources say - Reuters",
-              "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbFU5VDMxWFU4aXgwaUR4QlhqRjFBdkU5THZGSjVhdWh3RlZfNmpOdTFhQVQtYmowR3FGODVXR200ZTdkTG5rdEVSdE9sUDdhU0RmbW90Q1FoZTQxc2RnbHgyVWF1TGdLbUtwTDk2ODVHcEl3SDZMZjZDbWU5a1lPU3BSb0VOeE5qYUg0Q0xnSDVqbE9RaWFBdU9jWkRhSGFPQ2xn?oc=5",
-              "date": "Thu, 17 Dec 2026 18:40:11 GMT"
-            },
-            {
-              "title": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say - Reuters",
-              "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLTRKeWxZenBHZDVzMmVqeVBXYlVfcllqUkJOVnF4bDBRcFY3Vy1yQ1BPSjlXN1lSVmp6OGU4cTNtVGtaN0hnZGswczU3UEtnTmlDLWV2MzdoS1c2OUJFc3F0bTNCLVJzdGlNOFRiYURrWVRLbFhXRjdkOUJPLVpKSU9nZC01VjZ6VUtIeElHbmlBc01yWTVyNjFvcVZERV8yNGZ1V3h3MUJaRDdVQm5STmU1OVUwbmZxUjJpN0h0SQ?oc=5",
-              "date": "Wed, 16 Dec 2026 13:04:00 GMT"
+              "title": "Change in the Guideline for Money Market Operations",
+              "url": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+              "date": "Fri, 18 Dec 2026 11:53:00 +0900"
             }
           ],
-          "jump_to_chart": 7
-        },
-        {
-          "tag": "流動性",
-          "title_zh": "美國淨流動性持續抽水，企業信用與殖利率高檔震盪",
-          "summary_zh": "當前美國淨流動性 4週變化處於淨抽水狀態(-47B)，10年期美債殖利率逼近5%大關。",
-          "detail_points": [
-            "淨流動抽水累積達 -47B，持續對市場資金面造成緊縮效應。",
-            "10年期美債殖利率高檔徘徊在4.97%附近，企業信用利差與流動性水管仍需密切監控。"
-          ],
-          "sources": [
-            {
-              "title": "《美債》美股回神資金撤出 10年債殖利率叩關5%",
-              "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=517993ba-117e-4bc0-8278-2111b5e46563&c=MB020000",
-              "date": "MoneyDJ 國際財經"
-            }
-          ],
-          "jump_to_chart": 2
+          "jump_to_chart": 1
         },
         {
           "tag": "極端異動",
-          "title_zh": "費城半導體指數與美股強勢大漲，科技股領軍反彈",
-          "summary_zh": "受政策面消息激勵與科技股帶動，費半單日大漲8.65%，標普500大漲3.19%。",
+          "title_zh": "美股費城半導體指數單日大漲逾8%",
+          "summary_zh": "受政策面消息與AI晶片相關傳聞激勵，費半指數單日強勢飆升 +8.65%，帶動科技股風險偏好。",
           "detail_points": [
-            "費城半導體指數收在10,180.03點，單日強彈8.65%。",
-            "標普500指數單日大漲3.19%，市場風險偏好短線劇烈擺盪。"
+            "費城半導體指數收盤大漲 +8.65%，5日漲幅擴大至 +15.75%",
+            "市場傳出政策面利多化解部分監管疑慮，推升標普500大漲 +3.19%"
           ],
           "sources": [
             {
-              "title": "Nasdaq rises 4% as AI-linked shares rally, euro up after ECB hike - Reuters",
-              "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9oZkpad2NhVl9Jc3cwMjZMWW9VWmpiUXF6a1BnQWs3bUFpMW9aTUJvejZ4Q3JWQkZDZDVVRWg0WGNVSzcyRXZsWEVrSTRCaGhfOU1BekwzX3JqODBPc1BEdW9pUS1JUjl6bzc5QkdVRnMtNmN3N0FQby0yQQ?oc=5",
-              "date": "Thu, 17 Dec 2026 22:29:27 GMT"
-            },
-            {
-              "title": "《美股》盧特尼克作證、輝達帶頭飆 費半漲逾8%",
-              "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=60efe015-d063-4af8-ab07-350956cd90de&c=MB020000",
+              "title": "盧特尼克替黃仁勳解圍、貝森特暗示鬆綁 輝達飆",
+              "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=090d18dc-1100-4d6e-a643-ca1922aafbb9&c=MB020000",
               "date": "MoneyDJ 國際財經"
             }
           ],
