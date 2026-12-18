@@ -1,5 +1,5 @@
 # ==============================================================================
-# 目的：Project 2 Macro-radar 自動化排程（移除原生延遲 schedule，改由 Google Apps Script 驅動）
+# 目的：Project 2 Macro-radar 每日自動化更新（含 1+7 主副圖 + 18張趨勢圖 + 情報雷達）
 # 用途：直接覆蓋 Macro-radar/.github/workflows/daily_macro.yml
 # ==============================================================================
 
@@ -31,6 +31,10 @@ jobs:
       - name: Run macro update script
         run: python update_macro.py
 
+      - name: Run global markets & thermometers update
+        continue-on-error: true
+        run: python update_markets.py
+
       - name: Run market intelligence radar
         continue-on-error: true
         env:
@@ -45,10 +49,13 @@ jobs:
           if [ -f macro_intel.json ]; then
             git add macro_intel.json
           fi
+          if [ -f macro_markets.json ]; then
+            git add macro_markets.json
+          fi
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore: daily macro & intel radar update"
+            git commit -m "chore: daily macro, markets & intel update"
             git pull --rebase
             git push
           fi
