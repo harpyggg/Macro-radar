@@ -1,17 +1,11 @@
 # ==============================================================================
-# 目的：Project 2 Macro-radar 清晨雙保險排程（整合純總經情報雷達）
-# 用途：覆蓋 .github/workflows/daily_macro.yml
-# 排程：週二至週六台灣時間 06:42（主班）與 07:55（避開整點尖峰之補跑班）
+# 目的：Project 2 Macro-radar 自動化排程（移除原生延遲 schedule，改由 Google Apps Script 驅動）
+# 用途：直接覆蓋 Macro-radar/.github/workflows/daily_macro.yml
 # ==============================================================================
 
 name: Daily Macro Radar Update
 
 on:
-  schedule:
-    # UTC 22:42 週一至週五 = 台灣時間 06:42 週二至週六
-    - cron: "42 22 * * 1-5"
-    # UTC 23:55 週一至週五 = 台灣時間 07:55 週二至週六
-    - cron: "55 23 * * 1-5"
   workflow_dispatch:
 
 permissions:
