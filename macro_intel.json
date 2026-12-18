@@ -1,106 +1,180 @@
 {
-  "updated_tw": "2026-12-18 11:18",
+  "updated_tw": "2026-12-18 14:07",
   "today_date": "2026-12-18",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "市場受費半大漲帶動風險情緒，惟淨流動性持續抽水且企業信用偏弱觀察中",
+    "headline": "日銀升息至31年高點，中東地緣政治緊張推升原油供給風險，流動性持續抽水",
     "countdown_events": [
-      "12/18 11:30 TW JPY BOJ Policy Rate",
-      "12/18 11:30 TW JPY Monetary Policy Statement",
-      "12/18 14:30 TW JPY BOJ Press Conference"
+      "12/18 10:53 TW JPY | BOJ Policy Rate",
+      "12/18 10:53 TW JPY | Monetary Policy Statement",
+      "12/18 14:30 TW JPY | BOJ Press Conference"
     ]
   },
   "modal_items": [
     {
       "tag": "政策轉折",
-      "title_zh": "日本央行（BOJ）公布利率決策與貨幣政策聲明",
-      "summary_zh": "日本央行進行利率決策與貨幣政策修正，牽動全球資金套息交易與日圓匯率動向。",
+      "title_zh": "日本銀行（BOJ）宣佈升息，創下 31 年來新高水準",
+      "summary_zh": "日銀正式調升利率水準至31年高點，調整貨幣市場操作方針，牽動全球套息交易平倉與資金流向。",
       "detail_points": [
-        "預期利率水準維持在 1.50% 以下，市場高度關注總裁發言及貨幣市場操作指引",
-        "將直接影響日圓走勢與全球跨市場流動性"
+        "日銀於12月18日決議變更貨幣市場操作指南並修改補充性存款機制條款",
+        "政策轉向鷹派將持續對日圓匯率及全球跨國資金配置產生實質結構性影響"
       ],
       "sources": [
+        {
+          "title": "Change in the Guideline for Money Market Operations",
+          "url": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+          "date": "Fri, 18 Dec 2026 12:40:00 +0900"
+        },
         {
           "title": "(Reference) Change in the Guideline for Money Market Operations (December 2026 MPM)",
           "url": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf",
           "date": "Fri, 18 Dec 2026 11:53:00 +0900"
         },
         {
-          "title": "Change in the Guideline for Money Market Operations",
-          "url": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
-          "date": "Fri, 18 Dec 2026 11:53:00 +0900"
+          "title": "BOJ raises interest rates to 31-year high - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNMFQwaFZrcVN3Yk0wTXpJRzZzMlNvdDFqRXUtMnhzMWx3Nzc5R0NsWnZDQVNGUk1feGc5Tl93NWs4SGV0bU5MUEJGbXNqc2lQUFhXOFYzdTUxXzlPVENWRTVOTkgzeTgwNWprMWducU1uVWk2NktIVVpTN2dKQUIxRGU4bWpFUktSM04wYWJoa08?oc=5",
+          "date": "Fri, 18 Dec 2026 03:03:58 GMT"
         }
       ],
       "jump_to_chart": 1
     },
     {
-      "tag": "極端異動",
-      "title_zh": "美股費城半導體指數單日大漲逾8%",
-      "summary_zh": "受政策面消息與AI晶片相關傳聞激勵，費半指數單日強勢飆升 +8.65%，帶動科技股風險偏好。",
+      "tag": "通膨溫度計",
+      "title_zh": "中東局勢緊張致油輪受襲，WTI 原油與地緣風險溢價攀升",
+      "summary_zh": "荷姆茲海峽傳出油輪遭受攻擊事件，重啟市場對實質原油供給中斷的擔憂，推升油價震盪走高。",
       "detail_points": [
-        "費城半導體指數收盤大漲 +8.65%，5日漲幅擴大至 +15.75%",
-        "市場傳出政策面利多化解部分監管疑慮，推升標普500大漲 +3.19%"
+        "多艘油輪在波斯灣及荷姆茲海峽附近傳出遭無人機與地雷襲擊，供給風險急遽升溫",
+        "WTI原油周線走高，反映市場重新將地緣政治風險溢價計入定價中"
       ],
       "sources": [
         {
-          "title": "盧特尼克替黃仁勳解圍、貝森特暗示鬆綁 輝達飆",
-          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=090d18dc-1100-4d6e-a643-ca1922aafbb9&c=MB020000",
-          "date": "MoneyDJ 國際財經"
+          "title": "Oil prices settle up 4% as Middle East tanker attacks fan supply concerns - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNY3o5cV9hVjR0TVo2UVV0R0dmejV2aTREVzhIU1VyRmthVHFka0dDT2Zza0R6NGNsd3drWG40ZjgybnJFZnZyWDMzZ0l6bTRhYU0teEY4a1RCbkY1OUs2SWlzTEJIMkUzcmYyaVExd2Rkc2lRS09TcS1EMEs4MVY0VzFNMW03OXlmcEUwSTZQaGI4VHpNXzNTZ2tTdk9ocUdldVpOdlJzVVlBTklPX2N4TDd4VXJZV3Zk?oc=5",
+          "date": "Thu, 17 Dec 2026 20:01:35 GMT"
+        },
+        {
+          "title": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLTRKeWxZenBHZDVzMmVqeVBXYlVfcllqUkJOVnF4bDBRcFY3Vy1yQ1BPSjlXN1lSVmp6OGU4cTNtVGtaN0hnZGswczU3UEtnTmlDLWV2MzdoS1c2OUJFc3F0bTNCLVJzdGlNOFRiYURrWVRLbFhXRjdkOUJPLVpKSU9nZC01VjZ6VUtIeElHbmlBc01yWTVyNjFvcVZERV8yNGZ1V3h3MUJaRDdVQm5STmU1OVUwbmZxUjJpN0h0SQ?oc=5",
+          "date": "Wed, 16 Dec 2026 13:04:00 GMT"
+        },
+        {
+          "title": "Oil heads for 5% weekly gain as Middle East tanker attacks reboot risk premium - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQRGFOOHpaOFAybGlaRUMyUzNCbk93Si1pY0NGajZCbVFMaG9rWFI2dlNPRHNORmxWVTZFUC1KaDRZT19OeGx5Qm1ZcE44YnZ2NXpRQ0ZlV01YcmZEbHZTdS1UMHJncGNTTUphckxkN0E1ZWxHb1ltTkFSS3BwSURlbkU2SkdQQVM4ZVdVYWw5OWFBM2p2a1hlWjltMGJRVVZ1bDJFV0tfYlV0akxx?oc=5",
+          "date": "Fri, 18 Dec 2026 04:34:36 GMT"
         }
       ],
-      "jump_to_chart": null
+      "jump_to_chart": 7
+    },
+    {
+      "tag": "流動性",
+      "title_zh": "美國淨流動性 4 週變化持續顯示抽水效應",
+      "summary_zh": "宏觀雷達顯示美國 4 週淨流動性維持顯著負成長（-47B），持續對市場整體資金環境構成緊縮壓力。",
+      "detail_points": [
+        "淨流動抽水指標來到 -47B，顯示財政部帳戶（TGA）與相關工具持續發揮吸水作用",
+        "流動性水管觸發警戒，對風險資產估值與高收益債利差傳導構成潛在壓抑"
+      ],
+      "sources": [
+        {
+          "title": "Federal Reserve issues FOMC statement",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "date": "Wed, 9 Dec 2026 19:00:00 GMT"
+        },
+        {
+          "title": "Dollar scales new highs on hawkish Fed projections, fresh US data - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOc0QtWUEzQjI4WHdwRTVKTjliQjVQTktKeTdCbEZmeFlOY3JuVHZGcm56X2ptaThqX08tb2VRRVpjUlVHSEJuSnM4dlV5Q1Brc3ExRUFBRVZ4NGVEQ1JZM2dKNnpQUjdHYWVzWVhSaWxpaGFJNmZUMkhLQjhBTFF6cTlpY0xxNU14OGgxRHVSdDg3alN2a1o3N1ZyZU85ZWJvWlRr?oc=5",
+          "date": "Wed, 16 Dec 2026 20:36:57 GMT"
+        }
+      ],
+      "jump_to_chart": 5
     }
   ],
   "history": [
     {
       "date": "2026-12-18",
-      "updated_tw": "2026-12-18 11:18",
+      "updated_tw": "2026-12-18 14:07",
       "status": "YELLOW",
-      "headline": "市場受費半大漲帶動風險情緒，惟淨流動性持續抽水且企業信用偏弱觀察中",
+      "headline": "日銀升息至31年高點，中東地緣政治緊張推升原油供給風險，流動性持續抽水",
       "countdown_events": [
-        "12/18 11:30 TW JPY BOJ Policy Rate",
-        "12/18 11:30 TW JPY Monetary Policy Statement",
-        "12/18 14:30 TW JPY BOJ Press Conference"
+        "12/18 10:53 TW JPY | BOJ Policy Rate",
+        "12/18 10:53 TW JPY | Monetary Policy Statement",
+        "12/18 14:30 TW JPY | BOJ Press Conference"
       ],
       "items": [
         {
           "tag": "政策轉折",
-          "title_zh": "日本央行（BOJ）公布利率決策與貨幣政策聲明",
-          "summary_zh": "日本央行進行利率決策與貨幣政策修正，牽動全球資金套息交易與日圓匯率動向。",
+          "title_zh": "日本銀行（BOJ）宣佈升息，創下 31 年來新高水準",
+          "summary_zh": "日銀正式調升利率水準至31年高點，調整貨幣市場操作方針，牽動全球套息交易平倉與資金流向。",
           "detail_points": [
-            "預期利率水準維持在 1.50% 以下，市場高度關注總裁發言及貨幣市場操作指引",
-            "將直接影響日圓走勢與全球跨市場流動性"
+            "日銀於12月18日決議變更貨幣市場操作指南並修改補充性存款機制條款",
+            "政策轉向鷹派將持續對日圓匯率及全球跨國資金配置產生實質結構性影響"
           ],
           "sources": [
+            {
+              "title": "Change in the Guideline for Money Market Operations",
+              "url": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+              "date": "Fri, 18 Dec 2026 12:40:00 +0900"
+            },
             {
               "title": "(Reference) Change in the Guideline for Money Market Operations (December 2026 MPM)",
               "url": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf",
               "date": "Fri, 18 Dec 2026 11:53:00 +0900"
             },
             {
-              "title": "Change in the Guideline for Money Market Operations",
-              "url": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
-              "date": "Fri, 18 Dec 2026 11:53:00 +0900"
+              "title": "BOJ raises interest rates to 31-year high - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNMFQwaFZrcVN3Yk0wTXpJRzZzMlNvdDFqRXUtMnhzMWx3Nzc5R0NsWnZDQVNGUk1feGc5Tl93NWs4SGV0bU5MUEJGbXNqc2lQUFhXOFYzdTUxXzlPVENWRTVOTkgzeTgwNWprMWducU1uVWk2NktIVVpTN2dKQUIxRGU4bWpFUktSM04wYWJoa08?oc=5",
+              "date": "Fri, 18 Dec 2026 03:03:58 GMT"
             }
           ],
           "jump_to_chart": 1
         },
         {
-          "tag": "極端異動",
-          "title_zh": "美股費城半導體指數單日大漲逾8%",
-          "summary_zh": "受政策面消息與AI晶片相關傳聞激勵，費半指數單日強勢飆升 +8.65%，帶動科技股風險偏好。",
+          "tag": "通膨溫度計",
+          "title_zh": "中東局勢緊張致油輪受襲，WTI 原油與地緣風險溢價攀升",
+          "summary_zh": "荷姆茲海峽傳出油輪遭受攻擊事件，重啟市場對實質原油供給中斷的擔憂，推升油價震盪走高。",
           "detail_points": [
-            "費城半導體指數收盤大漲 +8.65%，5日漲幅擴大至 +15.75%",
-            "市場傳出政策面利多化解部分監管疑慮，推升標普500大漲 +3.19%"
+            "多艘油輪在波斯灣及荷姆茲海峽附近傳出遭無人機與地雷襲擊，供給風險急遽升溫",
+            "WTI原油周線走高，反映市場重新將地緣政治風險溢價計入定價中"
           ],
           "sources": [
             {
-              "title": "盧特尼克替黃仁勳解圍、貝森特暗示鬆綁 輝達飆",
-              "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=090d18dc-1100-4d6e-a643-ca1922aafbb9&c=MB020000",
-              "date": "MoneyDJ 國際財經"
+              "title": "Oil prices settle up 4% as Middle East tanker attacks fan supply concerns - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNY3o5cV9hVjR0TVo2UVV0R0dmejV2aTREVzhIU1VyRmthVHFka0dDT2Zza0R6NGNsd3drWG40ZjgybnJFZnZyWDMzZ0l6bTRhYU0teEY4a1RCbkY1OUs2SWlzTEJIMkUzcmYyaVExd2Rkc2lRS09TcS1EMEs4MVY0VzFNMW03OXlmcEUwSTZQaGI4VHpNXzNTZ2tTdk9ocUdldVpOdlJzVVlBTklPX2N4TDd4VXJZV3Zk?oc=5",
+              "date": "Thu, 17 Dec 2026 20:01:35 GMT"
+            },
+            {
+              "title": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLTRKeWxZenBHZDVzMmVqeVBXYlVfcllqUkJOVnF4bDBRcFY3Vy1yQ1BPSjlXN1lSVmp6OGU4cTNtVGtaN0hnZGswczU3UEtnTmlDLWV2MzdoS1c2OUJFc3F0bTNCLVJzdGlNOFRiYURrWVRLbFhXRjdkOUJPLVpKSU9nZC01VjZ6VUtIeElHbmlBc01yWTVyNjFvcVZERV8yNGZ1V3h3MUJaRDdVQm5STmU1OVUwbmZxUjJpN0h0SQ?oc=5",
+              "date": "Wed, 16 Dec 2026 13:04:00 GMT"
+            },
+            {
+              "title": "Oil heads for 5% weekly gain as Middle East tanker attacks reboot risk premium - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQRGFOOHpaOFAybGlaRUMyUzNCbk93Si1pY0NGajZCbVFMaG9rWFI2dlNPRHNORmxWVTZFUC1KaDRZT19OeGx5Qm1ZcE44YnZ2NXpRQ0ZlV01YcmZEbHZTdS1UMHJncGNTTUphckxkN0E1ZWxHb1ltTkFSS3BwSURlbkU2SkdQQVM4ZVdVYWw5OWFBM2p2a1hlWjltMGJRVVZ1bDJFV0tfYlV0akxx?oc=5",
+              "date": "Fri, 18 Dec 2026 04:34:36 GMT"
             }
           ],
-          "jump_to_chart": null
+          "jump_to_chart": 7
+        },
+        {
+          "tag": "流動性",
+          "title_zh": "美國淨流動性 4 週變化持續顯示抽水效應",
+          "summary_zh": "宏觀雷達顯示美國 4 週淨流動性維持顯著負成長（-47B），持續對市場整體資金環境構成緊縮壓力。",
+          "detail_points": [
+            "淨流動抽水指標來到 -47B，顯示財政部帳戶（TGA）與相關工具持續發揮吸水作用",
+            "流動性水管觸發警戒，對風險資產估值與高收益債利差傳導構成潛在壓抑"
+          ],
+          "sources": [
+            {
+              "title": "Federal Reserve issues FOMC statement",
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+              "date": "Wed, 9 Dec 2026 19:00:00 GMT"
+            },
+            {
+              "title": "Dollar scales new highs on hawkish Fed projections, fresh US data - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOc0QtWUEzQjI4WHdwRTVKTjliQjVQTktKeTdCbEZmeFlOY3JuVHZGcm56X2ptaThqX08tb2VRRVpjUlVHSEJuSnM4dlV5Q1Brc3ExRUFBRVZ4NGVEQ1JZM2dKNnpQUjdHYWVzWVhSaWxpaGFJNmZUMkhLQjhBTFF6cTlpY0xxNU14OGgxRHVSdDg3alN2a1o3N1ZyZU85ZWJvWlRr?oc=5",
+              "date": "Wed, 16 Dec 2026 20:36:57 GMT"
+            }
+          ],
+          "jump_to_chart": 5
         }
       ]
     },
