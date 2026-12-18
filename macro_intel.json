@@ -1,52 +1,99 @@
 {
-  "updated_tw": "2026-12-18 14:43",
-  "today_date": "2026-12-18",
+  "updated_tw": "2026-12-19 06:49",
+  "today_date": "2026-12-19",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "中東地緣政治緊張引發油輪攻擊，美股強彈但流動性與企業信用仍需警戒",
-    "countdown_events": [
-      "12/15 21:30 TW 美國 Core PPI",
-      "12/15 21:30 TW 美國 PPI",
-      "12/16 21:30 TW 美國 Core Retail Sales",
-      "12/16 21:30 TW 美國 Retail Sales",
-      "12/18 10:53 TW JPY BOJ Policy Rate",
-      "12/18 10:53 TW JPY Monetary Policy Statement",
-      "12/18 14:30 TW JPY BOJ Press Conference"
-    ],
-    "modal_items": [
-      {
-        "tag": "通膨溫度計",
-        "title_zh": "中東局勢升溫：荷姆茲海峽油輪遇襲推升原油風險溢價",
-        "summary_zh": "伊朗攻擊多艘油輪導致供給擔憂再起，WTI原油高檔震盪，增添實質通膨傳導壓力。",
-        "detail_points": [
-          "報導指出伊朗在一天內襲擊多艘油輪並引發火勢，重啟市場風險溢價。",
-          "油價波動可能透過成本傳導影響全球通膨預期與央行政策路徑。"
-        ],
-        "source_ids": [
-          "R1",
-          "R6",
-          "R18"
-        ],
-        "jump_to_chart": 7
-      },
-      {
-        "tag": "極端異動",
-        "title_zh": "美股費半與標普強勢大漲，科技股領軍反彈",
-        "summary_zh": "美股受AI相關股份與政策利多激勵強彈，費城半導體單日大漲逾8%，帶動市場風險偏好。",
-        "detail_points": [
-          "費城半導體指數單日大漲 +8.65%，標普500大漲 +3.19%。",
-          "強勢反彈有助於緩解短期技術面修正壓力，但仍需關注總經流動性收緊訊號。"
-        ],
-        "source_ids": [
-          "R16",
-          "R23"
-        ],
-        "jump_to_chart": 1
-      }
-    ]
+    "headline": "市場處於黃燈警戒，中東地緣政治緊張引發原油供給疑慮，且淨流動性持續抽水。",
+    "countdown_events": []
   },
-  "modal_items": [],
+  "modal_items": [
+    {
+      "tag": "通膨溫度計",
+      "title_zh": "中東油輪受襲引發供給擔憂，原油供應與航運成本面臨壓力",
+      "summary_zh": "中東局勢緊張伴隨油輪受襲事件推升原油與航運成本，牽動全球通膨預期與實質傳導。",
+      "detail_points": [
+        "報導指出多艘油輪在波斯灣與中東附近遭受攻擊或受損，引發市場對荷莫茲海峽等咽喉要道供給中斷的擔憂。",
+        "高盛等機構預期，在中東衝突完全平息前，航運與運輸成本將持續保持高檔。"
+      ],
+      "sources": [
+        {
+          "title": "Oil prices settle up 4% as Middle East tanker attacks fan supply concerns - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNY3o5cV9hVjR0TVo2UVV0R0dmejV2aTREVzhIU1VyRmthVHFka0dDT2Zza0R6NGNsd3drWG40ZjgybnJFZnZyWDMzZ0l6bTRhYU0teEY4a1RCbkY1OUs2SWlzTEJIMkUzcmYyaVExd2Rkc2lRS09TcS1EMEs4MVY0VzFNMW03OXlmcEUwSTZQaGI4VHpNXzNTZ2tTdk9ocUdldVpOdlJzVVlBTklPX2N4TDd4VXJZV3Zk?oc=5",
+          "date": "Thu, 17 Dec 2026 12:49:58 GMT"
+        },
+        {
+          "title": "Iran hits at least eight oil tankers in a day, sources say - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbFU5VDMxWFU4aXgwaUR4QlhqRjFBdkU5THZGSjVhdWh3RlZfNmpOdTFhQVQtYmowR3FGODVXR200ZTdkTG5rdEVSdE9sUDdhU0RmbW90Q1FoZTQxc2RnbHgyVWF1TGdLbUtwTDk2ODVHcEl3SDZMZjZDbWU5a1lPU3BSb0VOeE5qYUg0Q0xnSDVqbE9RaWFBdU9jWkRhSGFPQ2xn?oc=5",
+          "date": "Thu, 17 Dec 2026 18:40:11 GMT"
+        },
+        {
+          "title": "Shipping costs to stay elevated until Mideast conflict ends, Goldman Sachs says - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPUjBYc2lrSUo1Yl9Ocm5VWElJeVBNTkRweXF2SkJfdFpzdFBaQm90NFNoSVMtZHQzaElubmtjdXZSckFRWjN6UlRXeUZJUDRVNmIwNDRZNUwzZ3hKTWZKNHI0N2R6dFNSUjBkcmZmTGRUWHRoaHZtdUp4TTE5OW0xdlo0dFZDMUV6S0x2NF85NFUwTnpfSC1Ca2J3X1k2UWUzU0JYZm5HVzh2dDlUbE9pa2daMHlwSG9aZE5XcTVfYjhvSHFlRlpj?oc=5",
+          "date": "Fri, 18 Dec 2026 03:38:12 GMT"
+        }
+      ],
+      "jump_to_chart": 7
+    },
+    {
+      "tag": "流動性",
+      "title_zh": "美聯儲與流動性監控：淨流動性呈現抽水狀態",
+      "summary_zh": "目前美股與總經環境受到淨流動性短暫抽水及企業信用偏弱的潛在干擾。",
+      "detail_points": [
+        "戰情室監控顯示今日淨流動性4週變化處於負值（-8B），顯示市場資金動能略顯緊俏。",
+        "企業信用指標（HYG/IEF相對走勢）持續在警戒邊緣觀察中，需留意利差擴大風險。"
+      ],
+      "sources": [],
+      "jump_to_chart": 5
+    }
+  ],
   "history": [
+    {
+      "date": "2026-12-19",
+      "updated_tw": "2026-12-19 06:49",
+      "status": "YELLOW",
+      "headline": "市場處於黃燈警戒，中東地緣政治緊張引發原油供給疑慮，且淨流動性持續抽水。",
+      "countdown_events": [],
+      "items": [
+        {
+          "tag": "通膨溫度計",
+          "title_zh": "中東油輪受襲引發供給擔憂，原油供應與航運成本面臨壓力",
+          "summary_zh": "中東局勢緊張伴隨油輪受襲事件推升原油與航運成本，牽動全球通膨預期與實質傳導。",
+          "detail_points": [
+            "報導指出多艘油輪在波斯灣與中東附近遭受攻擊或受損，引發市場對荷莫茲海峽等咽喉要道供給中斷的擔憂。",
+            "高盛等機構預期，在中東衝突完全平息前，航運與運輸成本將持續保持高檔。"
+          ],
+          "sources": [
+            {
+              "title": "Oil prices settle up 4% as Middle East tanker attacks fan supply concerns - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNY3o5cV9hVjR0TVo2UVV0R0dmejV2aTREVzhIU1VyRmthVHFka0dDT2Zza0R6NGNsd3drWG40ZjgybnJFZnZyWDMzZ0l6bTRhYU0teEY4a1RCbkY1OUs2SWlzTEJIMkUzcmYyaVExd2Rkc2lRS09TcS1EMEs4MVY0VzFNMW03OXlmcEUwSTZQaGI4VHpNXzNTZ2tTdk9ocUdldVpOdlJzVVlBTklPX2N4TDd4VXJZV3Zk?oc=5",
+              "date": "Thu, 17 Dec 2026 12:49:58 GMT"
+            },
+            {
+              "title": "Iran hits at least eight oil tankers in a day, sources say - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbFU5VDMxWFU4aXgwaUR4QlhqRjFBdkU5THZGSjVhdWh3RlZfNmpOdTFhQVQtYmowR3FGODVXR200ZTdkTG5rdEVSdE9sUDdhU0RmbW90Q1FoZTQxc2RnbHgyVWF1TGdLbUtwTDk2ODVHcEl3SDZMZjZDbWU5a1lPU3BSb0VOeE5qYUg0Q0xnSDVqbE9RaWFBdU9jWkRhSGFPQ2xn?oc=5",
+              "date": "Thu, 17 Dec 2026 18:40:11 GMT"
+            },
+            {
+              "title": "Shipping costs to stay elevated until Mideast conflict ends, Goldman Sachs says - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPUjBYc2lrSUo1Yl9Ocm5VWElJeVBNTkRweXF2SkJfdFpzdFBaQm90NFNoSVMtZHQzaElubmtjdXZSckFRWjN6UlRXeUZJUDRVNmIwNDRZNUwzZ3hKTWZKNHI0N2R6dFNSUjBkcmZmTGRUWHRoaHZtdUp4TTE5OW0xdlo0dFZDMUV6S0x2NF85NFUwTnpfSC1Ca2J3X1k2UWUzU0JYZm5HVzh2dDlUbE9pa2daMHlwSG9aZE5XcTVfYjhvSHFlRlpj?oc=5",
+              "date": "Fri, 18 Dec 2026 03:38:12 GMT"
+            }
+          ],
+          "jump_to_chart": 7
+        },
+        {
+          "tag": "流動性",
+          "title_zh": "美聯儲與流動性監控：淨流動性呈現抽水狀態",
+          "summary_zh": "目前美股與總經環境受到淨流動性短暫抽水及企業信用偏弱的潛在干擾。",
+          "detail_points": [
+            "戰情室監控顯示今日淨流動性4週變化處於負值（-8B），顯示市場資金動能略顯緊俏。",
+            "企業信用指標（HYG/IEF相對走勢）持續在警戒邊緣觀察中，需留意利差擴大風險。"
+          ],
+          "sources": [],
+          "jump_to_chart": 5
+        }
+      ]
+    },
     {
       "date": "2026-12-18",
       "updated_tw": "2026-12-18 14:43",
