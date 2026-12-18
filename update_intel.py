@@ -145,7 +145,7 @@ def fetch_markets_and_anomalies(source_index):
         ("費城半導體", "^SOX", "Philadelphia Semiconductor OR chip stocks", "C_SOX"),
     ]
     commodity_daily = [("WTI 原油", "CL=F"), ("紐約期銅", "HG=F"), ("黃金期貨", "GC=F")]
-    trend_targets = [("CRB 代理(DBC商品ETF)", "DBC"), ("BDI 代理(BDRY航運ETF)", "BDRY")]
+    trend_targets = [("CRB 代理(DBC商品ETF)", "^TRCCRB"), ("BDI 代理(BDRY航運ETF)", "BDRY")]
 
     market_lines = []
     crash_investigations = {}
