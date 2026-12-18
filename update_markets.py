@@ -36,7 +36,7 @@ FIXED_SPECS = [
     # F 類：美元流動性與市場恐慌 (4)
     {"id": "dxy", "group": "F", "label": "美元指數 (DXY)", "symbol": "DX-Y.NYB", "color": "#4ade80", "decimals": 2},
     {"id": "btc", "group": "F", "label": "比特幣 (BTC 風險情緒)", "symbol": "BTC-USD", "color": "#f59e0b", "decimals": 0},
-    {"id": "vix", "group": "F", "label": "美股恐慌指數 (VIX)", "symbol": "^VIX", "color": "#ef4444", "decimals": 2, "invert_alert": True},
+    {"id": "us10y_trend", "group": "F", "label": "美國 10 年期公債殖利率", "symbol": "^TNX", "color": "#ef4444", "decimals": 2, "invert_alert": True},
     {"id": "move", "group": "F", "label": "美債恐慌指數 (MOVE)", "symbol": "^MOVE", "color": "#e879f9", "decimals": 2, "invert_alert": True},
 ]
 
