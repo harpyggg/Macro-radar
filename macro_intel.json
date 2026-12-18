@@ -1,23 +1,23 @@
 {
-  "updated_tw": "2026-12-18 07:55",
+  "updated_tw": "2026-12-18 09:48",
   "today_date": "2026-12-18",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "中東地緣政治衝擊推升原油與期銅價格，搭配美股強彈與淨流動性抽水警報，市場處於波動警戒狀態",
+    "headline": "中東地緣政治引發原油供給疑慮，費半與美股強彈但流動性水管持續抽水",
     "countdown_events": [
-      "12/18 11:30 TW JPY | BOJ Policy Rate",
-      "12/18 11:30 TW JPY | Monetary Policy Statement",
-      "12/18 14:30 TW JPY | BOJ Press Conference"
+      "12/15 21:30 TW 美國 Core PPI",
+      "12/16 21:30 TW 美國 Core Retail Sales",
+      "12/18 11:30 TW 日銀利率決策與聲明"
     ]
   },
   "modal_items": [
     {
       "tag": "通膨溫度計",
-      "title_zh": "中東局勢升溫傳導供給衝擊，WTI原油與期銅同步大漲",
-      "summary_zh": "荷姆茲海峽油輪遭襲事件頻傳引發實質供給擔憂，WTI原油單日大漲2.68%至80.44美元，紐約期銅亦飆升4.97%，加劇全球輸入性通膨與成本壓力。",
+      "title_zh": "中東油輪遇襲加劇供給憂慮，WTI原油與期銅單日大漲",
+      "summary_zh": "中東局勢緊張致多艘油輪受襲，推升原油與期銅價格大漲，增添全球實質通膨傳導壓力。",
       "detail_points": [
-        "來源顯示伊朗在荷姆茲海峽及伊拉克港口附近針對多艘油輪發動襲擊或佈雷，直接衝擊中東原油運輸。",
-        "WTI原油收在80.44美元（單日+2.68%），期銅大漲4.97%，推升終端生產成本與通膨傳導風險。"
+        "WTI原油單日大漲2.92%至80.63美元，紐約期銅大漲4.86%。",
+        "荷姆茲海峽安全疑慮引發能源供給擔憂，牽動全球通膨預期與成本傳導。"
       ],
       "sources": [
         {
@@ -33,53 +33,70 @@
         {
           "title": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say - Reuters",
           "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLTRKeWxZenBHZDVzMmVqeVBXYlVfcllqUkJOVnF4bDBRcFY3Vy1yQ1BPSjlXN1lSVmp6OGU4cTNtVGtaN0hnZGswczU3UEtnTmlDLWV2MzdoS1c2OUJFc3F0bTNCLVJzdGlNOFRiYURrWVRLbFhXRjdkOUJPLVpKSU9nZC01VjZ6VUtIeElHbmlBc01yWTVyNjFvcVZERV8yNGZ1V3h3MUJaRDdVQm5STmU1OVUwbmZxUjJpN0h0SQ?oc=5",
-          "date": "Thu, 17 Dec 2026 04:07:17 GMT"
+          "date": "Wed, 16 Dec 2026 13:04:00 GMT"
         }
       ],
       "jump_to_chart": 7
     },
     {
       "tag": "流動性",
-      "title_zh": "美元淨流動性持續抽水，10年期美債殖利率逼近5%大關",
-      "summary_zh": "當前4週美元淨流動性維持抽水狀態（-47B），搭配美股強彈使資金回流風險資產，10年期美債殖利率升至4.97%，對高估值資產與企業融資成本構成壓力。",
+      "title_zh": "美國淨流動性持續抽水，企業信用與殖利率高檔震盪",
+      "summary_zh": "當前美國淨流動性 4週變化處於淨抽水狀態(-47B)，10年期美債殖利率逼近5%大關。",
       "detail_points": [
-        "淨流動性4週變化顯示20天流動性減少47.1億美元，持續對市場流動性水管造成抽水壓力。",
-        "10年期美債殖利率（US10Y）攀升至4.97%，逼近5%整數關卡，資金在股債之間劇烈拉扯。"
+        "淨流動抽水累積達 -47B，持續對市場資金面造成緊縮效應。",
+        "10年期美債殖利率高檔徘徊在4.97%附近，企業信用利差與流動性水管仍需密切監控。"
       ],
       "sources": [
         {
           "title": "《美債》美股回神資金撤出 10年債殖利率叩關5%",
           "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=517993ba-117e-4bc0-8278-2111b5e46563&c=MB020000",
           "date": "MoneyDJ 國際財經"
-        },
-        {
-          "title": "US stocks jump with tech; US yields, dollar also rise - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPT09tQVZVeklabWNOaDlDUlYtU0plWW1CWGtYbnoxc1pGY0RvQVNKZElYbVRlVDNMN242V0czdGJ0WENvQWhQeDVDeExuSHMtZ3BKMHBhRF9QdTg4WGoyekdHTUgwM3ZDb3JCWTVOMUFoemxzdDFVMWtkS0xwM01NcFVZTQ?oc=5",
-          "date": "Wed, 16 Dec 2026 22:53:11 GMT"
         }
       ],
       "jump_to_chart": 2
+    },
+    {
+      "tag": "極端異動",
+      "title_zh": "費城半導體指數與美股強勢大漲，科技股領軍反彈",
+      "summary_zh": "受政策面消息激勵與科技股帶動，費半單日大漲8.65%，標普500大漲3.19%。",
+      "detail_points": [
+        "費城半導體指數收在10,180.03點，單日強彈8.65%。",
+        "標普500指數單日大漲3.19%，市場風險偏好短線劇烈擺盪。"
+      ],
+      "sources": [
+        {
+          "title": "Nasdaq rises 4% as AI-linked shares rally, euro up after ECB hike - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9oZkpad2NhVl9Jc3cwMjZMWW9VWmpiUXF6a1BnQWs3bUFpMW9aTUJvejZ4Q3JWQkZDZDVVRWg0WGNVSzcyRXZsWEVrSTRCaGhfOU1BekwzX3JqODBPc1BEdW9pUS1JUjl6bzc5QkdVRnMtNmN3N0FQby0yQQ?oc=5",
+          "date": "Thu, 17 Dec 2026 22:29:27 GMT"
+        },
+        {
+          "title": "《美股》盧特尼克作證、輝達帶頭飆 費半漲逾8%",
+          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=60efe015-d063-4af8-ab07-350956cd90de&c=MB020000",
+          "date": "MoneyDJ 國際財經"
+        }
+      ],
+      "jump_to_chart": null
     }
   ],
   "history": [
     {
       "date": "2026-12-18",
-      "updated_tw": "2026-12-18 07:55",
+      "updated_tw": "2026-12-18 09:48",
       "status": "YELLOW",
-      "headline": "中東地緣政治衝擊推升原油與期銅價格，搭配美股強彈與淨流動性抽水警報，市場處於波動警戒狀態",
+      "headline": "中東地緣政治引發原油供給疑慮，費半與美股強彈但流動性水管持續抽水",
       "countdown_events": [
-        "12/18 11:30 TW JPY | BOJ Policy Rate",
-        "12/18 11:30 TW JPY | Monetary Policy Statement",
-        "12/18 14:30 TW JPY | BOJ Press Conference"
+        "12/15 21:30 TW 美國 Core PPI",
+        "12/16 21:30 TW 美國 Core Retail Sales",
+        "12/18 11:30 TW 日銀利率決策與聲明"
       ],
       "items": [
         {
           "tag": "通膨溫度計",
-          "title_zh": "中東局勢升溫傳導供給衝擊，WTI原油與期銅同步大漲",
-          "summary_zh": "荷姆茲海峽油輪遭襲事件頻傳引發實質供給擔憂，WTI原油單日大漲2.68%至80.44美元，紐約期銅亦飆升4.97%，加劇全球輸入性通膨與成本壓力。",
+          "title_zh": "中東油輪遇襲加劇供給憂慮，WTI原油與期銅單日大漲",
+          "summary_zh": "中東局勢緊張致多艘油輪受襲，推升原油與期銅價格大漲，增添全球實質通膨傳導壓力。",
           "detail_points": [
-            "來源顯示伊朗在荷姆茲海峽及伊拉克港口附近針對多艘油輪發動襲擊或佈雷，直接衝擊中東原油運輸。",
-            "WTI原油收在80.44美元（單日+2.68%），期銅大漲4.97%，推升終端生產成本與通膨傳導風險。"
+            "WTI原油單日大漲2.92%至80.63美元，紐約期銅大漲4.86%。",
+            "荷姆茲海峽安全疑慮引發能源供給擔憂，牽動全球通膨預期與成本傳導。"
           ],
           "sources": [
             {
@@ -95,32 +112,49 @@
             {
               "title": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say - Reuters",
               "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLTRKeWxZenBHZDVzMmVqeVBXYlVfcllqUkJOVnF4bDBRcFY3Vy1yQ1BPSjlXN1lSVmp6OGU4cTNtVGtaN0hnZGswczU3UEtnTmlDLWV2MzdoS1c2OUJFc3F0bTNCLVJzdGlNOFRiYURrWVRLbFhXRjdkOUJPLVpKSU9nZC01VjZ6VUtIeElHbmlBc01yWTVyNjFvcVZERV8yNGZ1V3h3MUJaRDdVQm5STmU1OVUwbmZxUjJpN0h0SQ?oc=5",
-              "date": "Thu, 17 Dec 2026 04:07:17 GMT"
+              "date": "Wed, 16 Dec 2026 13:04:00 GMT"
             }
           ],
           "jump_to_chart": 7
         },
         {
           "tag": "流動性",
-          "title_zh": "美元淨流動性持續抽水，10年期美債殖利率逼近5%大關",
-          "summary_zh": "當前4週美元淨流動性維持抽水狀態（-47B），搭配美股強彈使資金回流風險資產，10年期美債殖利率升至4.97%，對高估值資產與企業融資成本構成壓力。",
+          "title_zh": "美國淨流動性持續抽水，企業信用與殖利率高檔震盪",
+          "summary_zh": "當前美國淨流動性 4週變化處於淨抽水狀態(-47B)，10年期美債殖利率逼近5%大關。",
           "detail_points": [
-            "淨流動性4週變化顯示20天流動性減少47.1億美元，持續對市場流動性水管造成抽水壓力。",
-            "10年期美債殖利率（US10Y）攀升至4.97%，逼近5%整數關卡，資金在股債之間劇烈拉扯。"
+            "淨流動抽水累積達 -47B，持續對市場資金面造成緊縮效應。",
+            "10年期美債殖利率高檔徘徊在4.97%附近，企業信用利差與流動性水管仍需密切監控。"
           ],
           "sources": [
             {
               "title": "《美債》美股回神資金撤出 10年債殖利率叩關5%",
               "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=517993ba-117e-4bc0-8278-2111b5e46563&c=MB020000",
               "date": "MoneyDJ 國際財經"
-            },
-            {
-              "title": "US stocks jump with tech; US yields, dollar also rise - Reuters",
-              "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPT09tQVZVeklabWNOaDlDUlYtU0plWW1CWGtYbnoxc1pGY0RvQVNKZElYbVRlVDNMN242V0czdGJ0WENvQWhQeDVDeExuSHMtZ3BKMHBhRF9QdTg4WGoyekdHTUgwM3ZDb3JCWTVOMUFoemxzdDFVMWtkS0xwM01NcFVZTQ?oc=5",
-              "date": "Wed, 16 Dec 2026 22:53:11 GMT"
             }
           ],
           "jump_to_chart": 2
+        },
+        {
+          "tag": "極端異動",
+          "title_zh": "費城半導體指數與美股強勢大漲，科技股領軍反彈",
+          "summary_zh": "受政策面消息激勵與科技股帶動，費半單日大漲8.65%，標普500大漲3.19%。",
+          "detail_points": [
+            "費城半導體指數收在10,180.03點，單日強彈8.65%。",
+            "標普500指數單日大漲3.19%，市場風險偏好短線劇烈擺盪。"
+          ],
+          "sources": [
+            {
+              "title": "Nasdaq rises 4% as AI-linked shares rally, euro up after ECB hike - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9oZkpad2NhVl9Jc3cwMjZMWW9VWmpiUXF6a1BnQWs3bUFpMW9aTUJvejZ4Q3JWQkZDZDVVRWg0WGNVSzcyRXZsWEVrSTRCaGhfOU1BekwzX3JqODBPc1BEdW9pUS1JUjl6bzc5QkdVRnMtNmN3N0FQby0yQQ?oc=5",
+              "date": "Thu, 17 Dec 2026 22:29:27 GMT"
+            },
+            {
+              "title": "《美股》盧特尼克作證、輝達帶頭飆 費半漲逾8%",
+              "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=60efe015-d063-4af8-ab07-350956cd90de&c=MB020000",
+              "date": "MoneyDJ 國際財經"
+            }
+          ],
+          "jump_to_chart": null
         }
       ]
     },
