@@ -1,23 +1,23 @@
 {
-  "updated_tw": "2026-12-22 06:49",
+  "updated_tw": "2026-12-22 07:55",
   "today_date": "2026-12-22",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "🟡 總經黃燈警戒：企業信用偏弱觀察中，淨流動性持續抽水且中東地緣政治牽動油價",
+    "headline": "美債10年期殖利率重返5%心理關卡，中東地緣衝突推升原油供給風險",
     "countdown_events": [
-      "12/23 21:30 TW USD Core PCE Price Index m/m",
-      "12/23 21:30 TW USD Final GDP q/q",
-      "12/24 09:05 TW JPY BOJ Gov Ueda Speaks"
+      "12/23 21:30 TW USD | Core PCE Price Index m/m",
+      "12/23 21:30 TW USD | Final GDP q/q",
+      "12/24 09:05 TW JPY | BOJ Gov Ueda Speaks"
     ]
   },
   "modal_items": [
     {
       "tag": "通膨溫度計",
-      "title_zh": "中東地緣政治衝突升溫，葉門無人機襲擊與伊拉克港口事件推升油價",
-      "summary_zh": "中東實質供給衝擊與攻擊事件掩蓋過剩疑慮，WTI原油持穩高檔，增添全球通膨傳導壓力。",
+      "title_zh": "中東地緣衝突與供給風險延續，支撐油價高檔震盪",
+      "summary_zh": "葉門胡塞組織襲擊沙烏地氣體公司、伊拉克港口油輪遭無人機攻擊，實質供給衝擊推升WTI原油至81.8美元，增添通膨傳導壓力。",
       "detail_points": [
-        "葉門胡塞武裝組織以無人機襲擊沙烏地天然氣公司，伊拉克巴士底港也有兩艘油輪遭無人機攻擊。",
-        "WTI原油收在81.81美元，市場持續關注中東供給風險對能源成本的實質影響。"
+        "WTI原油收在81.82美元，單日上漲0.70%",
+        "葉門胡塞組織襲擊沙國天然氣設施，加上伊拉克Basra港口油輪受襲，引發市場對中東產油與出口安全疑慮"
       ],
       "sources": [
         {
@@ -39,42 +39,47 @@
       "jump_to_chart": 7
     },
     {
-      "tag": "流動性",
-      "title_zh": "美中經貿與全球流動性監控：淨流動性延續抽水壓力",
-      "summary_zh": "當前宏觀雷達顯示淨流動性 4 週變化處於抽水狀態 (-17B)，市場密切關注流動性邊際收緊對高估值資產的影響。",
+      "tag": "政策轉折",
+      "title_zh": "美債10年期殖利率重返5%大關，科技股與評價面臨壓力",
+      "summary_zh": "隨AI與通膨風險預期交織，美國10年期公債殖利率再度觸及5.01%水準，資金成本揚升對高本益比資產與債市評價形成牽制。",
       "detail_points": [
-        "macro_radar_status 顯示 active_pipes 包含淨流動抽水 (-17B)。",
-        "市場同時權衡 AI 發展與美國通膨風險，公債殖利率在高位震盪。"
+        "美國10年期公債殖利率來到5.01%，10日變動維持在高檔區間",
+        "殖利率攀升同步牽動黃金期貨回檔（跌幅1.07%），反映市場對利率維持高檔的預期"
       ],
       "sources": [
         {
-          "title": "Wall Street and oil gain as investors eye AI, inflation risks - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOaEs4ajAyYThWM3d2VUlLWng0NlA2WGFYT1cwRzVGcUdhci1Xd2plbWNLYmE5X3NWRFdxTGE5aGw5Q1BudTFKLUY3UFZwaktuZkZCSU40cGwwSE5Rb3FBYzJMTF9KektwRTE2cFZ5NVNmMUl5ZTVwSmtFZUVTMzJVdTlwSQ?oc=5",
-          "date": "Mon, 21 Dec 2026 21:36:03 GMT"
+          "title": "《美債》科技股強彈 10年債殖利率重返5%",
+          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=5b6d7c1c-4a49-4fdc-ab30-3fd55a394e67&c=MB020000",
+          "date": "MoneyDJ 國際財經"
+        },
+        {
+          "title": "Gold slips to near three-week low as rate-hike bets lift yields - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQVzMxdUZabDhHRUlxMG4wWTI1d1Q2UzRyZlRPSnozakFyRjZ0cHI2Zm5Bakc4dFdwU0JnNGFEYjlvVmVUM3c5THlWdUhiTDh3NjFkYWJuU0R5WVR4U0I4SFJlQTN4dFVFQTNRVEEzMDRWcE9USW1FdnEyT09kZ2tmQy1pMlBnZmJXNXo5QmxsWnFtX21td0V4NE4tMkFUTnpqMFE?oc=5",
+          "date": "Mon, 21 Dec 2026 19:18:35 GMT"
         }
       ],
-      "jump_to_chart": 5
+      "jump_to_chart": 2
     }
   ],
   "history": [
     {
       "date": "2026-12-22",
-      "updated_tw": "2026-12-22 06:49",
+      "updated_tw": "2026-12-22 07:55",
       "status": "YELLOW",
-      "headline": "🟡 總經黃燈警戒：企業信用偏弱觀察中，淨流動性持續抽水且中東地緣政治牽動油價",
+      "headline": "美債10年期殖利率重返5%心理關卡，中東地緣衝突推升原油供給風險",
       "countdown_events": [
-        "12/23 21:30 TW USD Core PCE Price Index m/m",
-        "12/23 21:30 TW USD Final GDP q/q",
-        "12/24 09:05 TW JPY BOJ Gov Ueda Speaks"
+        "12/23 21:30 TW USD | Core PCE Price Index m/m",
+        "12/23 21:30 TW USD | Final GDP q/q",
+        "12/24 09:05 TW JPY | BOJ Gov Ueda Speaks"
       ],
       "items": [
         {
           "tag": "通膨溫度計",
-          "title_zh": "中東地緣政治衝突升溫，葉門無人機襲擊與伊拉克港口事件推升油價",
-          "summary_zh": "中東實質供給衝擊與攻擊事件掩蓋過剩疑慮，WTI原油持穩高檔，增添全球通膨傳導壓力。",
+          "title_zh": "中東地緣衝突與供給風險延續，支撐油價高檔震盪",
+          "summary_zh": "葉門胡塞組織襲擊沙烏地氣體公司、伊拉克港口油輪遭無人機攻擊，實質供給衝擊推升WTI原油至81.8美元，增添通膨傳導壓力。",
           "detail_points": [
-            "葉門胡塞武裝組織以無人機襲擊沙烏地天然氣公司，伊拉克巴士底港也有兩艘油輪遭無人機攻擊。",
-            "WTI原油收在81.81美元，市場持續關注中東供給風險對能源成本的實質影響。"
+            "WTI原油收在81.82美元，單日上漲0.70%",
+            "葉門胡塞組織襲擊沙國天然氣設施，加上伊拉克Basra港口油輪受襲，引發市場對中東產油與出口安全疑慮"
           ],
           "sources": [
             {
@@ -96,21 +101,26 @@
           "jump_to_chart": 7
         },
         {
-          "tag": "流動性",
-          "title_zh": "美中經貿與全球流動性監控：淨流動性延續抽水壓力",
-          "summary_zh": "當前宏觀雷達顯示淨流動性 4 週變化處於抽水狀態 (-17B)，市場密切關注流動性邊際收緊對高估值資產的影響。",
+          "tag": "政策轉折",
+          "title_zh": "美債10年期殖利率重返5%大關，科技股與評價面臨壓力",
+          "summary_zh": "隨AI與通膨風險預期交織，美國10年期公債殖利率再度觸及5.01%水準，資金成本揚升對高本益比資產與債市評價形成牽制。",
           "detail_points": [
-            "macro_radar_status 顯示 active_pipes 包含淨流動抽水 (-17B)。",
-            "市場同時權衡 AI 發展與美國通膨風險，公債殖利率在高位震盪。"
+            "美國10年期公債殖利率來到5.01%，10日變動維持在高檔區間",
+            "殖利率攀升同步牽動黃金期貨回檔（跌幅1.07%），反映市場對利率維持高檔的預期"
           ],
           "sources": [
             {
-              "title": "Wall Street and oil gain as investors eye AI, inflation risks - Reuters",
-              "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOaEs4ajAyYThWM3d2VUlLWng0NlA2WGFYT1cwRzVGcUdhci1Xd2plbWNLYmE5X3NWRFdxTGE5aGw5Q1BudTFKLUY3UFZwaktuZkZCSU40cGwwSE5Rb3FBYzJMTF9KektwRTE2cFZ5NVNmMUl5ZTVwSmtFZUVTMzJVdTlwSQ?oc=5",
-              "date": "Mon, 21 Dec 2026 21:36:03 GMT"
+              "title": "《美債》科技股強彈 10年債殖利率重返5%",
+              "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=5b6d7c1c-4a49-4fdc-ab30-3fd55a394e67&c=MB020000",
+              "date": "MoneyDJ 國際財經"
+            },
+            {
+              "title": "Gold slips to near three-week low as rate-hike bets lift yields - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQVzMxdUZabDhHRUlxMG4wWTI1d1Q2UzRyZlRPSnozakFyRjZ0cHI2Zm5Bakc4dFdwU0JnNGFEYjlvVmVUM3c5THlWdUhiTDh3NjFkYWJuU0R5WVR4U0I4SFJlQTN4dFVFQTNRVEEzMDRWcE9USW1FdnEyT09kZ2tmQy1pMlBnZmJXNXo5QmxsWnFtX21td0V4NE4tMkFUTnpqMFE?oc=5",
+              "date": "Mon, 21 Dec 2026 19:18:35 GMT"
             }
           ],
-          "jump_to_chart": 5
+          "jump_to_chart": 2
         }
       ]
     },
