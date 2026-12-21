@@ -1,79 +1,119 @@
 {
-  "updated_tw": "2026-12-19 07:55",
-  "today_date": "2026-12-19",
+  "updated_tw": "2026-12-22 06:49",
+  "today_date": "2026-12-22",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "中東地緣政治與原油供給風險升溫，伴隨淨流動性持續抽水與日銀政策轉向",
-    "countdown_events": []
+    "headline": "🟡 總經黃燈警戒：企業信用偏弱觀察中，淨流動性持續抽水且中東地緣政治牽動油價",
+    "countdown_events": [
+      "12/23 21:30 TW USD Core PCE Price Index m/m",
+      "12/23 21:30 TW USD Final GDP q/q",
+      "12/24 09:05 TW JPY BOJ Gov Ueda Speaks"
+    ]
   },
   "modal_items": [
     {
       "tag": "通膨溫度計",
-      "title_zh": "中東油輪遇襲引發供應疑慮，原油價格與航運成本面臨上行壓力",
-      "summary_zh": "中東局勢緊張導致多艘油輪受襲，增添原油實質供給衝擊，並推升全球航運成本預期，恐向終端通膨傳導。",
+      "title_zh": "中東地緣政治衝突升溫，葉門無人機襲擊與伊拉克港口事件推升油價",
+      "summary_zh": "中東實質供給衝擊與攻擊事件掩蓋過剩疑慮，WTI原油持穩高檔，增添全球通膨傳導壓力。",
       "detail_points": [
-        "伊朗傳出在單日內襲擊多艘油輪，引發市場對荷莫茲海峽運輸與能源供應鏈的擔憂。",
-        "高盛指出，在中東衝突結束前，全球航運與運輸成本將持續保持高檔。"
+        "葉門胡塞武裝組織以無人機襲擊沙烏地天然氣公司，伊拉克巴士底港也有兩艘油輪遭無人機攻擊。",
+        "WTI原油收在81.81美元，市場持續關注中東供給風險對能源成本的實質影響。"
       ],
       "sources": [
         {
-          "title": "Oil prices settle up 4% as Middle East tanker attacks fan supply concerns - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNY3o5cV9hVjR0TVo2UVV0R0dmejV2aTREVzhIU1VyRmthVHFka0dDT2Zza0R6NGNsd3drWG40ZjgybnJFZnZyWDMzZ0l6bTRhYU0teEY4a1RCbkY1OUs2SWlzTEJIMkUzcmYyaVExd2Rkc2lRS09TcS1EMEs4MVY0VzFNMW03OXlmcEUwSTZQaGI4VHpNXzNTZ2tTdk9ocUdldVpOdlJzVVlBTklPX2N4TDd4VXJZV3Zk?oc=5",
-          "date": "Thu, 17 Dec 2026 12:49:58 GMT"
+          "title": "Oil settles higher as Middle East attacks outweigh concerns about oversupply - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUHNlU3BuNXQ1OGE0LWNwOXEzVkR2Q210WF90RHFPaFkyOXFfM0pDZl9UMm1xeEFtczF2UWFmVHNkYUI0dDBPNURKOExSSG1BUXlXb0ZNc052WEtHV2dPYm9GWkNmclFKSURvSnBCWUVrX0lIZ0o0MXhvWFB6ZTRRX1k3WWM0SERsYXkzSi04WloydnNCc0hFRTdDdXkxdTBZZ2RCMEthdW1aX21hZFQwbC13?oc=5",
+          "date": "Mon, 21 Dec 2026 20:26:06 GMT"
         },
         {
-          "title": "Iran hits at least eight oil tankers in a day, sources say - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbFU5VDMxWFU4aXgwaUR4QlhqRjFBdkU5THZGSjVhdWh3RlZfNmpOdTFhQVQtYmowR3FGODVXR200ZTdkTG5rdEVSdE9sUDdhU0RmbW90Q1FoZTQxc2RnbHgyVWF1TGdLbUtwTDk2ODVHcEl3SDZMZjZDbWU5a1lPU3BSb0VOeE5qYUg0Q0xnSDVqbE9RaWFBdU9jWkRhSGFPQ2xn?oc=5",
-          "date": "Thu, 17 Dec 2026 18:40:11 GMT"
+          "title": "Yemen's Houthis hit Saudi gas company with drone - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWFN0V21fMG9ITE55eXQ5MEZGSWgwU19ERHFMT3dlVFdQSWFEZVlPMDBPT2dsYnV4MFpGQmhacVpZMFE0X1FESXJwbG9kd1NRZlZlMlZrS0lUSHVwNnoxamNRdGIta2J0akFfMnB3WHk4anBkNkJCSGJYdkRiUDBBVW5ET0Q2bkFPVVFEVURmWTJpeERGVUhlWEQtS3RNTXdaRkwxSmlGUm1oZFJjWWh6ZU5OSTVZSXYz?oc=5",
+          "date": "Sun, 20 Dec 2026 18:20:37 GMT"
         },
         {
-          "title": "Shipping costs to stay elevated until Mideast conflict ends, Goldman Sachs says - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPUjBYc2lrSUo1Yl9Ocm5VWElJeVBNTkRweXF2SkJfdFpzdFBaQm90NFNoSVMtZHQzaElubmtjdXZSckFRWjN6UlRXeUZJUDRVNmIwNDRZNUwzZ3hKTWZKNHI0N2R6dFNSUjBkcmZmTGRUWHRoaHZtdUp4TTE5OW0xdlo0dFZDMUV6S0x2NF85NFUwTnpfSC1Ca2J3X1k2UWUzU0JYZm5HVzh2dDlUbE9pa2daMHlwSG9aZE5XcTVfYjhvSHFlRlpj?oc=5",
-          "date": "Fri, 18 Dec 2026 03:38:12 GMT"
+          "title": "Two oil tankers struck by drone at Iraq's Basra ports, say sources - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVlhmNk1pa1ZxNzlUQXlJaXNCQTNJZmJFODlkZ2twVFhQYzdSWG0xX3c3UkJHOWZ3cHhSWEJNU0M4TjZ6dFlhM056dVhKNlRvelZBMC05WVhVYkNSOVZWVkp0TmVrWEtCRFF5VS1RZUpWdW1BUWE0RUc2ZmhRX3RCZG5td0diWXdoWnpyOEhvV24xUm1lVnVwTWdyckR4cXVib3lmQ1Z0OC1oYnhKTk5JenU0Q01WZw?oc=5",
+          "date": "Sun, 20 Dec 2026 15:02:52 GMT"
         }
       ],
       "jump_to_chart": 7
     },
     {
       "tag": "流動性",
-      "title_zh": "美元淨流動性維持抽水狀態，市場持續關注流動性水位",
-      "summary_zh": "當前宏觀雷達顯示淨流動性呈現抽水狀態（-8B），對資本市場資產估值與資金面構成潛在壓力。",
+      "title_zh": "美中經貿與全球流動性監控：淨流動性延續抽水壓力",
+      "summary_zh": "當前宏觀雷達顯示淨流動性 4 週變化處於抽水狀態 (-17B)，市場密切關注流動性邊際收緊對高估值資產的影響。",
       "detail_points": [
-        "淨流動性 4 週與 20 天變化指標持續顯示負值，反映資金面收緊訊號。",
-        "需持續觀察後續財政帳戶（TGA）與央行縮表動作對金融體系流動性的實質影響。"
-      ],
-      "sources": [],
-      "jump_to_chart": 5
-    },
-    {
-      "tag": "政策轉折",
-      "title_zh": "日本央行（BOJ）調整貨幣市場操作指引，持續推進政策正常化",
-      "summary_zh": "日本央行近期決議調整貨幣市場操作指引與相關存款設施條款，日債與日圓資產吸引力隨之變化。",
-      "detail_points": [
-        "日本央行發布貨幣市場操作指引變更與補充存款設施條款修正。",
-        "貝萊德指出隨著日銀升息與政策調整，日債長天期資產吸引力上升，吸引資金重新布局。"
+        "macro_radar_status 顯示 active_pipes 包含淨流動抽水 (-17B)。",
+        "市場同時權衡 AI 發展與美國通膨風險，公債殖利率在高位震盪。"
       ],
       "sources": [
         {
-          "title": "Change in the Guideline for Money Market Operations",
-          "url": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
-          "date": "Fri, 18 Dec 2026 12:40:00 +0900"
-        },
-        {
-          "title": "Amendment to \"Principal Terms and Conditions of Complementary Deposit Facility\"",
-          "url": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261218a.pdf",
-          "date": "Fri, 18 Dec 2026 12:08:00 +0900"
-        },
-        {
-          "title": "BOJ升息 貝萊德：日債吸引力升，可布局長天期",
-          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=db554e70-f0ac-41cd-a189-2dc2a2882f95&c=MB020000",
-          "date": "MoneyDJ 國際財經"
+          "title": "Wall Street and oil gain as investors eye AI, inflation risks - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOaEs4ajAyYThWM3d2VUlLWng0NlA2WGFYT1cwRzVGcUdhci1Xd2plbWNLYmE5X3NWRFdxTGE5aGw5Q1BudTFKLUY3UFZwaktuZkZCSU40cGwwSE5Rb3FBYzJMTF9KektwRTE2cFZ5NVNmMUl5ZTVwSmtFZUVTMzJVdTlwSQ?oc=5",
+          "date": "Mon, 21 Dec 2026 21:36:03 GMT"
         }
       ],
-      "jump_to_chart": 1
+      "jump_to_chart": 5
     }
   ],
   "history": [
+    {
+      "date": "2026-12-22",
+      "updated_tw": "2026-12-22 06:49",
+      "status": "YELLOW",
+      "headline": "🟡 總經黃燈警戒：企業信用偏弱觀察中，淨流動性持續抽水且中東地緣政治牽動油價",
+      "countdown_events": [
+        "12/23 21:30 TW USD Core PCE Price Index m/m",
+        "12/23 21:30 TW USD Final GDP q/q",
+        "12/24 09:05 TW JPY BOJ Gov Ueda Speaks"
+      ],
+      "items": [
+        {
+          "tag": "通膨溫度計",
+          "title_zh": "中東地緣政治衝突升溫，葉門無人機襲擊與伊拉克港口事件推升油價",
+          "summary_zh": "中東實質供給衝擊與攻擊事件掩蓋過剩疑慮，WTI原油持穩高檔，增添全球通膨傳導壓力。",
+          "detail_points": [
+            "葉門胡塞武裝組織以無人機襲擊沙烏地天然氣公司，伊拉克巴士底港也有兩艘油輪遭無人機攻擊。",
+            "WTI原油收在81.81美元，市場持續關注中東供給風險對能源成本的實質影響。"
+          ],
+          "sources": [
+            {
+              "title": "Oil settles higher as Middle East attacks outweigh concerns about oversupply - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUHNlU3BuNXQ1OGE0LWNwOXEzVkR2Q210WF90RHFPaFkyOXFfM0pDZl9UMm1xeEFtczF2UWFmVHNkYUI0dDBPNURKOExSSG1BUXlXb0ZNc052WEtHV2dPYm9GWkNmclFKSURvSnBCWUVrX0lIZ0o0MXhvWFB6ZTRRX1k3WWM0SERsYXkzSi04WloydnNCc0hFRTdDdXkxdTBZZ2RCMEthdW1aX21hZFQwbC13?oc=5",
+              "date": "Mon, 21 Dec 2026 20:26:06 GMT"
+            },
+            {
+              "title": "Yemen's Houthis hit Saudi gas company with drone - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWFN0V21fMG9ITE55eXQ5MEZGSWgwU19ERHFMT3dlVFdQSWFEZVlPMDBPT2dsYnV4MFpGQmhacVpZMFE0X1FESXJwbG9kd1NRZlZlMlZrS0lUSHVwNnoxamNRdGIta2J0akFfMnB3WHk4anBkNkJCSGJYdkRiUDBBVW5ET0Q2bkFPVVFEVURmWTJpeERGVUhlWEQtS3RNTXdaRkwxSmlGUm1oZFJjWWh6ZU5OSTVZSXYz?oc=5",
+              "date": "Sun, 20 Dec 2026 18:20:37 GMT"
+            },
+            {
+              "title": "Two oil tankers struck by drone at Iraq's Basra ports, say sources - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVlhmNk1pa1ZxNzlUQXlJaXNCQTNJZmJFODlkZ2twVFhQYzdSWG0xX3c3UkJHOWZ3cHhSWEJNU0M4TjZ6dFlhM056dVhKNlRvelZBMC05WVhVYkNSOVZWVkp0TmVrWEtCRFF5VS1RZUpWdW1BUWE0RUc2ZmhRX3RCZG5td0diWXdoWnpyOEhvV24xUm1lVnVwTWdyckR4cXVib3lmQ1Z0OC1oYnhKTk5JenU0Q01WZw?oc=5",
+              "date": "Sun, 20 Dec 2026 15:02:52 GMT"
+            }
+          ],
+          "jump_to_chart": 7
+        },
+        {
+          "tag": "流動性",
+          "title_zh": "美中經貿與全球流動性監控：淨流動性延續抽水壓力",
+          "summary_zh": "當前宏觀雷達顯示淨流動性 4 週變化處於抽水狀態 (-17B)，市場密切關注流動性邊際收緊對高估值資產的影響。",
+          "detail_points": [
+            "macro_radar_status 顯示 active_pipes 包含淨流動抽水 (-17B)。",
+            "市場同時權衡 AI 發展與美國通膨風險，公債殖利率在高位震盪。"
+          ],
+          "sources": [
+            {
+              "title": "Wall Street and oil gain as investors eye AI, inflation risks - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOaEs4ajAyYThWM3d2VUlLWng0NlA2WGFYT1cwRzVGcUdhci1Xd2plbWNLYmE5X3NWRFdxTGE5aGw5Q1BudTFKLUY3UFZwaktuZkZCSU40cGwwSE5Rb3FBYzJMTF9KektwRTE2cFZ5NVNmMUl5ZTVwSmtFZUVTMzJVdTlwSQ?oc=5",
+              "date": "Mon, 21 Dec 2026 21:36:03 GMT"
+            }
+          ],
+          "jump_to_chart": 5
+        }
+      ]
+    },
     {
       "date": "2026-12-19",
       "updated_tw": "2026-12-19 07:55",
