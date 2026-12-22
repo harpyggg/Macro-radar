@@ -1,9 +1,9 @@
 {
-  "updated_tw": "2026-12-23 06:49",
+  "updated_tw": "2026-12-23 07:55",
   "today_date": "2026-12-23",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "費半因晶片管制重挫且中東局勢推升油價，短線通膨與半導體資產承壓",
+    "headline": "費半重挫逾4%觸發晶片出口管制警報，中東地緣衝突推升WTI原油大漲，美債殖利率持續固守5%水位",
     "countdown_events": [
       "12/23 21:30 TW USD | Core PCE Price Index m/m",
       "12/23 21:30 TW USD | Final GDP q/q",
@@ -12,12 +12,12 @@
   },
   "modal_items": [
     {
-      "tag": "極端異動",
-      "title_zh": "費城半導體單日重挫 -4.57%：受晶片出口管制與輝達降評拖累",
-      "summary_zh": "美國擴大晶片管制與 AI 情感面拉回，導致費半指數大跌，直接衝擊主圖台股半導體供應鏈評價。",
+      "tag": "極端異動 / 黑天鵝",
+      "title_zh": "費半單日重挫-4.57%：晶片出口管制升溫與AI族群賣壓",
+      "summary_zh": "受美國晶片出口新規與輝達降評傳聞衝擊，費城半導體指數單日大跌4.57%，科技股面臨實質政策壓抑。",
       "detail_points": [
-        "S&P 500 與那斯達克因晶片出口禁令及輝達（Nvidia）降評收低。",
-        "市場對 AI 晶片算力外流管制與後續企業資本支出轉趨謹慎。"
+        "標普500與那斯達克因晶片出口管制與輝達降評而收低",
+        "市場擔憂地緣政治與監管緊縮將對半導體供應鏈及估值造成實質衝擊"
       ],
       "sources": [
         {
@@ -26,26 +26,26 @@
           "date": "Tue, 22 Dec 2026 21:27:42 GMT"
         },
         {
-          "title": "Stocks slide as AI sentiment falters again, Middle East attacks push up oil prices - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5",
-          "date": "Tue, 22 Dec 2026 18:40:48 GMT"
+          "title": "《美股》出口管制重創AI股、費半 稀土股逆勢飆",
+          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=cf370c6d-eeef-4024-b588-065f707f4d9a&c=MB020000",
+          "date": "MoneyDJ 國際財經"
         }
       ],
-      "jump_to_chart": 1
+      "jump_to_chart": null
     },
     {
       "tag": "通膨溫度計",
-      "title_zh": "WTI 原油單日大漲 3.15%：中東衝突升級引發供給擔憂",
-      "summary_zh": "中東地緣政治攻擊事件頻傳推升原油價格突破 84 美元，增添全球輸入性通膨與美債殖利率反彈壓力。",
+      "title_zh": "WTI原油急揚2.90%突破84美元：中東地緣衝突推動供給溢價",
+      "summary_zh": "中東局勢升級引發實質供給擔憂，WTI原油期貨單日大漲2.90%至84.34美元，推升能源導向的通膨預期。",
       "detail_points": [
-        "中東地區襲擊事件升溫，引發市場對實質原油供給中斷的疑慮。",
-        "能源價格走高帶動通膨預期升溫，進一步推升美債殖利率並壓抑黃金表現。"
+        "中東攻擊事件頻傳引發市場對區域原油產出中斷的實質擔憂",
+        "能源價格走高帶動通膨疑慮再起，進一步牽動美債殖利率維持在高檔"
       ],
       "sources": [
         {
           "title": "Oil prices up more than 3% on escalating Middle East attacks - Reuters",
           "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmZZeFBxZ1VIQVVBSk1CLTk4eTVNWnBrRi1oX2JFLU5vYUVpbS12QmxFVHBSTklEcm9haFVjQ0tSa1JhaDNGMEFBUC1rdHdId0otTDJfVzJ1ZlNuNzRucEdCa1B0RHNkWXEzUjBSU0MyOEIyT0pPS2o5Z0ZiQ3F1QmVDSUhpQ0RyenlKV0MzcjIxUmVFYk9nX1BaOVNyREZhemFWNHhYaGF6ZGM?oc=5",
-          "date": "Tue, 22 Dec 2026 19:04:58 GMT"
+          "date": "Tue, 22 Dec 2026 20:54:20 GMT"
         },
         {
           "title": "Gold hits more than three-week low as energy-driven inflation fears lift yields - Reuters",
@@ -54,14 +54,36 @@
         }
       ],
       "jump_to_chart": 7
+    },
+    {
+      "tag": "流動性 / 政策轉折",
+      "title_zh": "10年期美債殖利率堅守5%水位：通膨與流動性抽水雙重考驗",
+      "summary_zh": "美債10年期殖利率維持在5.01%附近，搭配淨流動性持續抽水(-13B)，維持金融環境的緊縮壓力。",
+      "detail_points": [
+        "消費者信心驟降與能源價格反彈激化通膨預期，使長債殖利率獲得強支撐",
+        "TGA與QT效應持續發酵，維持實質流動性偏緊狀態"
+      ],
+      "sources": [
+        {
+          "title": "《美債》消費者信心驟降 10年債殖利率守住5%",
+          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=3036a099-e062-43cb-b28e-38eed3e48c13&c=MB020000",
+          "date": "MoneyDJ 國際財經"
+        },
+        {
+          "title": "Gold hits more than three-week low as energy-driven inflation fears lift yields - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPaGZqSGY4T3pzcTlKdWZsbHE5S3hvY1ZHaWcxQzdBZUoyZVoyTC04aWVsUXk4cVNkeld1TklNWHdpenJpVTdfN0tmS3J2Unh0UEcwMXhBUTE1ZS04WnlBVTVkWkZSQndlSmc3eW4zOWFwZ3FVZy1mY2NYVkxXam9TRjRwTzJ1V01WZHR0Wk1mU1d1V3lWRXFDU2pGNFZjaXppMEZUX1dpUQ?oc=5",
+          "date": "Tue, 22 Dec 2026 19:42:37 GMT"
+        }
+      ],
+      "jump_to_chart": 2
     }
   ],
   "history": [
     {
       "date": "2026-12-23",
-      "updated_tw": "2026-12-23 06:49",
+      "updated_tw": "2026-12-23 07:55",
       "status": "YELLOW",
-      "headline": "費半因晶片管制重挫且中東局勢推升油價，短線通膨與半導體資產承壓",
+      "headline": "費半重挫逾4%觸發晶片出口管制警報，中東地緣衝突推升WTI原油大漲，美債殖利率持續固守5%水位",
       "countdown_events": [
         "12/23 21:30 TW USD | Core PCE Price Index m/m",
         "12/23 21:30 TW USD | Final GDP q/q",
@@ -69,12 +91,12 @@
       ],
       "items": [
         {
-          "tag": "極端異動",
-          "title_zh": "費城半導體單日重挫 -4.57%：受晶片出口管制與輝達降評拖累",
-          "summary_zh": "美國擴大晶片管制與 AI 情感面拉回，導致費半指數大跌，直接衝擊主圖台股半導體供應鏈評價。",
+          "tag": "極端異動 / 黑天鵝",
+          "title_zh": "費半單日重挫-4.57%：晶片出口管制升溫與AI族群賣壓",
+          "summary_zh": "受美國晶片出口新規與輝達降評傳聞衝擊，費城半導體指數單日大跌4.57%，科技股面臨實質政策壓抑。",
           "detail_points": [
-            "S&P 500 與那斯達克因晶片出口禁令及輝達（Nvidia）降評收低。",
-            "市場對 AI 晶片算力外流管制與後續企業資本支出轉趨謹慎。"
+            "標普500與那斯達克因晶片出口管制與輝達降評而收低",
+            "市場擔憂地緣政治與監管緊縮將對半導體供應鏈及估值造成實質衝擊"
           ],
           "sources": [
             {
@@ -83,26 +105,26 @@
               "date": "Tue, 22 Dec 2026 21:27:42 GMT"
             },
             {
-              "title": "Stocks slide as AI sentiment falters again, Middle East attacks push up oil prices - Reuters",
-              "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5",
-              "date": "Tue, 22 Dec 2026 18:40:48 GMT"
+              "title": "《美股》出口管制重創AI股、費半 稀土股逆勢飆",
+              "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=cf370c6d-eeef-4024-b588-065f707f4d9a&c=MB020000",
+              "date": "MoneyDJ 國際財經"
             }
           ],
-          "jump_to_chart": 1
+          "jump_to_chart": null
         },
         {
           "tag": "通膨溫度計",
-          "title_zh": "WTI 原油單日大漲 3.15%：中東衝突升級引發供給擔憂",
-          "summary_zh": "中東地緣政治攻擊事件頻傳推升原油價格突破 84 美元，增添全球輸入性通膨與美債殖利率反彈壓力。",
+          "title_zh": "WTI原油急揚2.90%突破84美元：中東地緣衝突推動供給溢價",
+          "summary_zh": "中東局勢升級引發實質供給擔憂，WTI原油期貨單日大漲2.90%至84.34美元，推升能源導向的通膨預期。",
           "detail_points": [
-            "中東地區襲擊事件升溫，引發市場對實質原油供給中斷的疑慮。",
-            "能源價格走高帶動通膨預期升溫，進一步推升美債殖利率並壓抑黃金表現。"
+            "中東攻擊事件頻傳引發市場對區域原油產出中斷的實質擔憂",
+            "能源價格走高帶動通膨疑慮再起，進一步牽動美債殖利率維持在高檔"
           ],
           "sources": [
             {
               "title": "Oil prices up more than 3% on escalating Middle East attacks - Reuters",
               "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmZZeFBxZ1VIQVVBSk1CLTk4eTVNWnBrRi1oX2JFLU5vYUVpbS12QmxFVHBSTklEcm9haFVjQ0tSa1JhaDNGMEFBUC1rdHdId0otTDJfVzJ1ZlNuNzRucEdCa1B0RHNkWXEzUjBSU0MyOEIyT0pPS2o5Z0ZiQ3F1QmVDSUhpQ0RyenlKV0MzcjIxUmVFYk9nX1BaOVNyREZhemFWNHhYaGF6ZGM?oc=5",
-              "date": "Tue, 22 Dec 2026 19:04:58 GMT"
+              "date": "Tue, 22 Dec 2026 20:54:20 GMT"
             },
             {
               "title": "Gold hits more than three-week low as energy-driven inflation fears lift yields - Reuters",
@@ -111,6 +133,28 @@
             }
           ],
           "jump_to_chart": 7
+        },
+        {
+          "tag": "流動性 / 政策轉折",
+          "title_zh": "10年期美債殖利率堅守5%水位：通膨與流動性抽水雙重考驗",
+          "summary_zh": "美債10年期殖利率維持在5.01%附近，搭配淨流動性持續抽水(-13B)，維持金融環境的緊縮壓力。",
+          "detail_points": [
+            "消費者信心驟降與能源價格反彈激化通膨預期，使長債殖利率獲得強支撐",
+            "TGA與QT效應持續發酵，維持實質流動性偏緊狀態"
+          ],
+          "sources": [
+            {
+              "title": "《美債》消費者信心驟降 10年債殖利率守住5%",
+              "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=3036a099-e062-43cb-b28e-38eed3e48c13&c=MB020000",
+              "date": "MoneyDJ 國際財經"
+            },
+            {
+              "title": "Gold hits more than three-week low as energy-driven inflation fears lift yields - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPaGZqSGY4T3pzcTlKdWZsbHE5S3hvY1ZHaWcxQzdBZUoyZVoyTC04aWVsUXk4cVNkeld1TklNWHdpenJpVTdfN0tmS3J2Unh0UEcwMXhBUTE1ZS04WnlBVTVkWkZSQndlSmc3eW4zOWFwZ3FVZy1mY2NYVkxXam9TRjRwTzJ1V01WZHR0Wk1mU1d1V3lWRXFDU2pGNFZjaXppMEZUX1dpUQ?oc=5",
+              "date": "Tue, 22 Dec 2026 19:42:37 GMT"
+            }
+          ],
+          "jump_to_chart": 2
         }
       ]
     },
