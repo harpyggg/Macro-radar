@@ -1,9 +1,9 @@
 {
-  "updated_tw": "2026-12-22 07:55",
-  "today_date": "2026-12-22",
+  "updated_tw": "2026-12-23 06:49",
+  "today_date": "2026-12-23",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "美債10年期殖利率重返5%心理關卡，中東地緣衝突推升原油供給風險",
+    "headline": "費半因晶片管制重挫且中東局勢推升油價，短線通膨與半導體資產承壓",
     "countdown_events": [
       "12/23 21:30 TW USD | Core PCE Price Index m/m",
       "12/23 21:30 TW USD | Final GDP q/q",
@@ -12,56 +12,108 @@
   },
   "modal_items": [
     {
-      "tag": "通膨溫度計",
-      "title_zh": "中東地緣衝突與供給風險延續，支撐油價高檔震盪",
-      "summary_zh": "葉門胡塞組織襲擊沙烏地氣體公司、伊拉克港口油輪遭無人機攻擊，實質供給衝擊推升WTI原油至81.8美元，增添通膨傳導壓力。",
+      "tag": "極端異動",
+      "title_zh": "費城半導體單日重挫 -4.57%：受晶片出口管制與輝達降評拖累",
+      "summary_zh": "美國擴大晶片管制與 AI 情感面拉回，導致費半指數大跌，直接衝擊主圖台股半導體供應鏈評價。",
       "detail_points": [
-        "WTI原油收在81.82美元，單日上漲0.70%",
-        "葉門胡塞組織襲擊沙國天然氣設施，加上伊拉克Basra港口油輪受襲，引發市場對中東產油與出口安全疑慮"
+        "S&P 500 與那斯達克因晶片出口禁令及輝達（Nvidia）降評收低。",
+        "市場對 AI 晶片算力外流管制與後續企業資本支出轉趨謹慎。"
       ],
       "sources": [
         {
-          "title": "Oil settles higher as Middle East attacks outweigh concerns about oversupply - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUHNlU3BuNXQ1OGE0LWNwOXEzVkR2Q210WF90RHFPaFkyOXFfM0pDZl9UMm1xeEFtczF2UWFmVHNkYUI0dDBPNURKOExSSG1BUXlXb0ZNc052WEtHV2dPYm9GWkNmclFKSURvSnBCWUVrX0lIZ0o0MXhvWFB6ZTRRX1k3WWM0SERsYXkzSi04WloydnNCc0hFRTdDdXkxdTBZZ2RCMEthdW1aX21hZFQwbC13?oc=5",
-          "date": "Mon, 21 Dec 2026 20:26:06 GMT"
+          "title": "S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWHgwTDBtbDl5UnlKTnhOS3p5bjBBV1JMUHpkRzJZWV9Ra3EwejlwUEg1R2F4RmlkNDExV2hKRnJOOWpDYmg2V1FOazVjd0Itd21GSkxUSzBYZEFMbXU2TjBnanoxanZvQnJIZUE3X19IdjVzMkdKMXR1Mm9QSWVDOWtKd2lod2M0NzVsYTdlak1MM2s2X3ljcXcyMnc5VENpZGdVT0d0WHFPYk5Tbllqdnh1UnZjYzdZ?oc=5",
+          "date": "Tue, 22 Dec 2026 21:27:42 GMT"
         },
         {
-          "title": "Yemen's Houthis hit Saudi gas company with drone - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWFN0V21fMG9ITE55eXQ5MEZGSWgwU19ERHFMT3dlVFdQSWFEZVlPMDBPT2dsYnV4MFpGQmhacVpZMFE0X1FESXJwbG9kd1NRZlZlMlZrS0lUSHVwNnoxamNRdGIta2J0akFfMnB3WHk4anBkNkJCSGJYdkRiUDBBVW5ET0Q2bkFPVVFEVURmWTJpeERGVUhlWEQtS3RNTXdaRkwxSmlGUm1oZFJjWWh6ZU5OSTVZSXYz?oc=5",
-          "date": "Sun, 20 Dec 2026 18:20:37 GMT"
+          "title": "Stocks slide as AI sentiment falters again, Middle East attacks push up oil prices - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5",
+          "date": "Tue, 22 Dec 2026 18:40:48 GMT"
+        }
+      ],
+      "jump_to_chart": 1
+    },
+    {
+      "tag": "通膨溫度計",
+      "title_zh": "WTI 原油單日大漲 3.15%：中東衝突升級引發供給擔憂",
+      "summary_zh": "中東地緣政治攻擊事件頻傳推升原油價格突破 84 美元，增添全球輸入性通膨與美債殖利率反彈壓力。",
+      "detail_points": [
+        "中東地區襲擊事件升溫，引發市場對實質原油供給中斷的疑慮。",
+        "能源價格走高帶動通膨預期升溫，進一步推升美債殖利率並壓抑黃金表現。"
+      ],
+      "sources": [
+        {
+          "title": "Oil prices up more than 3% on escalating Middle East attacks - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmZZeFBxZ1VIQVVBSk1CLTk4eTVNWnBrRi1oX2JFLU5vYUVpbS12QmxFVHBSTklEcm9haFVjQ0tSa1JhaDNGMEFBUC1rdHdId0otTDJfVzJ1ZlNuNzRucEdCa1B0RHNkWXEzUjBSU0MyOEIyT0pPS2o5Z0ZiQ3F1QmVDSUhpQ0RyenlKV0MzcjIxUmVFYk9nX1BaOVNyREZhemFWNHhYaGF6ZGM?oc=5",
+          "date": "Tue, 22 Dec 2026 19:04:58 GMT"
         },
         {
-          "title": "Two oil tankers struck by drone at Iraq's Basra ports, say sources - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVlhmNk1pa1ZxNzlUQXlJaXNCQTNJZmJFODlkZ2twVFhQYzdSWG0xX3c3UkJHOWZ3cHhSWEJNU0M4TjZ6dFlhM056dVhKNlRvelZBMC05WVhVYkNSOVZWVkp0TmVrWEtCRFF5VS1RZUpWdW1BUWE0RUc2ZmhRX3RCZG5td0diWXdoWnpyOEhvV24xUm1lVnVwTWdyckR4cXVib3lmQ1Z0OC1oYnhKTk5JenU0Q01WZw?oc=5",
-          "date": "Sun, 20 Dec 2026 15:02:52 GMT"
+          "title": "Gold hits more than three-week low as energy-driven inflation fears lift yields - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPaGZqSGY4T3pzcTlKdWZsbHE5S3hvY1ZHaWcxQzdBZUoyZVoyTC04aWVsUXk4cVNkeld1TklNWHdpenJpVTdfN0tmS3J2Unh0UEcwMXhBUTE1ZS04WnlBVTVkWkZSQndlSmc3eW4zOWFwZ3FVZy1mY2NYVkxXam9TRjRwTzJ1V01WZHR0Wk1mU1d1V3lWRXFDU2pGNFZjaXppMEZUX1dpUQ?oc=5",
+          "date": "Tue, 22 Dec 2026 19:42:37 GMT"
         }
       ],
       "jump_to_chart": 7
-    },
-    {
-      "tag": "政策轉折",
-      "title_zh": "美債10年期殖利率重返5%大關，科技股與評價面臨壓力",
-      "summary_zh": "隨AI與通膨風險預期交織，美國10年期公債殖利率再度觸及5.01%水準，資金成本揚升對高本益比資產與債市評價形成牽制。",
-      "detail_points": [
-        "美國10年期公債殖利率來到5.01%，10日變動維持在高檔區間",
-        "殖利率攀升同步牽動黃金期貨回檔（跌幅1.07%），反映市場對利率維持高檔的預期"
-      ],
-      "sources": [
-        {
-          "title": "《美債》科技股強彈 10年債殖利率重返5%",
-          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=5b6d7c1c-4a49-4fdc-ab30-3fd55a394e67&c=MB020000",
-          "date": "MoneyDJ 國際財經"
-        },
-        {
-          "title": "Gold slips to near three-week low as rate-hike bets lift yields - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQVzMxdUZabDhHRUlxMG4wWTI1d1Q2UzRyZlRPSnozakFyRjZ0cHI2Zm5Bakc4dFdwU0JnNGFEYjlvVmVUM3c5THlWdUhiTDh3NjFkYWJuU0R5WVR4U0I4SFJlQTN4dFVFQTNRVEEzMDRWcE9USW1FdnEyT09kZ2tmQy1pMlBnZmJXNXo5QmxsWnFtX21td0V4NE4tMkFUTnpqMFE?oc=5",
-          "date": "Mon, 21 Dec 2026 19:18:35 GMT"
-        }
-      ],
-      "jump_to_chart": 2
     }
   ],
   "history": [
+    {
+      "date": "2026-12-23",
+      "updated_tw": "2026-12-23 06:49",
+      "status": "YELLOW",
+      "headline": "費半因晶片管制重挫且中東局勢推升油價，短線通膨與半導體資產承壓",
+      "countdown_events": [
+        "12/23 21:30 TW USD | Core PCE Price Index m/m",
+        "12/23 21:30 TW USD | Final GDP q/q",
+        "12/24 09:05 TW JPY | BOJ Gov Ueda Speaks"
+      ],
+      "items": [
+        {
+          "tag": "極端異動",
+          "title_zh": "費城半導體單日重挫 -4.57%：受晶片出口管制與輝達降評拖累",
+          "summary_zh": "美國擴大晶片管制與 AI 情感面拉回，導致費半指數大跌，直接衝擊主圖台股半導體供應鏈評價。",
+          "detail_points": [
+            "S&P 500 與那斯達克因晶片出口禁令及輝達（Nvidia）降評收低。",
+            "市場對 AI 晶片算力外流管制與後續企業資本支出轉趨謹慎。"
+          ],
+          "sources": [
+            {
+              "title": "S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWHgwTDBtbDl5UnlKTnhOS3p5bjBBV1JMUHpkRzJZWV9Ra3EwejlwUEg1R2F4RmlkNDExV2hKRnJOOWpDYmg2V1FOazVjd0Itd21GSkxUSzBYZEFMbXU2TjBnanoxanZvQnJIZUE3X19IdjVzMkdKMXR1Mm9QSWVDOWtKd2lod2M0NzVsYTdlak1MM2s2X3ljcXcyMnc5VENpZGdVT0d0WHFPYk5Tbllqdnh1UnZjYzdZ?oc=5",
+              "date": "Tue, 22 Dec 2026 21:27:42 GMT"
+            },
+            {
+              "title": "Stocks slide as AI sentiment falters again, Middle East attacks push up oil prices - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5",
+              "date": "Tue, 22 Dec 2026 18:40:48 GMT"
+            }
+          ],
+          "jump_to_chart": 1
+        },
+        {
+          "tag": "通膨溫度計",
+          "title_zh": "WTI 原油單日大漲 3.15%：中東衝突升級引發供給擔憂",
+          "summary_zh": "中東地緣政治攻擊事件頻傳推升原油價格突破 84 美元，增添全球輸入性通膨與美債殖利率反彈壓力。",
+          "detail_points": [
+            "中東地區襲擊事件升溫，引發市場對實質原油供給中斷的疑慮。",
+            "能源價格走高帶動通膨預期升溫，進一步推升美債殖利率並壓抑黃金表現。"
+          ],
+          "sources": [
+            {
+              "title": "Oil prices up more than 3% on escalating Middle East attacks - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmZZeFBxZ1VIQVVBSk1CLTk4eTVNWnBrRi1oX2JFLU5vYUVpbS12QmxFVHBSTklEcm9haFVjQ0tSa1JhaDNGMEFBUC1rdHdId0otTDJfVzJ1ZlNuNzRucEdCa1B0RHNkWXEzUjBSU0MyOEIyT0pPS2o5Z0ZiQ3F1QmVDSUhpQ0RyenlKV0MzcjIxUmVFYk9nX1BaOVNyREZhemFWNHhYaGF6ZGM?oc=5",
+              "date": "Tue, 22 Dec 2026 19:04:58 GMT"
+            },
+            {
+              "title": "Gold hits more than three-week low as energy-driven inflation fears lift yields - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPaGZqSGY4T3pzcTlKdWZsbHE5S3hvY1ZHaWcxQzdBZUoyZVoyTC04aWVsUXk4cVNkeld1TklNWHdpenJpVTdfN0tmS3J2Unh0UEcwMXhBUTE1ZS04WnlBVTVkWkZSQndlSmc3eW4zOWFwZ3FVZy1mY2NYVkxXam9TRjRwTzJ1V01WZHR0Wk1mU1d1V3lWRXFDU2pGNFZjaXppMEZUX1dpUQ?oc=5",
+              "date": "Tue, 22 Dec 2026 19:42:37 GMT"
+            }
+          ],
+          "jump_to_chart": 7
+        }
+      ]
+    },
     {
       "date": "2026-12-22",
       "updated_tw": "2026-12-22 07:55",
