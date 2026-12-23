@@ -1,23 +1,23 @@
 {
-  "updated_tw": "2026-12-24 06:49",
+  "updated_tw": "2026-12-24 07:55",
   "today_date": "2026-12-24",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "費半因美晶片出口管制與新法案威脅重挫2.91%，原油受地緣政治降溫大跌3.75%",
+    "headline": "費半單日重挫近3%觸發晶片管制疑慮，WTI原油急跌3.71%，美債殖利率受核心PCE升溫影響走揚",
     "countdown_events": [
-      "12/23 21:30 TW USD | Core PCE Price Index m/m",
-      "12/23 21:30 TW USD | Final GDP q/q",
-      "12/24 09:05 TW JPY | BOJ Gov Ueda Speaks"
+      "12/23 21:30 TW USD Core PCE Price Index m/m",
+      "12/23 21:30 TW USD Final GDP q/q",
+      "12/24 09:05 TW JPY BOJ Gov Ueda Speaks"
     ]
   },
   "modal_items": [
     {
       "tag": "極端異動",
-      "title_zh": "費半指數單日重挫 -2.91%，受晶片出口管制與新法案夾擊",
-      "summary_zh": "美國擴大對中晶片出口限制及新晶片法案威脅擴及供應鏈與盟友，導致費半指數大跌，直接衝擊台股半導體供應鏈氣氛。",
+      "title_zh": "費城半導體單日重挫 -2.91%：受晶片出口管制與輝達評級下調拖累",
+      "summary_zh": "美股晶片股因美國可能擴大晶片出口限制及科技戰升溫而承壓，直接衝擊費半指數及台股主圖供應鏈連動。",
       "detail_points": [
-        "S&P 500與Nasdaq因晶片出口禁令及Nvidia遭降評而收低",
-        "新美國晶片法案恐將科技戰痛楚擴大至供應鏈與盟友"
+        "S&P 500 與那斯達克指數因晶片出口管制與輝達降評收低",
+        "美國新晶片法案威脅將科技戰痛楚擴大至供應商與盟友"
       ],
       "sources": [
         {
@@ -35,11 +35,11 @@
     },
     {
       "tag": "通膨溫度計",
-      "title_zh": "WTI原油單日大跌 -3.75%，川普排除對伊朗立即軍事行動",
-      "summary_zh": "美國總統川普排除對伊朗採取立即軍事行動後，中東地緣政治供給溢價消退，原油價格回落至81.18美元，緩解短期能源通膨傳導壓力。",
+      "title_zh": "WTI原油單日急跌 -3.71%：川普排除立即對伊朗採取軍事行動",
+      "summary_zh": "地緣政治風險降溫促使原油價格自高檔回落，有助緩解中東實質供給衝擊與短期通膨傳導壓力。",
       "detail_points": [
-        "油價在川普表態後收低3%",
-        "美國EIA數據顯示原油、汽油及蒸餾油庫存皆呈現上升"
+        "原油價格在川普排除對伊朗直接軍事行動後下跌 3%",
+        "此前市場因中東攻擊事件擔憂原油供給與超級油輪運費維持高檔"
       ],
       "sources": [
         {
@@ -48,33 +48,60 @@
           "date": "Wed, 23 Dec 2026 20:20:57 GMT"
         },
         {
-          "title": "US crude stocks, gasoline and distillate inventories rise, the EIA says - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxORlhaWFRrZGczcXFYY1F2T0JOaWt4OUhUZHcxNzlYREg4QmJ0MHZXZzN4MncyazJKcmhpRkxIWGVvREx5b3RxQmFhb0xlSVlnbXM1dEtKLTY0YWV0YlkzTmNaMnNGZFhyWkVHa0pNdnpkNk1TOHJjMEZULUNEclI4aHBlQU0tWHo1N0FVSVVhb1BmcFZ2cThYa2lMNGNUS3RUSnI0LWZ4MVFhTEdSVjNBNGZXaw?oc=5",
-          "date": "Wed, 23 Dec 2026 16:54:07 GMT"
+          "title": "Oil prices up more than 3% on escalating Middle East attacks - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmZZeFBxZ1VIQVVBSk1CLTk4eTVNWnBrRi1oX2JFLU5vYUVpbS12QmxFVHBSTklEcm9haFVjQ0tSa1JhaDNGMEFBUC1rdHdId0otTDJfVzJ1ZlNuNzRucEdCa1B0RHNkWXEzUjBSU0MyOEIyT0pPS2o5Z0ZiQ3F1QmVDSUhpQ0RyenlKV0MzcjIxUmVFYk9nX1BaOVNyREZhemFWNHhYaGF6ZGM?oc=5",
+          "date": "Tue, 22 Dec 2026 20:54:20 GMT"
+        },
+        {
+          "title": "Supertanker rates likely to stay elevated after soaring in 2026 - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOa1ZOWTFKMVVUcWpmRTNMWmx1ZTZjTXFrZjc0VlJfVTBTd3hVZWRERmZMYnpqQkdweHdodmV1VjBTNnl6YTZzZE9CaElMMDAyZjJEM1hGWmVWdTdDQ1Vndi02MnhxU3Q4NVoyUGM4bW5ob3dpNVBXckxKMERIUXZiRUNVVlYwXzQzQW9YUGNtNXBCQ25kZVJwX0Y4N04zN3daV2dvNlJnbVhHVW5ueWc?oc=5",
+          "date": "Tue, 22 Dec 2026 14:45:46 GMT"
         }
       ],
       "jump_to_chart": 7
+    },
+    {
+      "tag": "政策轉折",
+      "title_zh": "美債核心PCE增幅創三年新高，引發殖利率揚升與降息預期調整",
+      "summary_zh": "美國最新通膨與成長數據支撐聯準會升息或維持高利率預期，推升美債殖利率表現。",
+      "detail_points": [
+        "核心PCE價格指數月增率顯示價格壓力維持高檔",
+        "強勁的經濟數據支撐美元及Fed政策緊縮預期"
+      ],
+      "sources": [
+        {
+          "title": "《美債》核心PCE增幅創三年新高 殖利率揚",
+          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=e41418b4-58b8-4cd4-8eb7-35cfb8716440&c=MB020000",
+          "date": "MoneyDJ 國際財經"
+        },
+        {
+          "title": "Dollar gains as inflation, growth data back Fed hike bets - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWlZzZGxpOENaekJiaExsSTJXMDJHclFyYy10UHR5WDRpMTgtb2pobGcwTmFRSGU0aThZOV9EVlJlS3FNa0ZXd1prSnlRZDk2VzY4SWlXRVlydXI5Yi01WTNGN0JZS2ZLYjBzcEpkT3RLeGZrY291eEdObXVOT3llVllqZlpMeHc3WU5QZkhVQW1VdTFlOGg0d2xJVWtKbVQ1YzVQXzJsZjdUZkE?oc=5",
+          "date": "Wed, 23 Dec 2026 19:43:36 GMT"
+        }
+      ],
+      "jump_to_chart": 2
     }
   ],
   "history": [
     {
       "date": "2026-12-24",
-      "updated_tw": "2026-12-24 06:49",
+      "updated_tw": "2026-12-24 07:55",
       "status": "YELLOW",
-      "headline": "費半因美晶片出口管制與新法案威脅重挫2.91%，原油受地緣政治降溫大跌3.75%",
+      "headline": "費半單日重挫近3%觸發晶片管制疑慮，WTI原油急跌3.71%，美債殖利率受核心PCE升溫影響走揚",
       "countdown_events": [
-        "12/23 21:30 TW USD | Core PCE Price Index m/m",
-        "12/23 21:30 TW USD | Final GDP q/q",
-        "12/24 09:05 TW JPY | BOJ Gov Ueda Speaks"
+        "12/23 21:30 TW USD Core PCE Price Index m/m",
+        "12/23 21:30 TW USD Final GDP q/q",
+        "12/24 09:05 TW JPY BOJ Gov Ueda Speaks"
       ],
       "items": [
         {
           "tag": "極端異動",
-          "title_zh": "費半指數單日重挫 -2.91%，受晶片出口管制與新法案夾擊",
-          "summary_zh": "美國擴大對中晶片出口限制及新晶片法案威脅擴及供應鏈與盟友，導致費半指數大跌，直接衝擊台股半導體供應鏈氣氛。",
+          "title_zh": "費城半導體單日重挫 -2.91%：受晶片出口管制與輝達評級下調拖累",
+          "summary_zh": "美股晶片股因美國可能擴大晶片出口限制及科技戰升溫而承壓，直接衝擊費半指數及台股主圖供應鏈連動。",
           "detail_points": [
-            "S&P 500與Nasdaq因晶片出口禁令及Nvidia遭降評而收低",
-            "新美國晶片法案恐將科技戰痛楚擴大至供應鏈與盟友"
+            "S&P 500 與那斯達克指數因晶片出口管制與輝達降評收低",
+            "美國新晶片法案威脅將科技戰痛楚擴大至供應商與盟友"
           ],
           "sources": [
             {
@@ -92,11 +119,11 @@
         },
         {
           "tag": "通膨溫度計",
-          "title_zh": "WTI原油單日大跌 -3.75%，川普排除對伊朗立即軍事行動",
-          "summary_zh": "美國總統川普排除對伊朗採取立即軍事行動後，中東地緣政治供給溢價消退，原油價格回落至81.18美元，緩解短期能源通膨傳導壓力。",
+          "title_zh": "WTI原油單日急跌 -3.71%：川普排除立即對伊朗採取軍事行動",
+          "summary_zh": "地緣政治風險降溫促使原油價格自高檔回落，有助緩解中東實質供給衝擊與短期通膨傳導壓力。",
           "detail_points": [
-            "油價在川普表態後收低3%",
-            "美國EIA數據顯示原油、汽油及蒸餾油庫存皆呈現上升"
+            "原油價格在川普排除對伊朗直接軍事行動後下跌 3%",
+            "此前市場因中東攻擊事件擔憂原油供給與超級油輪運費維持高檔"
           ],
           "sources": [
             {
@@ -105,12 +132,39 @@
               "date": "Wed, 23 Dec 2026 20:20:57 GMT"
             },
             {
-              "title": "US crude stocks, gasoline and distillate inventories rise, the EIA says - Reuters",
-              "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxORlhaWFRrZGczcXFYY1F2T0JOaWt4OUhUZHcxNzlYREg4QmJ0MHZXZzN4MncyazJKcmhpRkxIWGVvREx5b3RxQmFhb0xlSVlnbXM1dEtKLTY0YWV0YlkzTmNaMnNGZFhyWkVHa0pNdnpkNk1TOHJjMEZULUNEclI4aHBlQU0tWHo1N0FVSVVhb1BmcFZ2cThYa2lMNGNUS3RUSnI0LWZ4MVFhTEdSVjNBNGZXaw?oc=5",
-              "date": "Wed, 23 Dec 2026 16:54:07 GMT"
+              "title": "Oil prices up more than 3% on escalating Middle East attacks - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmZZeFBxZ1VIQVVBSk1CLTk4eTVNWnBrRi1oX2JFLU5vYUVpbS12QmxFVHBSTklEcm9haFVjQ0tSa1JhaDNGMEFBUC1rdHdId0otTDJfVzJ1ZlNuNzRucEdCa1B0RHNkWXEzUjBSU0MyOEIyT0pPS2o5Z0ZiQ3F1QmVDSUhpQ0RyenlKV0MzcjIxUmVFYk9nX1BaOVNyREZhemFWNHhYaGF6ZGM?oc=5",
+              "date": "Tue, 22 Dec 2026 20:54:20 GMT"
+            },
+            {
+              "title": "Supertanker rates likely to stay elevated after soaring in 2026 - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOa1ZOWTFKMVVUcWpmRTNMWmx1ZTZjTXFrZjc0VlJfVTBTd3hVZWRERmZMYnpqQkdweHdodmV1VjBTNnl6YTZzZE9CaElMMDAyZjJEM1hGWmVWdTdDQ1Vndi02MnhxU3Q4NVoyUGM4bW5ob3dpNVBXckxKMERIUXZiRUNVVlYwXzQzQW9YUGNtNXBCQ25kZVJwX0Y4N04zN3daV2dvNlJnbVhHVW5ueWc?oc=5",
+              "date": "Tue, 22 Dec 2026 14:45:46 GMT"
             }
           ],
           "jump_to_chart": 7
+        },
+        {
+          "tag": "政策轉折",
+          "title_zh": "美債核心PCE增幅創三年新高，引發殖利率揚升與降息預期調整",
+          "summary_zh": "美國最新通膨與成長數據支撐聯準會升息或維持高利率預期，推升美債殖利率表現。",
+          "detail_points": [
+            "核心PCE價格指數月增率顯示價格壓力維持高檔",
+            "強勁的經濟數據支撐美元及Fed政策緊縮預期"
+          ],
+          "sources": [
+            {
+              "title": "《美債》核心PCE增幅創三年新高 殖利率揚",
+              "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=e41418b4-58b8-4cd4-8eb7-35cfb8716440&c=MB020000",
+              "date": "MoneyDJ 國際財經"
+            },
+            {
+              "title": "Dollar gains as inflation, growth data back Fed hike bets - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWlZzZGxpOENaekJiaExsSTJXMDJHclFyYy10UHR5WDRpMTgtb2pobGcwTmFRSGU0aThZOV9EVlJlS3FNa0ZXd1prSnlRZDk2VzY4SWlXRVlydXI5Yi01WTNGN0JZS2ZLYjBzcEpkT3RLeGZrY291eEdObXVOT3llVllqZlpMeHc3WU5QZkhVQW1VdTFlOGg0d2xJVWtKbVQ1YzVQXzJsZjdUZkE?oc=5",
+              "date": "Wed, 23 Dec 2026 19:43:36 GMT"
+            }
+          ],
+          "jump_to_chart": 2
         }
       ]
     },
