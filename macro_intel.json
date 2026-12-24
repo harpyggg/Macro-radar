@@ -1,89 +1,141 @@
 {
-  "updated_tw": "2026-12-24 07:55",
-  "today_date": "2026-12-24",
+  "updated_tw": "2026-12-25 06:49",
+  "today_date": "2026-12-25",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "費半單日重挫近3%觸發晶片管制疑慮，WTI原油急跌3.71%，美債殖利率受核心PCE升溫影響走揚",
+    "headline": "TGA單日大幅抽水超過30B，美債殖利率維持高檔，企業信用偏弱觀察中",
     "countdown_events": [
-      "12/23 21:30 TW USD Core PCE Price Index m/m",
-      "12/23 21:30 TW USD Final GDP q/q",
-      "12/24 09:05 TW JPY BOJ Gov Ueda Speaks"
+      "[12/23 21:30 TW] USD | Core PCE Price Index m/m",
+      "[12/23 21:30 TW] USD | Final GDP q/q",
+      "[12/24 11:44 TW] JPY | BOJ Gov Ueda Speaks"
     ]
   },
   "modal_items": [
     {
-      "tag": "極端異動",
-      "title_zh": "費城半導體單日重挫 -2.91%：受晶片出口管制與輝達評級下調拖累",
-      "summary_zh": "美股晶片股因美國可能擴大晶片出口限制及科技戰升溫而承壓，直接衝擊費半指數及台股主圖供應鏈連動。",
+      "tag": "流動性",
+      "title_zh": "美財政部TGA帳戶單日大幅抽水 332億美元",
+      "summary_zh": "TGA帳戶餘額單日大減33.24B至872.5B美元，對美元短期淨流動性與銀行準備金造成抽水效應。",
       "detail_points": [
-        "S&P 500 與那斯達克指數因晶片出口管制與輝達降評收低",
-        "美國新晶片法案威脅將科技戰痛楚擴大至供應商與盟友"
+        "TGA單日變動幅度大於±30B門檻，觸發流動性警報觀察。",
+        "需持續監控後續財政部資金釋放節奏對金融市場資金成本的影響。"
+      ],
+      "sources": [],
+      "jump_to_chart": 5
+    },
+    {
+      "tag": "政策轉折",
+      "title_zh": "美國通膨與成長數據支持Fed升息預期，美元走強",
+      "summary_zh": "最新美國通膨與GDP數據公布後，市場對Fed升息預期持續，推動美元指數創下2022年以來最佳年度表現。",
+      "detail_points": [
+        "美國第三季Final GDP q/q維持4.3%，經濟展現韌性。",
+        "美元走強伴隨Fed升息預期，對全球資金流向及非美貨幣構成壓力。"
       ],
       "sources": [
         {
-          "title": "S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWHgwTDBtbDl5UnlKTnhOS3p5bjBBV1JMUHpkRzJZWV9Ra3EwejlwUEg1R2F4RmlkNDExV2hKRnJOOWpDYmg2V1FOazVjd0Itd21GSkxUSzBYZEFMbXU2TjBnanoxanZvQnJIZUE3X19IdjVzMkdKMXR1Mm9QSWVDOWtKd2lod2M0NzVsYTdlak1MM2s2X3ljcXcyMnc5VENpZGdVT0d0WHFPYk5Tbllqdnh1UnZjYzdZ?oc=5",
-          "date": "Tue, 22 Dec 2026 10:12:00 GMT"
+          "title": "Dollar gains as inflation, growth data back Fed hike bets - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWlZzZGxpOENaekJiaExsSTJXMDJHclFyYy10UHR5WDRpMTgtb2pobGcwTmFRSGU0aThZOV9EVlJlS3FNa0ZXd1prSnlRZDk2VzY4SWlXRVlydXI5Yi01WTNGN0JZS2ZLYjBzcEpkT3RLeGZrY291eEdObXVOT3llVllqZlpMeHc3WU5QZkhVQW1VdTFlOGg0d2xJVWtKbVQ1YzVQXzJsZjdUZkE?oc=5",
+          "date": "Wed, 23 Dec 2026 19:43:36 GMT"
         },
         {
-          "title": "New US chip bill threatens to widen tech war pain to suppliers, allies - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMF9WcmZSZkQySklDY1dnUVBuUWVuVGZ2NmExSFVLWkMtVU5JeURiRU1UeW5YUElpVzh1dkRpZzJ2Y3EyYnZlUU0yYTZfODNrZUxvbTYzQnNjbWNGWkwtWXdQWFFLZXhHTEw4X1M5X005RC13TVFCOTBsdm5JQmV6YzRoUEJjOVJGNERxZ3I0dWQxVms0YlU4ZHFDbFJOQVA0ZjlHaDE2b2trTl9CRmYwMA?oc=5",
-          "date": "Wed, 23 Dec 2026 11:32:59 GMT"
+          "title": "Dollar heads for best year since 2022 on Fed rate outlook, yuan gains - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNSTV0bERUNHV5QVIxUUswY01oa2dLVGxHSlVUUHR5VXgzRGZLRTJhbERqM0tCSVJrWjVTY2ZnWXRJZW10UUlyVW1DY1M3M0ZwcmpfNWFZUGlvNU0yMVpTeDV1YmVtQWFCODYyd3pEN2dTdHFVVE13UzZHZi10QTlTaU9rYw?oc=5",
+          "date": "Thu, 24 Dec 2026 18:56:25 GMT"
         }
       ],
       "jump_to_chart": null
     },
     {
       "tag": "通膨溫度計",
-      "title_zh": "WTI原油單日急跌 -3.71%：川普排除立即對伊朗採取軍事行動",
-      "summary_zh": "地緣政治風險降溫促使原油價格自高檔回落，有助緩解中東實質供給衝擊與短期通膨傳導壓力。",
+      "title_zh": "WTI原油維持80美元附近，地緣政治風險溢價消退",
+      "summary_zh": "隨著中東局勢擔憂舒緩，油價從高位回落，但BDI航運ETF一年期漲幅仍達69.8%，反映供應鏈成本結構變化。",
       "detail_points": [
-        "原油價格在川普排除對伊朗直接軍事行動後下跌 3%",
-        "此前市場因中東攻擊事件擔憂原油供給與超級油輪運費維持高檔"
+        "WTI原油報80.93美元，單日小幅下跌0.44%。",
+        "CRB代理(DBC)一年期漲幅21.2%，中長線通膨傳導仍需追蹤。"
       ],
       "sources": [
+        {
+          "title": "Oil steady as Iran fears ease; crude set for 40% annual gain - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNRGNNWTJFb0VDQUZrQTJmYjJoQ0RGMUJSbU5ZQzliQXowcnpnMlRlWVk5dXhNaVEzaUluWkw2OExTSFdsVm91Tm0zZmx5dy1Valpxb1JzLWNQWVVQNk42M3JQTW41cjdveUg1ajJNb3hTRmxqc1YxRG1sU2ZJYnFxQnJEdTVJdU53UlhDbnNmZ1hNbTJDRXY1ZnM3U3daOWkyYUFoUTNOazhycDhhX2V5ZmRna1oySTUtc09XMVlDWDE1cF9oNlVKbnBpaw?oc=5",
+          "date": "Thu, 24 Dec 2026 20:01:53 GMT"
+        },
         {
           "title": "Oil prices settle 3% lower after Trump rules out immediate military action against Iran - Reuters",
           "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSm03RGZUdlRybC1fcC0tMmJPMzc4eTBkN1o5NFFWMlpXUHZKdncxQXdCcDRXWldyM2NkNmJjMFVPcmVCU0hhV1B5N09FNTFlOFpZZWtDcVFVTElDRGx4WGVaajZwcFFhYld3VG92TEVWblFfM2xNMUw1VURsVVQyYTNBc2p1ZmViMHlFY0ZCbXMzajZuNl9fU0lPWlFwQzNJaVdFMzkwc2xxbEN3d0JYRGE5dw?oc=5",
           "date": "Wed, 23 Dec 2026 20:20:57 GMT"
-        },
-        {
-          "title": "Oil prices up more than 3% on escalating Middle East attacks - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmZZeFBxZ1VIQVVBSk1CLTk4eTVNWnBrRi1oX2JFLU5vYUVpbS12QmxFVHBSTklEcm9haFVjQ0tSa1JhaDNGMEFBUC1rdHdId0otTDJfVzJ1ZlNuNzRucEdCa1B0RHNkWXEzUjBSU0MyOEIyT0pPS2o5Z0ZiQ3F1QmVDSUhpQ0RyenlKV0MzcjIxUmVFYk9nX1BaOVNyREZhemFWNHhYaGF6ZGM?oc=5",
-          "date": "Tue, 22 Dec 2026 20:54:20 GMT"
-        },
-        {
-          "title": "Supertanker rates likely to stay elevated after soaring in 2026 - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOa1ZOWTFKMVVUcWpmRTNMWmx1ZTZjTXFrZjc0VlJfVTBTd3hVZWRERmZMYnpqQkdweHdodmV1VjBTNnl6YTZzZE9CaElMMDAyZjJEM1hGWmVWdTdDQ1Vndi02MnhxU3Q4NVoyUGM4bW5ob3dpNVBXckxKMERIUXZiRUNVVlYwXzQzQW9YUGNtNXBCQ25kZVJwX0Y4N04zN3daV2dvNlJnbVhHVW5ueWc?oc=5",
-          "date": "Tue, 22 Dec 2026 14:45:46 GMT"
         }
       ],
       "jump_to_chart": 7
-    },
-    {
-      "tag": "政策轉折",
-      "title_zh": "美債核心PCE增幅創三年新高，引發殖利率揚升與降息預期調整",
-      "summary_zh": "美國最新通膨與成長數據支撐聯準會升息或維持高利率預期，推升美債殖利率表現。",
-      "detail_points": [
-        "核心PCE價格指數月增率顯示價格壓力維持高檔",
-        "強勁的經濟數據支撐美元及Fed政策緊縮預期"
-      ],
-      "sources": [
-        {
-          "title": "《美債》核心PCE增幅創三年新高 殖利率揚",
-          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=e41418b4-58b8-4cd4-8eb7-35cfb8716440&c=MB020000",
-          "date": "MoneyDJ 國際財經"
-        },
-        {
-          "title": "Dollar gains as inflation, growth data back Fed hike bets - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWlZzZGxpOENaekJiaExsSTJXMDJHclFyYy10UHR5WDRpMTgtb2pobGcwTmFRSGU0aThZOV9EVlJlS3FNa0ZXd1prSnlRZDk2VzY4SWlXRVlydXI5Yi01WTNGN0JZS2ZLYjBzcEpkT3RLeGZrY291eEdObXVOT3llVllqZlpMeHc3WU5QZkhVQW1VdTFlOGg0d2xJVWtKbVQ1YzVQXzJsZjdUZkE?oc=5",
-          "date": "Wed, 23 Dec 2026 19:43:36 GMT"
-        }
-      ],
-      "jump_to_chart": 2
     }
   ],
   "history": [
+    {
+      "date": "2026-12-25",
+      "updated_tw": "2026-12-25 06:49",
+      "status": "YELLOW",
+      "headline": "TGA單日大幅抽水超過30B，美債殖利率維持高檔，企業信用偏弱觀察中",
+      "countdown_events": [
+        "[12/23 21:30 TW] USD | Core PCE Price Index m/m",
+        "[12/23 21:30 TW] USD | Final GDP q/q",
+        "[12/24 11:44 TW] JPY | BOJ Gov Ueda Speaks"
+      ],
+      "items": [
+        {
+          "tag": "流動性",
+          "title_zh": "美財政部TGA帳戶單日大幅抽水 332億美元",
+          "summary_zh": "TGA帳戶餘額單日大減33.24B至872.5B美元，對美元短期淨流動性與銀行準備金造成抽水效應。",
+          "detail_points": [
+            "TGA單日變動幅度大於±30B門檻，觸發流動性警報觀察。",
+            "需持續監控後續財政部資金釋放節奏對金融市場資金成本的影響。"
+          ],
+          "sources": [],
+          "jump_to_chart": 5
+        },
+        {
+          "tag": "政策轉折",
+          "title_zh": "美國通膨與成長數據支持Fed升息預期，美元走強",
+          "summary_zh": "最新美國通膨與GDP數據公布後，市場對Fed升息預期持續，推動美元指數創下2022年以來最佳年度表現。",
+          "detail_points": [
+            "美國第三季Final GDP q/q維持4.3%，經濟展現韌性。",
+            "美元走強伴隨Fed升息預期，對全球資金流向及非美貨幣構成壓力。"
+          ],
+          "sources": [
+            {
+              "title": "Dollar gains as inflation, growth data back Fed hike bets - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWlZzZGxpOENaekJiaExsSTJXMDJHclFyYy10UHR5WDRpMTgtb2pobGcwTmFRSGU0aThZOV9EVlJlS3FNa0ZXd1prSnlRZDk2VzY4SWlXRVlydXI5Yi01WTNGN0JZS2ZLYjBzcEpkT3RLeGZrY291eEdObXVOT3llVllqZlpMeHc3WU5QZkhVQW1VdTFlOGg0d2xJVWtKbVQ1YzVQXzJsZjdUZkE?oc=5",
+              "date": "Wed, 23 Dec 2026 19:43:36 GMT"
+            },
+            {
+              "title": "Dollar heads for best year since 2022 on Fed rate outlook, yuan gains - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNSTV0bERUNHV5QVIxUUswY01oa2dLVGxHSlVUUHR5VXgzRGZLRTJhbERqM0tCSVJrWjVTY2ZnWXRJZW10UUlyVW1DY1M3M0ZwcmpfNWFZUGlvNU0yMVpTeDV1YmVtQWFCODYyd3pEN2dTdHFVVE13UzZHZi10QTlTaU9rYw?oc=5",
+              "date": "Thu, 24 Dec 2026 18:56:25 GMT"
+            }
+          ],
+          "jump_to_chart": null
+        },
+        {
+          "tag": "通膨溫度計",
+          "title_zh": "WTI原油維持80美元附近，地緣政治風險溢價消退",
+          "summary_zh": "隨著中東局勢擔憂舒緩，油價從高位回落，但BDI航運ETF一年期漲幅仍達69.8%，反映供應鏈成本結構變化。",
+          "detail_points": [
+            "WTI原油報80.93美元，單日小幅下跌0.44%。",
+            "CRB代理(DBC)一年期漲幅21.2%，中長線通膨傳導仍需追蹤。"
+          ],
+          "sources": [
+            {
+              "title": "Oil steady as Iran fears ease; crude set for 40% annual gain - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNRGNNWTJFb0VDQUZrQTJmYjJoQ0RGMUJSbU5ZQzliQXowcnpnMlRlWVk5dXhNaVEzaUluWkw2OExTSFdsVm91Tm0zZmx5dy1Valpxb1JzLWNQWVVQNk42M3JQTW41cjdveUg1ajJNb3hTRmxqc1YxRG1sU2ZJYnFxQnJEdTVJdU53UlhDbnNmZ1hNbTJDRXY1ZnM3U3daOWkyYUFoUTNOazhycDhhX2V5ZmRna1oySTUtc09XMVlDWDE1cF9oNlVKbnBpaw?oc=5",
+              "date": "Thu, 24 Dec 2026 20:01:53 GMT"
+            },
+            {
+              "title": "Oil prices settle 3% lower after Trump rules out immediate military action against Iran - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSm03RGZUdlRybC1fcC0tMmJPMzc4eTBkN1o5NFFWMlpXUHZKdncxQXdCcDRXWldyM2NkNmJjMFVPcmVCU0hhV1B5N09FNTFlOFpZZWtDcVFVTElDRGx4WGVaajZwcFFhYld3VG92TEVWblFfM2xNMUw1VURsVVQyYTNBc2p1ZmViMHlFY0ZCbXMzajZuNl9fU0lPWlFwQzNJaVdFMzkwc2xxbEN3d0JYRGE5dw?oc=5",
+              "date": "Wed, 23 Dec 2026 20:20:57 GMT"
+            }
+          ],
+          "jump_to_chart": 7
+        }
+      ]
+    },
     {
       "date": "2026-12-24",
       "updated_tw": "2026-12-24 07:55",
