@@ -1,56 +1,34 @@
 {
-  "updated_tw": "2026-12-25 06:49",
+  "updated_tw": "2026-12-25 07:55",
   "today_date": "2026-12-25",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "TGA單日大幅抽水超過30B，美債殖利率維持高檔，企業信用偏弱觀察中",
+    "headline": "TGA出現單日大幅抽水，且企業信用與美債殖利率維持高檔警戒",
     "countdown_events": [
-      "[12/23 21:30 TW] USD | Core PCE Price Index m/m",
-      "[12/23 21:30 TW] USD | Final GDP q/q",
-      "[12/24 11:44 TW] JPY | BOJ Gov Ueda Speaks"
+      "12/23 21:30 TW USD | Core PCE Price Index m/m",
+      "12/23 21:30 TW USD | Final GDP q/q",
+      "12/24 11:44 TW JPY | BOJ Gov Ueda Speaks"
     ]
   },
   "modal_items": [
     {
       "tag": "流動性",
       "title_zh": "美財政部TGA帳戶單日大幅抽水 332億美元",
-      "summary_zh": "TGA帳戶餘額單日大減33.24B至872.5B美元，對美元短期淨流動性與銀行準備金造成抽水效應。",
+      "summary_zh": "TGA餘額單日變動達 -33.24B 美元，推升短期美國淨流動性波動，對金融體系資金分配與短率形成干擾。",
       "detail_points": [
-        "TGA單日變動幅度大於±30B門檻，觸發流動性警報觀察。",
-        "需持續監控後續財政部資金釋放節奏對金融市場資金成本的影響。"
+        "TGA最新餘額來到 872.5B 美元，單日變動幅度突破 ±30B 警戒門檻。",
+        "財政部現金帳戶的大幅收放將直接影響銀行準備金與市場短端流動性。"
       ],
       "sources": [],
       "jump_to_chart": 5
     },
     {
-      "tag": "政策轉折",
-      "title_zh": "美國通膨與成長數據支持Fed升息預期，美元走強",
-      "summary_zh": "最新美國通膨與GDP數據公布後，市場對Fed升息預期持續，推動美元指數創下2022年以來最佳年度表現。",
-      "detail_points": [
-        "美國第三季Final GDP q/q維持4.3%，經濟展現韌性。",
-        "美元走強伴隨Fed升息預期，對全球資金流向及非美貨幣構成壓力。"
-      ],
-      "sources": [
-        {
-          "title": "Dollar gains as inflation, growth data back Fed hike bets - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWlZzZGxpOENaekJiaExsSTJXMDJHclFyYy10UHR5WDRpMTgtb2pobGcwTmFRSGU0aThZOV9EVlJlS3FNa0ZXd1prSnlRZDk2VzY4SWlXRVlydXI5Yi01WTNGN0JZS2ZLYjBzcEpkT3RLeGZrY291eEdObXVOT3llVllqZlpMeHc3WU5QZkhVQW1VdTFlOGg0d2xJVWtKbVQ1YzVQXzJsZjdUZkE?oc=5",
-          "date": "Wed, 23 Dec 2026 19:43:36 GMT"
-        },
-        {
-          "title": "Dollar heads for best year since 2022 on Fed rate outlook, yuan gains - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNSTV0bERUNHV5QVIxUUswY01oa2dLVGxHSlVUUHR5VXgzRGZLRTJhbERqM0tCSVJrWjVTY2ZnWXRJZW10UUlyVW1DY1M3M0ZwcmpfNWFZUGlvNU0yMVpTeDV1YmVtQWFCODYyd3pEN2dTdHFVVE13UzZHZi10QTlTaU9rYw?oc=5",
-          "date": "Thu, 24 Dec 2026 18:56:25 GMT"
-        }
-      ],
-      "jump_to_chart": null
-    },
-    {
       "tag": "通膨溫度計",
-      "title_zh": "WTI原油維持80美元附近，地緣政治風險溢價消退",
-      "summary_zh": "隨著中東局勢擔憂舒緩，油價從高位回落，但BDI航運ETF一年期漲幅仍達69.8%，反映供應鏈成本結構變化。",
+      "title_zh": "WTI原油高位震盪、中東擔憂降溫但全年維持強勢",
+      "summary_zh": "WTI原油收在 80.93 美元，雖受伊朗衝突疑慮緩解而回檔，但全年仍面臨約 40% 的顯著漲幅壓力。",
       "detail_points": [
-        "WTI原油報80.93美元，單日小幅下跌0.44%。",
-        "CRB代理(DBC)一年期漲幅21.2%，中長線通膨傳導仍需追蹤。"
+        "WTI 原油報 80.93 美元，單日小跌 0.44%，市場持續評估地緣政治與庫存變化。",
+        "DBC商品ETF半年期維持 +3.3%、一年期 +21.2% 的通膨波段增幅。"
       ],
       "sources": [
         {
@@ -70,55 +48,33 @@
   "history": [
     {
       "date": "2026-12-25",
-      "updated_tw": "2026-12-25 06:49",
+      "updated_tw": "2026-12-25 07:55",
       "status": "YELLOW",
-      "headline": "TGA單日大幅抽水超過30B，美債殖利率維持高檔，企業信用偏弱觀察中",
+      "headline": "TGA出現單日大幅抽水，且企業信用與美債殖利率維持高檔警戒",
       "countdown_events": [
-        "[12/23 21:30 TW] USD | Core PCE Price Index m/m",
-        "[12/23 21:30 TW] USD | Final GDP q/q",
-        "[12/24 11:44 TW] JPY | BOJ Gov Ueda Speaks"
+        "12/23 21:30 TW USD | Core PCE Price Index m/m",
+        "12/23 21:30 TW USD | Final GDP q/q",
+        "12/24 11:44 TW JPY | BOJ Gov Ueda Speaks"
       ],
       "items": [
         {
           "tag": "流動性",
           "title_zh": "美財政部TGA帳戶單日大幅抽水 332億美元",
-          "summary_zh": "TGA帳戶餘額單日大減33.24B至872.5B美元，對美元短期淨流動性與銀行準備金造成抽水效應。",
+          "summary_zh": "TGA餘額單日變動達 -33.24B 美元，推升短期美國淨流動性波動，對金融體系資金分配與短率形成干擾。",
           "detail_points": [
-            "TGA單日變動幅度大於±30B門檻，觸發流動性警報觀察。",
-            "需持續監控後續財政部資金釋放節奏對金融市場資金成本的影響。"
+            "TGA最新餘額來到 872.5B 美元，單日變動幅度突破 ±30B 警戒門檻。",
+            "財政部現金帳戶的大幅收放將直接影響銀行準備金與市場短端流動性。"
           ],
           "sources": [],
           "jump_to_chart": 5
         },
         {
-          "tag": "政策轉折",
-          "title_zh": "美國通膨與成長數據支持Fed升息預期，美元走強",
-          "summary_zh": "最新美國通膨與GDP數據公布後，市場對Fed升息預期持續，推動美元指數創下2022年以來最佳年度表現。",
-          "detail_points": [
-            "美國第三季Final GDP q/q維持4.3%，經濟展現韌性。",
-            "美元走強伴隨Fed升息預期，對全球資金流向及非美貨幣構成壓力。"
-          ],
-          "sources": [
-            {
-              "title": "Dollar gains as inflation, growth data back Fed hike bets - Reuters",
-              "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWlZzZGxpOENaekJiaExsSTJXMDJHclFyYy10UHR5WDRpMTgtb2pobGcwTmFRSGU0aThZOV9EVlJlS3FNa0ZXd1prSnlRZDk2VzY4SWlXRVlydXI5Yi01WTNGN0JZS2ZLYjBzcEpkT3RLeGZrY291eEdObXVOT3llVllqZlpMeHc3WU5QZkhVQW1VdTFlOGg0d2xJVWtKbVQ1YzVQXzJsZjdUZkE?oc=5",
-              "date": "Wed, 23 Dec 2026 19:43:36 GMT"
-            },
-            {
-              "title": "Dollar heads for best year since 2022 on Fed rate outlook, yuan gains - Reuters",
-              "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNSTV0bERUNHV5QVIxUUswY01oa2dLVGxHSlVUUHR5VXgzRGZLRTJhbERqM0tCSVJrWjVTY2ZnWXRJZW10UUlyVW1DY1M3M0ZwcmpfNWFZUGlvNU0yMVpTeDV1YmVtQWFCODYyd3pEN2dTdHFVVE13UzZHZi10QTlTaU9rYw?oc=5",
-              "date": "Thu, 24 Dec 2026 18:56:25 GMT"
-            }
-          ],
-          "jump_to_chart": null
-        },
-        {
           "tag": "通膨溫度計",
-          "title_zh": "WTI原油維持80美元附近，地緣政治風險溢價消退",
-          "summary_zh": "隨著中東局勢擔憂舒緩，油價從高位回落，但BDI航運ETF一年期漲幅仍達69.8%，反映供應鏈成本結構變化。",
+          "title_zh": "WTI原油高位震盪、中東擔憂降溫但全年維持強勢",
+          "summary_zh": "WTI原油收在 80.93 美元，雖受伊朗衝突疑慮緩解而回檔，但全年仍面臨約 40% 的顯著漲幅壓力。",
           "detail_points": [
-            "WTI原油報80.93美元，單日小幅下跌0.44%。",
-            "CRB代理(DBC)一年期漲幅21.2%，中長線通膨傳導仍需追蹤。"
+            "WTI 原油報 80.93 美元，單日小跌 0.44%，市場持續評估地緣政治與庫存變化。",
+            "DBC商品ETF半年期維持 +3.3%、一年期 +21.2% 的通膨波段增幅。"
           ],
           "sources": [
             {
