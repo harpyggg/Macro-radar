@@ -1,51 +1,45 @@
 {
-  "updated_tw": "2026-12-25 07:55",
-  "today_date": "2026-12-25",
+  "updated_tw": "2026-12-26 06:49",
+  "today_date": "2026-12-26",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "TGA出現單日大幅抽水，且企業信用與美債殖利率維持高檔警戒",
-    "countdown_events": [
-      "12/23 21:30 TW USD | Core PCE Price Index m/m",
-      "12/23 21:30 TW USD | Final GDP q/q",
-      "12/24 11:44 TW JPY | BOJ Gov Ueda Speaks"
-    ]
+    "headline": "美國 TGA 單日大幅抽水逾 330 億美元，流動性水管面臨短期擾動壓力",
+    "countdown_events": []
   },
   "modal_items": [
     {
       "tag": "流動性",
-      "title_zh": "美財政部TGA帳戶單日大幅抽水 332億美元",
-      "summary_zh": "TGA餘額單日變動達 -33.24B 美元，推升短期美國淨流動性波動，對金融體系資金分配與短率形成干擾。",
+      "title_zh": "美國 TGA 帳戶單日大幅抽水 33.24 億美元",
+      "summary_zh": "財政部總帳戶(TGA)餘額單日變動達 -33.24B 美元，顯示財政部回籠資金，將對美元淨流動性與短期貨幣市場利率造成結構性收緊壓力。",
       "detail_points": [
-        "TGA最新餘額來到 872.5B 美元，單日變動幅度突破 ±30B 警戒門檻。",
-        "財政部現金帳戶的大幅收放將直接影響銀行準備金與市場短端流動性。"
+        "TGA 最新餘額來到 872.5B 美元，單日變動幅度顯著大於 ±30B 的警戒門檻。",
+        "流動性快速抽離可能推升短率，並對金融機構的準備金水管帶來短暫緊縮效應。"
       ],
       "sources": [],
       "jump_to_chart": 5
-    },
-    {
-      "tag": "通膨溫度計",
-      "title_zh": "WTI原油高位震盪、中東擔憂降溫但全年維持強勢",
-      "summary_zh": "WTI原油收在 80.93 美元，雖受伊朗衝突疑慮緩解而回檔，但全年仍面臨約 40% 的顯著漲幅壓力。",
-      "detail_points": [
-        "WTI 原油報 80.93 美元，單日小跌 0.44%，市場持續評估地緣政治與庫存變化。",
-        "DBC商品ETF半年期維持 +3.3%、一年期 +21.2% 的通膨波段增幅。"
-      ],
-      "sources": [
-        {
-          "title": "Oil steady as Iran fears ease; crude set for 40% annual gain - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNRGNNWTJFb0VDQUZrQTJmYjJoQ0RGMUJSbU5ZQzliQXowcnpnMlRlWVk5dXhNaVEzaUluWkw2OExTSFdsVm91Tm0zZmx5dy1Valpxb1JzLWNQWVVQNk42M3JQTW41cjdveUg1ajJNb3hTRmxqc1YxRG1sU2ZJYnFxQnJEdTVJdU53UlhDbnNmZ1hNbTJDRXY1ZnM3U3daOWkyYUFoUTNOazhycDhhX2V5ZmRna1oySTUtc09XMVlDWDE1cF9oNlVKbnBpaw?oc=5",
-          "date": "Thu, 24 Dec 2026 20:01:53 GMT"
-        },
-        {
-          "title": "Oil prices settle 3% lower after Trump rules out immediate military action against Iran - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSm03RGZUdlRybC1fcC0tMmJPMzc4eTBkN1o5NFFWMlpXUHZKdncxQXdCcDRXWldyM2NkNmJjMFVPcmVCU0hhV1B5N09FNTFlOFpZZWtDcVFVTElDRGx4WGVaajZwcFFhYld3VG92TEVWblFfM2xNMUw1VURsVVQyYTNBc2p1ZmViMHlFY0ZCbXMzajZuNl9fU0lPWlFwQzNJaVdFMzkwc2xxbEN3d0JYRGE5dw?oc=5",
-          "date": "Wed, 23 Dec 2026 20:20:57 GMT"
-        }
-      ],
-      "jump_to_chart": 7
     }
   ],
   "history": [
+    {
+      "date": "2026-12-26",
+      "updated_tw": "2026-12-26 06:49",
+      "status": "YELLOW",
+      "headline": "美國 TGA 單日大幅抽水逾 330 億美元，流動性水管面臨短期擾動壓力",
+      "countdown_events": [],
+      "items": [
+        {
+          "tag": "流動性",
+          "title_zh": "美國 TGA 帳戶單日大幅抽水 33.24 億美元",
+          "summary_zh": "財政部總帳戶(TGA)餘額單日變動達 -33.24B 美元，顯示財政部回籠資金，將對美元淨流動性與短期貨幣市場利率造成結構性收緊壓力。",
+          "detail_points": [
+            "TGA 最新餘額來到 872.5B 美元，單日變動幅度顯著大於 ±30B 的警戒門檻。",
+            "流動性快速抽離可能推升短率，並對金融機構的準備金水管帶來短暫緊縮效應。"
+          ],
+          "sources": [],
+          "jump_to_chart": 5
+        }
+      ]
+    },
     {
       "date": "2026-12-25",
       "updated_tw": "2026-12-25 07:55",
