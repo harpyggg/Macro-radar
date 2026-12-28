@@ -1,166 +1,58 @@
 {
-  "updated_tw": "2026-12-29 06:49",
+  "updated_tw": "2026-12-29 07:56",
   "today_date": "2026-12-29",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "市場面臨地緣政治與美元走強雙重夾擊，企業信用偏弱觀察中",
+    "headline": "市場黃燈警戒：費半5日跌幅觸及 -3.62%，企業信用偏弱觀察中",
     "countdown_events": [
       "12/31 03:00 TW USD | FOMC Meeting Minutes"
     ]
   },
   "modal_items": [
     {
-      "tag": "極端異動 / 黑天鵝",
-      "title_zh": "美軍針對古巴採取軍事行動，推升美元與地緣避險情緒",
-      "summary_zh": "美軍行動加劇拉丁美洲地緣緊張，帶動美元走強並對全球股市及金價形成壓力。",
+      "tag": "政策轉折",
+      "title_zh": "聯準會將公布 12 月 FOMC 會議紀錄",
+      "summary_zh": "市場緊盯聯準會最新會議紀要，尋找未來利率路徑與政策立場轉變的線索。",
       "detail_points": [
-        "美元指數走高，金價單日下跌超過 1%。",
-        "地緣政治風險升溫，引發市場對供應鏈與區域穩定的擔憂。"
+        "預計於 12/31 03:00 TW 發布會議紀錄。",
+        "將有助於釐清官員對通膨與經濟前景的最新評估。"
       ],
       "sources": [
         {
-          "title": "Oil prices settle lower, shaking off US strike on Cuba - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWmFwNFh2THdWeVR2em1ZZjhqbklYa3E0bmpEZDI1TWtVV05YVmdZbDdkai1NdU1aRENSQ19CLVN3cDh2Qy1WVFlJUGhvZDljSmlSWlpac0hjNmNqZEtwcjhhVWRieVRIVERVaGN5WlRka0Q0bHNuWEpYVExfcGh0dTJnVno5MHdHZWYxd3FfZnBLaXJ6Sjc5Y1RGdFhwNlZVaFJENERlV2gyYW1pMTJTRHVaTExDeVBzeUVVVEtR?oc=5",
-          "date": "Mon, 28 Dec 2026 20:40:17 GMT"
-        },
-        {
-          "title": "US attack on Cuba pressures world stocks, lifts dollar - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82MzlvOHBXY25VaWdIY3lHWWdYUmpBRm84aXpVLVBCTEtidHdwdFBqZFNSU19WbGhyNG5yT3ZhVVVnUWpXR3dqWmc5cXJBQXNoOFdZTkkwS0VuX09iVFo0SnMzTGd0eW9SX1RiX3laXzVvX3Zya1NIc3M1MA?oc=5",
-          "date": "Mon, 28 Dec 2026 18:35:06 GMT"
-        },
-        {
-          "title": "Dollar climbs on chip curbs, Cuba strikes - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPa3FoMk1ZNWRtR3lsVUs4eXZ5YzhrTmFfc3poR3NvaEViWlh2R3RGdE9LTjk1cVI3aGhtYzFyd1pWTmZpeTF6QlUwN2d3dW5LU1poZ1VoT0QzMmpRVWR4Mnk0T3F0OTdWMEZWVk5WRlJuQ0hzdUlxWG5tWHhKdUo5SW01Wklzd1pYTlNLcU1VVVhBZkVqd2kwVEduSmRib1JFMTVMVDd2bw?oc=5",
-          "date": "Mon, 28 Dec 2026 20:18:02 GMT"
+          "title": "《美債》緊盯Fed 12月會議紀錄 殖利率窄幅波動...",
+          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=3a4fa786-e82d-4a89-8335-5e735ef5ca12&c=MB020000",
+          "date": "MoneyDJ 國際財經"
         }
       ],
       "jump_to_chart": null
-    },
-    {
-      "tag": "政策轉折",
-      "title_zh": "日本央行12月會議紀要：討論日圓疲軟帶來的通膨影響",
-      "summary_zh": "BOJ 審視日圓貶值對國內通膨的實質傳導，暗示未來貨幣政策仍具調整彈性。",
-      "detail_points": [
-        "日銀 12 月貨幣政策會議意見摘要顯示官員高度關注匯率動向。",
-        "實質利率與匯率走勢將持續牽動外匯與債市資金流向。"
-      ],
-      "sources": [
-        {
-          "title": "Summary of Opinions at the Monetary Policy Meeting on December 17 and 18, 2026",
-          "url": "http://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261218.pdf",
-          "date": "Mon, 28 Dec 2026 08:50:00 +0900"
-        },
-        {
-          "title": "Bank of Japan debated inflationary impact of weak yen, December summary shows - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQdTM2TEZzNWpBaDE1bkJ0azZRUDNrUzJ1QkxVVGQwcVFVeU5QcDFnQU5LcmlhbFJsZlVVa2oyemQ0SG15TXA4NXlEQUNXMHBKS09rVE1ZbzJIbmQ5bFk5WHZKT0FhZEx1YW1leXZ4SThQbDk0eDJuZ2gxdUtjSmtfYV9uQ0MzWkU1T2p5VUxMaU91X0VhdzN1N1ZPVWNEQ25Xdmd0MC1IMGZZek5rdzZ1U1dYcGdDWjA?oc=5",
-          "date": "Mon, 28 Dec 2026 02:13:44 GMT"
-        }
-      ],
-      "jump_to_chart": 1
-    },
-    {
-      "tag": "通膨溫度計",
-      "title_zh": "WTI 原油受美國戰備儲油與中東局勢牽動，維持 80 美元區間震盪",
-      "summary_zh": "美戰備儲油降至歷史低位，搭配中東地緣干擾，對能源傳導通膨路徑造成實質干擾。",
-      "detail_points": [
-        "美國戰略石油儲備（SPR）降至歷史最低水準。",
-        "阿曼灣傳出油輪遭不明彈丸襲擊，中東航運與供應風險仍在。"
-      ],
-      "sources": [
-        {
-          "title": "Oil stocks in US strategic petroleum reserve fall to lowest level on record - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOMjRVeUpXa2ZEbzI3TkVpWnlYcUd1RlR3OUxKSEE3NE9oSE5FbFVhWGlUOV82aGoyekphcWYxVzFBdU9tMk1jdEU4UENucDJGdEhJTXlmeGZha1M5WWdheDY4ZHZMalA2ODRLQVE5WkREQmtPS3ZHZzdmM0Z4MnRRc0g5QUFFV0t5VXl0bTM1cGpyZ1VTUmxVQ0h1RlVual8zWDk0NmR4RVJpejFBZTBNaVVnS0R1aUtITXc?oc=5",
-          "date": "Mon, 28 Dec 2026 16:14:28 GMT"
-        },
-        {
-          "title": "Tanker struck by unknown projectile off Oman's Khasab, UKMTO says - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5",
-          "date": "Sun, 27 Dec 2026 21:39:10 GMT"
-        }
-      ],
-      "jump_to_chart": 7
     }
   ],
   "history": [
     {
       "date": "2026-12-29",
-      "updated_tw": "2026-12-29 06:49",
+      "updated_tw": "2026-12-29 07:56",
       "status": "YELLOW",
-      "headline": "市場面臨地緣政治與美元走強雙重夾擊，企業信用偏弱觀察中",
+      "headline": "市場黃燈警戒：費半5日跌幅觸及 -3.62%，企業信用偏弱觀察中",
       "countdown_events": [
         "12/31 03:00 TW USD | FOMC Meeting Minutes"
       ],
       "items": [
         {
-          "tag": "極端異動 / 黑天鵝",
-          "title_zh": "美軍針對古巴採取軍事行動，推升美元與地緣避險情緒",
-          "summary_zh": "美軍行動加劇拉丁美洲地緣緊張，帶動美元走強並對全球股市及金價形成壓力。",
+          "tag": "政策轉折",
+          "title_zh": "聯準會將公布 12 月 FOMC 會議紀錄",
+          "summary_zh": "市場緊盯聯準會最新會議紀要，尋找未來利率路徑與政策立場轉變的線索。",
           "detail_points": [
-            "美元指數走高，金價單日下跌超過 1%。",
-            "地緣政治風險升溫，引發市場對供應鏈與區域穩定的擔憂。"
+            "預計於 12/31 03:00 TW 發布會議紀錄。",
+            "將有助於釐清官員對通膨與經濟前景的最新評估。"
           ],
           "sources": [
             {
-              "title": "Oil prices settle lower, shaking off US strike on Cuba - Reuters",
-              "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWmFwNFh2THdWeVR2em1ZZjhqbklYa3E0bmpEZDI1TWtVV05YVmdZbDdkai1NdU1aRENSQ19CLVN3cDh2Qy1WVFlJUGhvZDljSmlSWlpac0hjNmNqZEtwcjhhVWRieVRIVERVaGN5WlRka0Q0bHNuWEpYVExfcGh0dTJnVno5MHdHZWYxd3FfZnBLaXJ6Sjc5Y1RGdFhwNlZVaFJENERlV2gyYW1pMTJTRHVaTExDeVBzeUVVVEtR?oc=5",
-              "date": "Mon, 28 Dec 2026 20:40:17 GMT"
-            },
-            {
-              "title": "US attack on Cuba pressures world stocks, lifts dollar - Reuters",
-              "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82MzlvOHBXY25VaWdIY3lHWWdYUmpBRm84aXpVLVBCTEtidHdwdFBqZFNSU19WbGhyNG5yT3ZhVVVnUWpXR3dqWmc5cXJBQXNoOFdZTkkwS0VuX09iVFo0SnMzTGd0eW9SX1RiX3laXzVvX3Zya1NIc3M1MA?oc=5",
-              "date": "Mon, 28 Dec 2026 18:35:06 GMT"
-            },
-            {
-              "title": "Dollar climbs on chip curbs, Cuba strikes - Reuters",
-              "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPa3FoMk1ZNWRtR3lsVUs4eXZ5YzhrTmFfc3poR3NvaEViWlh2R3RGdE9LTjk1cVI3aGhtYzFyd1pWTmZpeTF6QlUwN2d3dW5LU1poZ1VoT0QzMmpRVWR4Mnk0T3F0OTdWMEZWVk5WRlJuQ0hzdUlxWG5tWHhKdUo5SW01Wklzd1pYTlNLcU1VVVhBZkVqd2kwVEduSmRib1JFMTVMVDd2bw?oc=5",
-              "date": "Mon, 28 Dec 2026 20:18:02 GMT"
+              "title": "《美債》緊盯Fed 12月會議紀錄 殖利率窄幅波動...",
+              "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=3a4fa786-e82d-4a89-8335-5e735ef5ca12&c=MB020000",
+              "date": "MoneyDJ 國際財經"
             }
           ],
           "jump_to_chart": null
-        },
-        {
-          "tag": "政策轉折",
-          "title_zh": "日本央行12月會議紀要：討論日圓疲軟帶來的通膨影響",
-          "summary_zh": "BOJ 審視日圓貶值對國內通膨的實質傳導，暗示未來貨幣政策仍具調整彈性。",
-          "detail_points": [
-            "日銀 12 月貨幣政策會議意見摘要顯示官員高度關注匯率動向。",
-            "實質利率與匯率走勢將持續牽動外匯與債市資金流向。"
-          ],
-          "sources": [
-            {
-              "title": "Summary of Opinions at the Monetary Policy Meeting on December 17 and 18, 2026",
-              "url": "http://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261218.pdf",
-              "date": "Mon, 28 Dec 2026 08:50:00 +0900"
-            },
-            {
-              "title": "Bank of Japan debated inflationary impact of weak yen, December summary shows - Reuters",
-              "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQdTM2TEZzNWpBaDE1bkJ0azZRUDNrUzJ1QkxVVGQwcVFVeU5QcDFnQU5LcmlhbFJsZlVVa2oyemQ0SG15TXA4NXlEQUNXMHBKS09rVE1ZbzJIbmQ5bFk5WHZKT0FhZEx1YW1leXZ4SThQbDk0eDJuZ2gxdUtjSmtfYV9uQ0MzWkU1T2p5VUxMaU91X0VhdzN1N1ZPVWNEQ25Xdmd0MC1IMGZZek5rdzZ1U1dYcGdDWjA?oc=5",
-              "date": "Mon, 28 Dec 2026 02:13:44 GMT"
-            }
-          ],
-          "jump_to_chart": 1
-        },
-        {
-          "tag": "通膨溫度計",
-          "title_zh": "WTI 原油受美國戰備儲油與中東局勢牽動，維持 80 美元區間震盪",
-          "summary_zh": "美戰備儲油降至歷史低位，搭配中東地緣干擾，對能源傳導通膨路徑造成實質干擾。",
-          "detail_points": [
-            "美國戰略石油儲備（SPR）降至歷史最低水準。",
-            "阿曼灣傳出油輪遭不明彈丸襲擊，中東航運與供應風險仍在。"
-          ],
-          "sources": [
-            {
-              "title": "Oil stocks in US strategic petroleum reserve fall to lowest level on record - Reuters",
-              "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOMjRVeUpXa2ZEbzI3TkVpWnlYcUd1RlR3OUxKSEE3NE9oSE5FbFVhWGlUOV82aGoyekphcWYxVzFBdU9tMk1jdEU4UENucDJGdEhJTXlmeGZha1M5WWdheDY4ZHZMalA2ODRLQVE5WkREQmtPS3ZHZzdmM0Z4MnRRc0g5QUFFV0t5VXl0bTM1cGpyZ1VTUmxVQ0h1RlVual8zWDk0NmR4RVJpejFBZTBNaVVnS0R1aUtITXc?oc=5",
-              "date": "Mon, 28 Dec 2026 16:14:28 GMT"
-            },
-            {
-              "title": "Tanker struck by unknown projectile off Oman's Khasab, UKMTO says - Reuters",
-              "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5",
-              "date": "Sun, 27 Dec 2026 21:39:10 GMT"
-            }
-          ],
-          "jump_to_chart": 7
         }
       ]
     },
