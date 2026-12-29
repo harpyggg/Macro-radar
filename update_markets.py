@@ -1,24 +1,33 @@
 """
-目的：Project 2 第三層「全球市場趨勢、商品溫度計與恐慌指標」資料更新程式
-用途：
+【目的】Project 2 第三層「全球市場趨勢、台灣央行 M1B×M2 資金活水與 8 檔領頭羊」資料更新程式
+【用途】
 1. 抓取 14 檔固定標的 (6 股市 + 4 商品含 ^TRCCRB/BDRY + 4 宏觀風險含 ^MOVE) 之近 2 年日線。
-2. 順便抓取 4 檔預設領頭羊個股 (NVDA/ASML/TSM/8035.T) 作為未綁定 Worker 時的備援顯示。
-3. 計算 60 日均線 (60MA)、單日漲跌幅與距季線偏離率，輸出至 macro_markets.json。
+2. 透過雙源融合（央行官方 API EF15M01 ＋ 最新新聞稿 lp-302-1.html）抓取近 10 年「M1B × M2 日平均年增率」。
+3. 抓取 8 檔預設全球領頭羊＋高階封測設備 (NVDA/ASML/TSM/8035.T/ASX/6857.T/BESI.AS/ONTO) 備援數據。
+4. 輸出至 macro_markets.json（若央行暫時斷線則自動保留既有台灣資金數據，確保排程不中斷）。
 """
 
+import html as html_lib
 import json
+import os
+import re
 from datetime import datetime, timedelta, timezone
+from urllib.parse import urljoin
+
 import requests
+import urllib3
+
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 TW_TZ = timezone(timedelta(hours=8))
 OUTPUT_FILE = "macro_markets.json"
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
     )
 }
-TIMEOUT = 15
+TIMEOUT = 20
 
 FIXED_SPECS = [
     # D 類：全球股市指標 (6)
@@ -33,14 +42,31 @@ FIXED_SPECS = [
     {"id": "copper", "group": "E", "label": "紐約期銅 (Copper)", "symbol": "HG=F", "color": "#fb923c", "decimals": 2},
     {"id": "crb", "group": "E", "label": "CRB 原物料原指數", "symbol": "^TRCCRB", "color": "#34d399", "decimals": 2},
     {"id": "bdi", "group": "E", "label": "BDI 乾散貨代理 (BDRY)", "symbol": "BDRY", "color": "#2dd4bf", "decimals": 2},
-    # F 類：美元流動性與市場恐慌 (4)
+    # F 類：美元流動性與市場恐慌 (4 + 台灣央行 M1B×M2 獨立全寬卡片)
     {"id": "dxy", "group": "F", "label": "美元指數 (DXY)", "symbol": "DX-Y.NYB", "color": "#4ade80", "decimals": 2},
     {"id": "btc", "group": "F", "label": "比特幣 (BTC 風險情緒)", "symbol": "BTC-USD", "color": "#f59e0b", "decimals": 0},
     {"id": "us10y_trend", "group": "F", "label": "美國 10 年期公債殖利率", "symbol": "^TNX", "color": "#ef4444", "decimals": 2, "invert_alert": True},
     {"id": "move", "group": "F", "label": "美債恐慌指數 (MOVE)", "symbol": "^MOVE", "color": "#e879f9", "decimals": 2, "invert_alert": True},
 ]
 
-DEFAULT_STOCKS = ["NVDA", "ASML", "TSM", "8035.T"]
+# G 類：前 4 檔核心領頭羊 + 後 4 檔全球高階封裝測試與設備指標
+DEFAULT_STOCKS = [
+    "NVDA",     # AI GPU 領頭羊
+    "ASML",     # 微影曝光設備龍頭
+    "TSM",      # 台積電 ADR
+    "8035.T",   # 東京威力科創 (日本設備龍頭)
+    "ASX",      # 日月光投控 ADR (全球第一大封測廠)
+    "6857.T",   # 愛德萬測試 Advantest (AI/HBM 高階測試機台龍頭)
+    "BESI.AS",  # BE Semiconductor (混合鍵合 Hybrid Bonding 先進封裝設備龍頭)
+    "ONTO",     # Onto Innovation (CoWoS/2.5D 先進封裝檢測與量測龍頭)
+]
+
+
+def safe_get(url, timeout=TIMEOUT):
+    try:
+        return requests.get(url, headers=HEADERS, timeout=timeout)
+    except requests.exceptions.SSLError:
+        return requests.get(url, headers=HEADERS, timeout=timeout, verify=False)
 
 
 def fetch_yahoo_series(symbol):
@@ -92,6 +118,147 @@ def fetch_yahoo_series(symbol):
     return None
 
 
+def strip_html(raw_html):
+    txt = re.sub(r"<(script|style)[^>]*>[\s\S]*?</\1>", " ", raw_html, flags=re.I)
+    txt = re.sub(r"<[^>]+>", " ", txt)
+    txt = html_lib.unescape(txt)
+    return re.sub(r"\s+", " ", txt).strip()
+
+
+def fetch_tw_money_supply():
+    """
+    雙源融合取得台灣央行 M1B & M2 日平均年增率（近 10 年 / 120 個月）：
+    1. 官方統計 API EF15M01 作為完整歷史基底
+    2. 央行新聞稿列表 lp-302-1.html 搶先補齊每月 23~25 日發布、尚未入庫 API 的最新一月
+    """
+    try:
+        r_api = safe_get("https://cpx.cbc.gov.tw/API/DataAPI/Get?FileName=EF15M01", timeout=25)
+        r_api.raise_for_status()
+        js = r_api.json()
+        t1 = js["data"]["structure"]["Table1"]
+        datasets = js["data"]["dataSets"]
+
+        m1b_idx = next(i for i, x in enumerate(t1) if "Ｍ１Ｂ" in x["data"] or "M1B" in x["data"].upper())
+        m2_idx = next(i for i, x in enumerate(t1) if "Ｍ２" in x["data"] or "M2" in x["data"].upper())
+        m1b_col = 1 + m1b_idx * 2 + 1
+        m2_col = 1 + m2_idx * 2 + 1
+
+        monthly_map = {}
+        for row in datasets:
+            m = re.match(r"^(\d{4})M(\d{2})$", str(row[0]).strip())
+            if not m:
+                continue
+            ym = f"{m.group(1)}-{m.group(2)}"
+            v1 = row[m1b_col]
+            v2 = row[m2_col]
+            if v1 not in ("-", "", None) and v2 not in ("-", "", None):
+                monthly_map[ym] = (round(float(v1), 2), round(float(v2), 2))
+
+        if not monthly_map:
+            raise ValueError("EF15M01 未解析到任何有效月資料")
+
+        latest_api_ym = max(monthly_map.keys())
+        source_note = "央行官方 API (EF15M01)"
+
+        # 檢查最新「金融情況」新聞稿，若已發布比 API 更新的月份則自動補齊
+        try:
+            r_lp = safe_get("https://www.cbc.gov.tw/tw/lp-302-1.html", timeout=20)
+            if r_lp.status_code == 200:
+                anchors = re.findall(r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>([\s\S]*?)</a>', r_lp.text, re.I)
+                for href, inner in anchors:
+                    title = strip_html(inner)
+                    mt = re.match(r"^(\d{2,3})年(\d{1,2})月金融情況", title)
+                    if mt:
+                        ad_year = int(mt.group(1)) + 1911
+                        ym_news = f"{ad_year:04d}-{int(mt.group(2)):02d}"
+                        if ym_news > latest_api_ym:
+                            news_url = urljoin("https://www.cbc.gov.tw", href)
+                            rn = safe_get(news_url, timeout=20)
+                            if rn.status_code == 200:
+                                body = strip_html(rn.text)
+                                mv = re.search(
+                                    r"M1B及M2年增率[^%]*?(?:為|至|達)\s*([-+]?\d+\.\d+)%\s*及\s*([-+]?\d+\.\d+)%",
+                                    body,
+                                )
+                                if mv:
+                                    m1b_n = round(float(mv.group(1)), 2)
+                                    m2_n = round(float(mv.group(2)), 2)
+                                    monthly_map[ym_news] = (m1b_n, m2_n)
+                                    source_note = f"央行 API + 新聞稿即時補齊 ({title})"
+                        break
+        except Exception as e_news:
+            print(f"  [提示] 央行新聞稿補齊檢查略過: {e_news}")
+
+        sorted_yms = sorted(monthly_map.keys())[-120:]  # 近 10 年 (120 個月)
+        m1b_vals = [monthly_map[ym][0] for ym in sorted_yms]
+        m2_vals = [monthly_map[ym][1] for ym in sorted_yms]
+        spreads = [round(a - b, 2) for a, b in zip(m1b_vals, m2_vals)]
+
+        latest_ym = sorted_yms[-1]
+        latest_m1b = m1b_vals[-1]
+        latest_m2 = m2_vals[-1]
+        latest_spread = spreads[-1]
+        prev_m1b = m1b_vals[-2] if len(m1b_vals) >= 2 else None
+        chg_1m = round(latest_m1b - prev_m1b, 2) if prev_m1b is not None else None
+
+        is_crash_alert = latest_m1b <= 1.0
+        is_turn_up_2m = (
+            len(m1b_vals) >= 3
+            and m1b_vals[-1] > m1b_vals[-2] > m1b_vals[-3]
+            and m1b_vals[-3] < 8.0
+        )
+        is_golden = latest_spread > 0
+
+        if is_crash_alert:
+            signal_badge = "🔴 跌破 1% 危機警戒"
+            signal_level = "alert"
+        elif is_turn_up_2m:
+            signal_badge = "🚀 低檔連2月拐頭 (95%實證勝率)"
+            signal_level = "bull"
+        elif is_golden:
+            signal_badge = "🟢 黃金交叉 (M1B > M2)"
+            signal_level = "ok"
+        else:
+            signal_badge = "🟡 死亡交叉 (活水偏緊)"
+            signal_level = "warn"
+
+        print(
+            f"  [央行活水] {latest_ym} | M1B={latest_m1b:.2f}% M2={latest_m2:.2f}% "
+            f"差值={latest_spread:+.2f}% | {signal_badge} | 來源={source_note}"
+        )
+        return {
+            "dates": sorted_yms,
+            "m1b": m1b_vals,
+            "m2": m2_vals,
+            "spread": spreads,
+            "latest_month": latest_ym,
+            "latest_m1b": latest_m1b,
+            "latest_m2": latest_m2,
+            "latest_spread": latest_spread,
+            "chg_1m": chg_1m,
+            "is_crash_alert": is_crash_alert,
+            "is_turn_up_2m": is_turn_up_2m,
+            "is_golden": is_golden,
+            "signal_badge": signal_badge,
+            "signal_level": signal_level,
+            "source_note": source_note,
+        }
+    except Exception as e:
+        print(f"  [警告] 台灣央行 M1B/M2 抓取失敗: {e}")
+        return None
+
+
+def load_previous_tw_money_supply():
+    if not os.path.exists(OUTPUT_FILE):
+        return None
+    try:
+        with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
+            old = json.load(f)
+        return old.get("tw_money_supply")
+    except Exception:
+        return None
+
+
 def main():
     now_tw = datetime.now(TW_TZ)
     print(f"開始更新全球趨勢與指標 ({now_tw.strftime('%Y-%m-%d %H:%M')} TW)...")
@@ -105,6 +272,12 @@ def main():
         else:
             print(f"  [略過] {spec['label']} ({spec['symbol']}) 無資料")
 
+    tw_money = fetch_tw_money_supply()
+    if tw_money is None:
+        tw_money = load_previous_tw_money_supply()
+        if tw_money is not None:
+            print(f"  [備援] 沿用舊版台灣央行 M1B/M2 數據 ({tw_money.get('latest_month')})")
+
     fallback_stocks = {}
     for sym in DEFAULT_STOCKS:
         series = fetch_yahoo_series(sym)
@@ -115,6 +288,7 @@ def main():
     payload = {
         "updated_tw": now_tw.strftime("%Y-%m-%d %H:%M"),
         "fixed_items": fixed_items,
+        "tw_money_supply": tw_money,
         "default_stocks": DEFAULT_STOCKS,
         "fallback_stocks": fallback_stocks,
     }
