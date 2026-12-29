@@ -1,5 +1,5 @@
 <!-- ===========================================================================
-  【目的】Project 2 Macro-radar 完全體（1+7 主副圖 + 純總經情報雷達 + 第三層 18 張兩兩並排趨勢圖）
+  【目的】Project 2 Macro-radar 升級版（1+7 主副圖 + 純總經情報 + F類台灣M1B×M2近10年剪刀差 + G類8格自選領頭羊）
   【用途】直接覆蓋部署於 harpyggg.github.io/Macro-radar/index.html
 =========================================================================== -->
 <!DOCTYPE html>
@@ -191,7 +191,7 @@
     .pipe-val { font-size: 17.5px; font-weight: 800; }
     .pipe-plot { width: 100%; height: 195px; }
 
-    /* ========== 第三層：兩兩並排 18 張全球趨勢與自選股 ========== */
+    /* ========== 第三層：兩兩並排趨勢圖 + 全寬 M1B×M2 卡片 ========== */
     .market-grid-2col {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -204,7 +204,21 @@
       padding: 10px 14px 6px;
       min-width: 0;
     }
+    .mkt-card-full {
+      grid-column: 1 / -1;
+      border-color: rgba(232, 121, 249, 0.45);
+    }
     .mkt-plot { width: 100%; height: 215px; }
+    .mkt-plot-tall { width: 100%; height: 265px; }
+
+    .tw-m1b-badges { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .m1b-sig-pill {
+      font-size: 15.5px; font-weight: 800; padding: 2px 10px; border-radius: 6px; white-space: nowrap;
+    }
+    .m1b-sig-pill.lvl-alert { color: #0f172a; background: #fca5a5; border: 1px solid #ef4444; }
+    .m1b-sig-pill.lvl-bull  { color: #0f172a; background: #6ee7b7; border: 1px solid #10b981; }
+    .m1b-sig-pill.lvl-ok    { color: #4ade80; background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.4); }
+    .m1b-sig-pill.lvl-warn  { color: #fde047; background: rgba(250, 204, 21, 0.14); border: 1px solid rgba(250, 204, 21, 0.45); }
 
     .worker-ctrl-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .worker-status-text { font-size: 15px; font-weight: 600; color: #cbd5e1; }
@@ -330,7 +344,7 @@
       <ul>
         <li><strong>前 10 秒看底色與距離</strong>：主圖有無 <span class="tag-y1">Y1 淡黃陰影</span>？黃線（費半）領先紫線（台股），兩者拉開 10 日剪刀差就是補漲或補跌空間。</li>
         <li><strong>中 10 秒看主圖六大訊號</strong>：空方看 <span class="tag-h2">H2 紅虛線</span> / <span class="tag-a3">A3 橘虛線</span> / <span class="tag-s3">▼ S3 費半領跌</span> ➔ 買月選 Put；多方看 <span class="tag-c3">▲ C3</span> / <span class="tag-b1">◆ B1</span> ➔ 買月選 Call。</li>
-        <li><strong>後 10 秒掃描 7 條水管（由上往下看）</strong>：單一條刺穿紅虛線多為雜訊；<strong>兩條以上同時刺穿紅線</strong>，代表 2008 級資金鏈真實斷裂。</li>
+        <li><strong>後 10 秒掃描 7 條水管與 F 類台灣活水</strong>：兩條以上水管刺穿紅線為短期資金鏈緊繃；F 類台灣央行 <strong>M1B ≦ 1%</strong> 則為金融危機大崩盤防線（若低檔連 2 月拐頭向上，歷史 12M 勝率達 95%）。</li>
       </ul>
       <h3>二、 主圖六大訊號邏輯（只做月選，搶在 IV 起漲前布局）</h3>
       <ul>
@@ -464,7 +478,7 @@
         <div id="chart-oil" class="pipe-plot"></div>
       </div>
 
-      <!-- 第三層：18 張兩兩並排趨勢圖 (全數疊加 60 日季線) -->
+      <!-- 第三層：全球趨勢、台灣央行資金活水與 8 格自選領頭羊 -->
       <div class="group-divider grp-d">
         <span>【D 類｜全球股市指標（6 檔）】跨市場多空與先行趨勢（兩兩並排 ＋ 橘虛線為 60 日季線）</span>
         <span id="marketsUpdatedText" class="worker-status-text"></span>
@@ -474,11 +488,11 @@
       <div class="group-divider grp-e">【E 類｜商品與通膨溫度計（4 檔）】黃金 / 銅 / CRB 原指數 / BDI 代理（＋ 60 日季線）</div>
       <div id="grid-commodities" class="market-grid-2col"></div>
 
-      <div class="group-divider grp-f">【F 類｜美元流動性與市場恐慌（4 檔）】DXY / BTC / 10Y 美債殖利率 / MOVE 債市恐慌（＋ 60 日季線）</div>
+      <div class="group-divider grp-f">【F 類｜美元流動性、恐慌與台灣資金活水（5 檔）】DXY / BTC / 10Y 美債 / MOVE（近2年）＋ 台灣央行 M1B×M2 剪刀差（近10年）</div>
       <div id="grid-macro-risk" class="market-grid-2col"></div>
 
       <div class="group-divider grp-g">
-        <span>【G 類｜自選全球領頭羊（4 格自由輸入代碼）】支援美/台(.TW)/日(.T)/韓(.KS) 任意 Yahoo 代碼（＋ 60 日季線）</span>
+        <span>【G 類｜自選全球領頭羊（8 格自由輸入代碼）】支援美/台(.TW)/日(.T)/韓(.KS)/歐(.AS) 任意 Yahoo 代碼（＋ 60 日季線）</span>
         <div class="worker-ctrl-wrap">
           <span id="workerStatusText" class="worker-status-text"></span>
           <button type="button" id="configWorkerBtn" class="worker-cfg-btn">⚙️ 設定 Cloudflare Worker</button>
@@ -488,7 +502,7 @@
     </section>
 
     <div class="footer-note">
-      Project 2 宏觀總經雷達（1+7 核心水管 × 純總經情報守門員 × 18 檔全球趨勢與領頭羊）｜ 由 Google Apps Script 清晨準時驅動
+      Project 2 宏觀總經雷達（1+7 核心水管 × 純總經情報守門員 × 全球趨勢與台灣 M1B 活水 × 8 格自選領頭羊）｜ 由 GitHub Actions 每日自動更新
     </div>
   </div>
 
@@ -496,11 +510,14 @@
     const PLOT_CFG = { responsive: true, displayModeBar: false };
     let SHARED_X_RANGE = null;
 
-    // 若想跨裝置免重設，可將部署好的 Cloudflare Worker 網址直接貼在這雙引號內
     const DEFAULT_WORKER_URL = "https://yahoo-proxy.delicateshion.workers.dev";
     const WORKER_STORAGE_KEY = "macro_radar_worker_url_v1";
     const TICKERS_STORAGE_KEY = "macro_radar_custom_tickers_v1";
-    const DEFAULT_CUSTOM_TICKERS = ["NVDA", "ASML", "TSM", "8035.T"];
+    const CUSTOM_SLOT_COUNT = 8;
+    const DEFAULT_CUSTOM_TICKERS = [
+      "NVDA", "ASML", "TSM", "8035.T",
+      "ASX", "6857.T", "BESI.AS", "ONTO"
+    ];
     let MARKETS_DATA = null;
 
     const drawerOverlay = document.getElementById("drawerOverlay");
@@ -643,7 +660,7 @@
       const useSharedRange = extra.useSharedRange !== false;
       return {
         paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "#0f172a", font: { color: "#cbd5e1", size: 13 },
-        xaxis: { gridcolor: "#1e293b", showgrid: true, zeroline: false, range: useSharedRange ? SHARED_X_RANGE : undefined, showspikes: true, spikemode: "across", spikethickness: 1.4, spikecolor: "#94a3b8", spikedash: "dot" },
+        xaxis: { gridcolor: "#1e293b", showgrid: true, zeroline: false, range: useSharedRange ? SHARED_X_RANGE : undefined, showspikes: true, spikemode: "across", spikethickness: 1.4, spikecolor: "#94a3b8", spikedash: "dot", ...(extra.xaxis || {}) },
         yaxis: { gridcolor: "#1e293b", showgrid: true, zeroline: false, automargin: false, ...(extra.yaxis || {}) },
         hovermode: "x", margin: { l: 68, r: 22, t: extra.t ?? 10, b: extra.b ?? 28 },
         shapes: extra.shapes || [], annotations: extra.annotations || [], legend: extra.legend
@@ -879,14 +896,14 @@
       renderSubChart("chart-oil", dates, s.wti_oil, "#fb923c", null, false, (idx) => `<div class="tt-date">📅 ${dates[idx]}</div><div>WTI 原油：$${fmtNum(s.wti_oil[idx], 2)}</div>`);
     }
 
-    // ========== 第三層：18 張兩兩並排趨勢圖 + 60日季線 + Cloudflare Worker 自由查詢 ==========
+    // ========== 第三層：全球趨勢、台灣央行 M1B×M2 剪刀差 + 8 格 Cloudflare Worker 自由查詢 ==========
     function getWorkerUrl() {
       return (localStorage.getItem(WORKER_STORAGE_KEY) || DEFAULT_WORKER_URL || "").trim().replace(/\/+$/, "");
     }
     function updateWorkerStatusLabel() {
       const url = getWorkerUrl();
       const el = document.getElementById("workerStatusText");
-      el.textContent = url ? "✅ 已綁定 Worker（可查全球任何 Yahoo 代碼）" : "⚠️ 尚未設定 Worker（目前先顯示預設 4 檔靜態資料）";
+      el.textContent = url ? "✅ 已綁定 Worker（可查全球任何 Yahoo 代碼）" : "⚠️ 尚未設定 Worker（目前顯示預設 8 檔靜態資料）";
       el.style.color = url ? "#6ee7b7" : "#fde047";
     }
     function computeStatsFromSeries(dates, closes) {
@@ -946,10 +963,95 @@
       });
     }
 
+    function renderTaiwanMoneySupplyCard(twm) {
+      const wrap = document.getElementById("grid-macro-risk");
+      if (!wrap || !twm || !Array.isArray(twm.dates) || !twm.dates.length) return;
+
+      const lvl = ["alert", "bull", "ok", "warn"].includes(twm.signal_level) ? twm.signal_level : "warn";
+      const valColor = twm.is_crash_alert ? "#f87171" : (twm.is_golden || twm.is_turn_up_2m ? "#4ade80" : "#fde047");
+      const cardHtml = `
+        <div class="mkt-card mkt-card-full" id="mkt-card-tw-m1b">
+          <div class="pipe-header">
+            <div class="pipe-title-wrap">
+              <span class="pipe-title">台灣央行 M1B × M2 日平均年增率剪刀差 <span style="color:#94a3b8;font-size:14.5px;">(近10年｜紅虛線 ≦ 1.0% 大崩盤警戒｜${escapeHtml(twm.source_note || "央行EF15M01")})</span></span>
+            </div>
+            <div class="tw-m1b-badges">
+              <span class="m1b-sig-pill lvl-${lvl}">${escapeHtml(twm.signal_badge || "")}</span>
+              <span class="pipe-val" style="color:${valColor};">
+                ${escapeHtml(twm.latest_month)}：M1B ${fmtNum(twm.latest_m1b, 2)}% ｜ M2 ${fmtNum(twm.latest_m2, 2)}% ｜ 剪刀差 ${fmtSign(twm.latest_spread, 2)}%
+              </span>
+            </div>
+          </div>
+          <div id="mkt-chart-tw-m1b" class="mkt-plot-tall"></div>
+        </div>
+      `;
+      wrap.insertAdjacentHTML("beforeend", cardHtml);
+
+      const dates = twm.dates;
+      const m1b = twm.m1b;
+      const m2 = twm.m2;
+      const spread = twm.spread;
+      const upperGreen = m1b.map((v, i) => Math.max(v, m2[i]));
+      const lowerRed = m1b.map((v, i) => Math.min(v, m2[i]));
+
+      const traces = [
+        // 綠色黃金交叉填色層 (M1B > M2)
+        { x: dates, y: m2, type: "scatter", mode: "lines", line: { width: 0 }, showlegend: false, hoverinfo: "none" },
+        { x: dates, y: upperGreen, type: "scatter", mode: "lines", line: { width: 0 }, fill: "tonexty", fillcolor: "rgba(34, 197, 94, 0.18)", name: "M1B > M2 (黃金活水區)", hoverinfo: "none" },
+        // 紅色死亡交叉填色層 (M1B < M2)
+        { x: dates, y: m2, type: "scatter", mode: "lines", line: { width: 0 }, showlegend: false, hoverinfo: "none" },
+        { x: dates, y: lowerRed, type: "scatter", mode: "lines", line: { width: 0 }, fill: "tonexty", fillcolor: "rgba(239, 68, 68, 0.22)", name: "M1B < M2 (死叉偏緊區)", hoverinfo: "none" },
+        // 主體兩條線
+        { x: dates, y: m2, name: "M2 日平均年增率 (%)", type: "scatter", mode: "lines", hoverinfo: "none", line: { color: "#fbbf24", width: 1.8, dash: "dash" } },
+        { x: dates, y: m1b, name: "M1B 日平均年增率 (%)", type: "scatter", mode: "lines+markers", hoverinfo: "none", line: { color: "#38bdf8", width: 2.4 }, marker: { size: 4, color: "#38bdf8" } }
+      ];
+
+      const shapes = [
+        { type: "line", xref: "paper", yref: "y", x0: 0, x1: 1, y0: 1.0, y1: 1.0, line: { color: "#ef4444", width: 1.6, dash: "dash" } },
+        { type: "line", xref: "paper", yref: "y", x0: 0, x1: 1, y0: 0.0, y1: 0.0, line: { color: "#94a3b8", width: 1.0, dash: "dot" } }
+      ];
+      const annotations = [
+        { x: 0.01, y: 1.0, xref: "paper", yref: "y", xanchor: "left", yanchor: "bottom", text: "1.0% 大崩盤警戒紅線 (1997/2000/2008 皆跌破此線)", showarrow: false, font: { color: "#fca5a5", size: 12.5 }, bgcolor: "rgba(127, 29, 29, 0.65)", borderpad: 2 }
+      ];
+
+      Plotly.newPlot("mkt-chart-tw-m1b", traces, makeLayout({
+        useSharedRange: false,
+        t: 32,
+        b: 28,
+        legend: { orientation: "h", x: 0.0, y: 1.15, font: { size: 14, color: "#f8fafc" } },
+        yaxis: { ticksuffix: "%" },
+        shapes,
+        annotations
+      }), PLOT_CFG).then(() => {
+        attachLeftTooltip("mkt-chart-tw-m1b", (idx) => {
+          const dt = dates[idx], v1 = m1b[idx], v2 = m2[idx], sp = spread[idx];
+          const prev1 = idx > 0 ? m1b[idx - 1] : null;
+          const momStr = prev1 !== null ? ` (${fmtSign(v1 - prev1, 2)}%)` : "";
+          const warnStr = v1 <= 1.0 ? " 🔴≦1%危機區" : "";
+          const crossStr = sp >= 0 ? "🟢黃金交叉" : "🟡死亡交叉";
+          return `
+            <div class="tt-date">📅 ${dt}（台灣央行日平均）</div>
+            <div class="tt-row"><span class="tt-dot" style="background:#38bdf8"></span>M1B 年增率：${fmtNum(v1, 2)}%${momStr}${warnStr}</div>
+            <div class="tt-row"><span class="tt-dot" style="background:#fbbf24"></span>M2 年增率：${fmtNum(v2, 2)}%</div>
+            <div>剪刀差 (M1B-M2)：${fmtSign(sp, 2)}%（${crossStr}）</div>
+          `;
+        });
+      });
+    }
+
     function getSavedCustomTickers() {
       try {
         const arr = JSON.parse(localStorage.getItem(TICKERS_STORAGE_KEY) || "null");
-        if (Array.isArray(arr) && arr.length === 4) return arr;
+        if (Array.isArray(arr) && arr.length > 0) {
+          if (arr.length >= CUSTOM_SLOT_COUNT) return arr.slice(0, CUSTOM_SLOT_COUNT);
+          // 舊版 4 格平滑升級：保留使用者原本的前 4 格，自動補齊第 5~8 格預設代碼
+          const upgraded = [...arr];
+          for (let i = arr.length; i < CUSTOM_SLOT_COUNT; i++) {
+            upgraded.push(DEFAULT_CUSTOM_TICKERS[i]);
+          }
+          localStorage.setItem(TICKERS_STORAGE_KEY, JSON.stringify(upgraded));
+          return upgraded;
+        }
       } catch (e) {}
       return [...DEFAULT_CUSTOM_TICKERS];
     }
@@ -989,7 +1091,6 @@
         }
       }
 
-      // 備援：若尚未設定 Worker，嘗試從 macro_markets.json 讀取預設個股資料
       const fb = MARKETS_DATA && MARKETS_DATA.fallback_stocks && MARKETS_DATA.fallback_stocks[sym];
       if (fb) {
         const item = { ...fb, color: "#34d399", decimals: 2 };
@@ -1056,6 +1157,7 @@
         renderFixedMarketGroup("grid-equities", all.filter(x => x.group === "D"));
         renderFixedMarketGroup("grid-commodities", all.filter(x => x.group === "E"));
         renderFixedMarketGroup("grid-macro-risk", all.filter(x => x.group === "F"));
+        renderTaiwanMoneySupplyCard(MARKETS_DATA.tw_money_supply);
       } catch (err) {
         document.getElementById("grid-equities").innerHTML = `<div class="mkt-card"><div class="pipe-title">等待排程產生 macro_markets.json...</div></div>`;
       }
