@@ -1,5 +1,5 @@
 <!-- ===========================================================================
-  【目的】Project 2 Macro-radar 升級版（1+7 主副圖 + 純總經情報 + F類台灣M1B×M2近10年剪刀差 + G類8格自選領頭羊）
+  【目的】Project 2 Macro-radar 升級版（F類台灣M1B×M2含3%預警/1%深價外Put獵殺窗/R5抄底徽章 + G類8格）
   【用途】直接覆蓋部署於 harpyggg.github.io/Macro-radar/index.html
 =========================================================================== -->
 <!DOCTYPE html>
@@ -216,6 +216,7 @@
       font-size: 15.5px; font-weight: 800; padding: 2px 10px; border-radius: 6px; white-space: nowrap;
     }
     .m1b-sig-pill.lvl-alert { color: #0f172a; background: #fca5a5; border: 1px solid #ef4444; }
+    .m1b-sig-pill.lvl-warn3 { color: #0f172a; background: #fdba74; border: 1px solid #f97316; }
     .m1b-sig-pill.lvl-bull  { color: #0f172a; background: #6ee7b7; border: 1px solid #10b981; }
     .m1b-sig-pill.lvl-ok    { color: #4ade80; background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.4); }
     .m1b-sig-pill.lvl-warn  { color: #fde047; background: rgba(250, 204, 21, 0.14); border: 1px solid rgba(250, 204, 21, 0.45); }
@@ -344,7 +345,7 @@
       <ul>
         <li><strong>前 10 秒看底色與距離</strong>：主圖有無 <span class="tag-y1">Y1 淡黃陰影</span>？黃線（費半）領先紫線（台股），兩者拉開 10 日剪刀差就是補漲或補跌空間。</li>
         <li><strong>中 10 秒看主圖六大訊號</strong>：空方看 <span class="tag-h2">H2 紅虛線</span> / <span class="tag-a3">A3 橘虛線</span> / <span class="tag-s3">▼ S3 費半領跌</span> ➔ 買月選 Put；多方看 <span class="tag-c3">▲ C3</span> / <span class="tag-b1">◆ B1</span> ➔ 買月選 Call。</li>
-        <li><strong>後 10 秒掃描 7 條水管與 F 類台灣活水</strong>：兩條以上水管刺穿紅線為短期資金鏈緊繃；F 類台灣央行 <strong>M1B ≦ 1%</strong> 則為金融危機大崩盤防線（若低檔連 2 月拐頭向上，歷史 12M 勝率達 95%）。</li>
+        <li><strong>後 10 秒掃描 7 條水管與 F 類台灣活水</strong>：兩條以上水管刺穿紅線為短期資金鏈緊繃；F 類台灣央行 <strong>M1B ≦ 3%</strong> 為預警、<strong>≦ 1%</strong> 則為十年一遇極度深度價外 Buy Put（5點以下）非對稱獵殺窗！反之若出現 <strong>R5（死叉連2月拐頭＋收斂）</strong> 或 <strong>R1（低檔連2月拐頭）</strong>，實證 12M 勝率達 94%～100%。</li>
       </ul>
       <h3>二、 主圖六大訊號邏輯（只做月選，搶在 IV 起漲前布局）</h3>
       <ul>
@@ -360,7 +361,7 @@
         <ul>
           <li><strong>時間定位</strong>：只買月選（DTE 25～35 天），當月若剩 ≤ 15 天一律切換次月。</li>
           <li><strong>流動性濾網</strong>：鎖定 1,000 點／500 點整數關卡、當日成交量 ≥ 50 口。</li>
-          <li><strong>Buy Put</strong>：價外 -12%～-19%、Delta -0.035～-0.10、IV &lt; 43%。</li>
+          <li><strong>Buy Put</strong>：價外 -12%～-19%、Delta -0.035～-0.10、IV &lt; 43%（若遇 M1B ≦ 1% 危機級則可切深度價外 5 點以下非對稱獵殺）。</li>
           <li><strong>Buy Call</strong>：價外 +8%～+15%、Delta 0.02～0.10、不限制 IV 上限。</li>
         </ul>
       </div>
@@ -967,13 +968,16 @@
       const wrap = document.getElementById("grid-macro-risk");
       if (!wrap || !twm || !Array.isArray(twm.dates) || !twm.dates.length) return;
 
-      const lvl = ["alert", "bull", "ok", "warn"].includes(twm.signal_level) ? twm.signal_level : "warn";
-      const valColor = twm.is_crash_alert ? "#f87171" : (twm.is_golden || twm.is_turn_up_2m ? "#4ade80" : "#fde047");
+      const lvl = ["alert", "warn3", "bull", "ok", "warn"].includes(twm.signal_level) ? twm.signal_level : "warn";
+      const valColor = twm.is_crash_alert
+        ? "#f87171"
+        : (twm.is_turn_up_2m || twm.is_golden ? "#4ade80" : (twm.is_warn_3pct ? "#fb923c" : "#fde047"));
+
       const cardHtml = `
         <div class="mkt-card mkt-card-full" id="mkt-card-tw-m1b">
           <div class="pipe-header">
             <div class="pipe-title-wrap">
-              <span class="pipe-title">台灣央行 M1B × M2 日平均年增率剪刀差 <span style="color:#94a3b8;font-size:14.5px;">(近10年｜紅虛線 ≦ 1.0% 大崩盤警戒｜${escapeHtml(twm.source_note || "央行EF15M01")})</span></span>
+              <span class="pipe-title">台灣央行 M1B × M2 日平均年增率剪刀差 <span style="color:#94a3b8;font-size:14.5px;">(近10年｜橘線 ≦ 3% 預警｜紅線 ≦ 1% 深價外Put獵殺｜${escapeHtml(twm.source_note || "央行EF15M01")})</span></span>
             </div>
             <div class="tw-m1b-badges">
               <span class="m1b-sig-pill lvl-${lvl}">${escapeHtml(twm.signal_badge || "")}</span>
@@ -995,23 +999,22 @@
       const lowerRed = m1b.map((v, i) => Math.min(v, m2[i]));
 
       const traces = [
-        // 綠色黃金交叉填色層 (M1B > M2)
         { x: dates, y: m2, type: "scatter", mode: "lines", line: { width: 0 }, showlegend: false, hoverinfo: "none" },
         { x: dates, y: upperGreen, type: "scatter", mode: "lines", line: { width: 0 }, fill: "tonexty", fillcolor: "rgba(34, 197, 94, 0.18)", name: "M1B > M2 (黃金活水區)", hoverinfo: "none" },
-        // 紅色死亡交叉填色層 (M1B < M2)
         { x: dates, y: m2, type: "scatter", mode: "lines", line: { width: 0 }, showlegend: false, hoverinfo: "none" },
         { x: dates, y: lowerRed, type: "scatter", mode: "lines", line: { width: 0 }, fill: "tonexty", fillcolor: "rgba(239, 68, 68, 0.22)", name: "M1B < M2 (死叉偏緊區)", hoverinfo: "none" },
-        // 主體兩條線
         { x: dates, y: m2, name: "M2 日平均年增率 (%)", type: "scatter", mode: "lines", hoverinfo: "none", line: { color: "#fbbf24", width: 1.8, dash: "dash" } },
         { x: dates, y: m1b, name: "M1B 日平均年增率 (%)", type: "scatter", mode: "lines+markers", hoverinfo: "none", line: { color: "#38bdf8", width: 2.4 }, marker: { size: 4, color: "#38bdf8" } }
       ];
 
       const shapes = [
-        { type: "line", xref: "paper", yref: "y", x0: 0, x1: 1, y0: 1.0, y1: 1.0, line: { color: "#ef4444", width: 1.6, dash: "dash" } },
+        { type: "line", xref: "paper", yref: "y", x0: 0, x1: 1, y0: 3.0, y1: 3.0, line: { color: "#fb923c", width: 1.3, dash: "dashdot" } },
+        { type: "line", xref: "paper", yref: "y", x0: 0, x1: 1, y0: 1.0, y1: 1.0, line: { color: "#ef4444", width: 1.7, dash: "dash" } },
         { type: "line", xref: "paper", yref: "y", x0: 0, x1: 1, y0: 0.0, y1: 0.0, line: { color: "#94a3b8", width: 1.0, dash: "dot" } }
       ];
       const annotations = [
-        { x: 0.01, y: 1.0, xref: "paper", yref: "y", xanchor: "left", yanchor: "bottom", text: "1.0% 大崩盤警戒紅線 (1997/2000/2008 皆跌破此線)", showarrow: false, font: { color: "#fca5a5", size: 12.5 }, bgcolor: "rgba(127, 29, 29, 0.65)", borderpad: 2 }
+        { x: 0.01, y: 3.0, xref: "paper", yref: "y", xanchor: "left", yanchor: "bottom", text: "3.0% 黃線預警（流動性轉緊）", showarrow: false, font: { color: "#fdba74", size: 12 }, bgcolor: "rgba(154, 52, 18, 0.55)", borderpad: 2 },
+        { x: 0.01, y: 1.0, xref: "paper", yref: "y", xanchor: "left", yanchor: "bottom", text: "1.0% 危機紅線（月選深價外 Buy Put 獵殺窗）", showarrow: false, font: { color: "#fca5a5", size: 12 }, bgcolor: "rgba(127, 29, 29, 0.65)", borderpad: 2 }
       ];
 
       Plotly.newPlot("mkt-chart-tw-m1b", traces, makeLayout({
@@ -1027,7 +1030,7 @@
           const dt = dates[idx], v1 = m1b[idx], v2 = m2[idx], sp = spread[idx];
           const prev1 = idx > 0 ? m1b[idx - 1] : null;
           const momStr = prev1 !== null ? ` (${fmtSign(v1 - prev1, 2)}%)` : "";
-          const warnStr = v1 <= 1.0 ? " 🔴≦1%危機區" : "";
+          const warnStr = v1 <= 1.0 ? " 🔴≦1%深價外Put窗" : (v1 <= 3.0 ? " 🟠≦3%預警區" : "");
           const crossStr = sp >= 0 ? "🟢黃金交叉" : "🟡死亡交叉";
           return `
             <div class="tt-date">📅 ${dt}（台灣央行日平均）</div>
@@ -1044,7 +1047,6 @@
         const arr = JSON.parse(localStorage.getItem(TICKERS_STORAGE_KEY) || "null");
         if (Array.isArray(arr) && arr.length > 0) {
           if (arr.length >= CUSTOM_SLOT_COUNT) return arr.slice(0, CUSTOM_SLOT_COUNT);
-          // 舊版 4 格平滑升級：保留使用者原本的前 4 格，自動補齊第 5~8 格預設代碼
           const upgraded = [...arr];
           for (let i = arr.length; i < CUSTOM_SLOT_COUNT; i++) {
             upgraded.push(DEFAULT_CUSTOM_TICKERS[i]);
