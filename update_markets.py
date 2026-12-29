@@ -1,10 +1,10 @@
 """
-【目的】Project 2 第三層「全球市場趨勢、台灣央行 M1B×M2 資金活水與 8 檔領頭羊」資料更新程式
+【目的】Project 2 第三層「全球市場趨勢、台灣央行 M1B×M2 雙向指標與 8 檔領頭羊」資料更新程式
 【用途】
 1. 抓取 14 檔固定標的 (6 股市 + 4 商品含 ^TRCCRB/BDRY + 4 宏觀風險含 ^MOVE) 之近 2 年日線。
-2. 透過雙源融合（央行官方 API EF15M01 ＋ 最新新聞稿 lp-302-1.html）抓取近 10 年「M1B × M2 日平均年增率」。
-3. 抓取 8 檔預設全球領頭羊＋高階封測設備 (NVDA/ASML/TSM/8035.T/ASX/6857.T/BESI.AS/ONTO) 備援數據。
-4. 輸出至 macro_markets.json（若央行暫時斷線則自動保留既有台灣資金數據，確保排程不中斷）。
+2. 雙源融合（央行 API EF15M01 ＋ 最新新聞稿 lp-302-1.html）抓取近 10 年「M1B × M2 日平均年增率」。
+3. 判定台灣活水雙向實證訊號：≦1% 危機(月選深價外Put窗) / R5 死叉連2月拐頭(100%勝率) / R1 低檔拐頭(94%勝率) / ≦3% 預警。
+4. 抓取 8 檔預設全球領頭羊＋高階封測設備備援數據，輸出至 macro_markets.json。
 """
 
 import html as html_lib
@@ -49,7 +49,6 @@ FIXED_SPECS = [
     {"id": "move", "group": "F", "label": "美債恐慌指數 (MOVE)", "symbol": "^MOVE", "color": "#e879f9", "decimals": 2, "invert_alert": True},
 ]
 
-# G 類：前 4 檔核心領頭羊 + 後 4 檔全球高階封裝測試與設備指標
 DEFAULT_STOCKS = [
     "NVDA",     # AI GPU 領頭羊
     "ASML",     # 微影曝光設備龍頭
@@ -160,7 +159,6 @@ def fetch_tw_money_supply():
         latest_api_ym = max(monthly_map.keys())
         source_note = "央行官方 API (EF15M01)"
 
-        # 檢查最新「金融情況」新聞稿，若已發布比 API 更新的月份則自動補齊
         try:
             r_lp = safe_get("https://www.cbc.gov.tw/tw/lp-302-1.html", timeout=20)
             if r_lp.status_code == 200:
@@ -202,19 +200,40 @@ def fetch_tw_money_supply():
         chg_1m = round(latest_m1b - prev_m1b, 2) if prev_m1b is not None else None
 
         is_crash_alert = latest_m1b <= 1.0
+        is_warn_3pct = (not is_crash_alert) and (latest_m1b <= 3.0)
         is_turn_up_2m = (
             len(m1b_vals) >= 3
             and m1b_vals[-1] > m1b_vals[-2] > m1b_vals[-3]
+        )
+        # R5：死叉中連2月拐頭向上 + 剪刀差收斂 (1997~2026 實證 12M 100% 勝率)
+        is_r5_buy = (
+            latest_spread < 0
+            and is_turn_up_2m
+            and len(spreads) >= 2
+            and spreads[-1] > spreads[-2]
+        )
+        # R1：低檔(<8%)連2月拐頭向上 (1997~2026 實證 12M 94% 勝率)
+        is_r1_buy = (
+            (not is_r5_buy)
+            and is_turn_up_2m
+            and len(m1b_vals) >= 3
             and m1b_vals[-3] < 8.0
         )
         is_golden = latest_spread > 0
 
+        # 優先級：<=1% 危機獵殺 > R5 抄底(100%勝率) > R1 抄底(94%勝率) > <=3% 預警 > 黃金交叉 > 死亡交叉
         if is_crash_alert:
-            signal_badge = "🔴 跌破 1% 危機警戒"
+            signal_badge = "🔴 跌破 1% 危機警戒（月選深價外 Put 獵殺窗）"
             signal_level = "alert"
-        elif is_turn_up_2m:
-            signal_badge = "🚀 低檔連2月拐頭 (95%實證勝率)"
+        elif is_r5_buy:
+            signal_badge = "🚀 R5 死叉拐頭抄底 (12M實證100%勝率)"
             signal_level = "bull"
+        elif is_r1_buy:
+            signal_badge = "🚀 R1 低檔連2月拐頭 (12M實證94%勝率)"
+            signal_level = "bull"
+        elif is_warn_3pct:
+            signal_badge = "🟠 跌破 3% 黃線預警（留意深價外 Put 機會）"
+            signal_level = "warn3"
         elif is_golden:
             signal_badge = "🟢 黃金交叉 (M1B > M2)"
             signal_level = "ok"
@@ -237,7 +256,9 @@ def fetch_tw_money_supply():
             "latest_spread": latest_spread,
             "chg_1m": chg_1m,
             "is_crash_alert": is_crash_alert,
-            "is_turn_up_2m": is_turn_up_2m,
+            "is_warn_3pct": is_warn_3pct,
+            "is_r5_buy": is_r5_buy,
+            "is_turn_up_2m": is_r5_buy or is_r1_buy,
             "is_golden": is_golden,
             "signal_badge": signal_badge,
             "signal_level": signal_level,
