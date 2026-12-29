@@ -1,9 +1,9 @@
 {
-  "updated_tw": "2026-12-30 06:49",
+  "updated_tw": "2026-12-30 07:55",
   "today_date": "2026-12-30",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "美元強勢與地緣政治風險升溫，市場關注 FOMC 會議紀要與流動性變化",
+    "headline": "TGA單日大幅抽水逾70B且地緣政治牽動美債殖利率走揚，需留意流動性與通膨傳導",
     "countdown_events": [
       "12/31 03:00 TW USD | FOMC Meeting Minutes"
     ]
@@ -11,112 +11,144 @@
   "modal_items": [
     {
       "tag": "流動性",
-      "title_zh": "TGA 帳戶單日大幅吸水 702.3 億美元",
-      "summary_zh": "TGA 餘額單日變動超過 30B 門檻，顯示財政部大規模回收市場流動性，可能對短期資金面造成壓力。",
+      "title_zh": "TGA 帳戶單日大幅抽水逾 700 億美元",
+      "summary_zh": "美國財政部 TGA 帳戶餘額單日暴增 70.23B 美元至 947.6B 美元，對短期銀行體系美元淨流動性造成顯著吸水效應。",
       "detail_points": [
-        "TGA 餘額升至 947.6B 美元，單日變動 +70.23B 美元。",
-        "流動性收緊可能加劇市場對資金成本的敏感度。"
+        "TGA 極端抽放水警報顯示單日變動達 +70.23B 美元",
+        "短線可能對金融機構資金調度與利率帶來額外緊縮壓力"
       ],
       "sources": [],
       "jump_to_chart": 5
     },
     {
-      "tag": "極端異動 / 黑天鵝",
-      "title_zh": "地緣政治風險：美軍空襲古巴與荷姆茲海峽油輪遇襲",
-      "summary_zh": "美軍對古巴採取軍事行動及荷姆茲海峽油輪遇襲，導致美元避險需求上升，市場情緒轉趨謹慎。",
+      "tag": "政策轉折",
+      "title_zh": "美元攀升至 22 個月高點，市場聚焦 Fed 會議紀錄",
+      "summary_zh": "受地緣政治與強勢美元打壓，黃金與風險資產承壓，市場高度關注即將公布的聯準會會議紀錄以尋找利率動向線索。",
       "detail_points": [
-        "美元指數觸及 22 個月高點，壓抑黃金與風險資產表現。",
-        "荷姆茲海峽為全球能源運輸要道，後續需密切觀察對原油供給的實質影響。"
+        "美元指數創 22 個月新高，強勢美元與升息預期壓抑金價與部分股市表現",
+        "美東時間周二將公布 FOMC 會議紀錄，牽動後續資金利率定價"
       ],
       "sources": [
+        {
+          "title": "Gold falls as dollar firms, traders eye Fed minutes - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOMzlOR0lBbU9PZ1ppODd2R3BRalNsU0VkRUtUNDNPYzNFSWhRREVuVlA4YklzZ3l5UEtDQzRCREcta0dmTUhoR21WMlBPSUpKSFo1UHJsTGlQNlJkRW5TRENJT2pKbWljSjltSzBTVnRZcXc5Q3B6Z0tabXdjQlJ6SnY0cVpncjNlQ1d5LVVuVkpleV8xOVhjaDFNTWZXVjBxT3A2cW8wSVU?oc=5",
+          "date": "Tue, 29 Dec 2026 19:42:48 GMT"
+        },
+        {
+          "title": "Gold slides over 1% as strong dollar, Fed hike bets weigh - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOYkdWMmhTeWFpN0YyUVVyTVBZd1BZbUhSVGxRNUVaN0pHemVLQ1JjY1FpamZCTVVLd2FDZkxMYWpVeU43QVFGSlJJQXhZc0NVdHZiZGFUNi1Vck4yd3ZCVWFyQlVQRGJXa0pFQmt2YUI2X3ktQXFodnpydDZtcWhIMnZUV20wRzE0MF8zTHprMFFQMkJuY2hGQ2dodw?oc=5",
+          "date": "Mon, 28 Dec 2026 19:45:46 GMT"
+        },
         {
           "title": "Dollar reaches 22-month high as Fed minutes loom - Reuters",
           "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOLUpxcXQyY1N1MjQ4TURQYm1IUndMR1pUUF8yWHBMNmVvcU9ueXAxV1VnOElfYmtlRW5maUdabndsZUZ4ZGNWMUNtazZ3TS1hbWRzUGtSaW5sc0ZvbnBwMGVvSUJSME1ZNmpaTFZlM2RQMUNfUFhvcHZGX2lyNGZza3FJNlMzZUw4YW5sWFFSUHVKeGVEVTZXbzFZejVkSm1sbjBFYkZlMV9oNHlrZU0xNDBFZjVyQ3Uy?oc=5",
           "date": "Tue, 29 Dec 2026 19:31:43 GMT"
-        },
-        {
-          "title": "Two tankers struck by projectiles near Oman while transiting Hormuz, UKMTO says - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNTU45RTZ6ZDlZNnNxX0RiWWxDbUpBSktnT0RsX2hXRWdIcDRyY3hBdXFMR0stdTYzcFJPVHFTTzhaT295SU5teUVlTkJfcUhUX3VIaWNteUFxQWoyQmhzT0V3WFdTZ1gtSExYOVYzY2p1MVU2czJ6aGVSLXl3enNLc3VkdWtvQlE1S01jeGtHWk9LTUZyX0FaRWpwMVRJcDBMSWNIbkJDTTEyVkg5NldEbGd1cWUyb1hNX2FTWjZyYXJ2QXRyRVB5cEx6MVY?oc=5",
-          "date": "Mon, 28 Dec 2026 21:51:53 GMT"
-        },
-        {
-          "title": "World stocks under pressure, dollar gains after US strike on Cuba - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82MzlvOHBXY25VaWdIY3lHWWdYUmpBRm84aXpVLVBCTEtidHdwdFBqZFNSU19WbGhyNG5yT3ZhVVVnUWpXR3dqWmc5cXJBQXNoOFdZTkkwS0VuX09iVFo0SnMzTGd0eW9SX1RiX3laXzVvX3Zya1NIc3M1MA?oc=5",
-          "date": "Mon, 28 Dec 2026 21:58:25 GMT"
         }
       ],
       "jump_to_chart": null
     },
     {
       "tag": "通膨溫度計",
-      "title_zh": "BDI 航運指數年增率達 77.4%",
-      "summary_zh": "BDI 指數年增率逼近 80% 大關，反映全球航運成本與供應鏈壓力，需留意通膨傳導風險。",
+      "title_zh": "地緣衝突與中東局勢增添原油與美債殖利率壓力",
+      "summary_zh": "中東荷莫茲海峽油輪遇襲與美軍對古巴行動引發地緣政治擔憂，推升美債殖利率全面走揚，增添通膨隱憂。",
       "detail_points": [
-        "BDI 代理 (BDRY) 一年期漲幅達 77.4%，顯示大宗商品運輸成本維持高檔。",
-        "需持續監控是否進一步推升終端商品通膨壓力。"
+        "美債 10 年期殖利率 10 日內跳升幅度顯著（10日變動 +20.5bp）",
+        "WTI 原油與中東航運安全受地緣政治干擾，牽動輸入性通膨與債市定價"
       ],
-      "sources": [],
-      "jump_to_chart": null
+      "sources": [
+        {
+          "title": "《美債》地緣衝突添通膨疑慮 殖利率全面走揚",
+          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=656ea6c1-75ac-4ddc-b16f-534c98e8dc39&c=MB020000",
+          "date": "MoneyDJ 國際財經"
+        },
+        {
+          "title": "Oil prices settle lower, shaking off US strike on Cuba - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWmFwNFh2THdWeVR2em1ZZjhqbklYa3E0bmpEZDI1TWtVV05YVmdZbDdkai1NdU1aRENSQ19CLVN3cDh2Qy1WVFlJUGhvZDljSmlSWlpac0hjNmNqZEtwcjhhVWRieVRIVERVaGN5WlRka0Q0bHNuWEpYVExfcGh0dTJnVno5MHdHZWYxd3FfZnBLaXJ6Sjc5Y1RGdFhwNlZVaFJENERlV2gyYW1pMTJTRHVaTExDeVBzeUVVVEtR?oc=5",
+          "date": "Mon, 28 Dec 2026 20:40:17 GMT"
+        },
+        {
+          "title": "Two tankers struck by projectiles near Oman while transiting Hormuz, UKMTO says - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNTU45RTZ6ZDlZNnNxX0RiWWxDbUpBSktnT0RsX2hXRWdIcDRyY3hBdXFMR0stdTYzcFJPVHFTTzhaT295SU5teUVlTkJfcUhUX3VIaWNteUFxQWoyQmhzT0V3WFdTZ1gtSExYOVYzY2p1MVU2czJ6aGVSLXl3enNLc3VkdWtvQlE1S01jeGtHWk9LTUZyX0FaRWpwMVRJcDBMSWNIbkJDTTEyVkg5NldEbGd1cWUyb1hNX2FTWjZyYXJ2QXRyRVB5cEx6MVY?oc=5",
+          "date": "Mon, 28 Dec 2026 21:51:53 GMT"
+        }
+      ],
+      "jump_to_chart": 2
     }
   ],
   "history": [
     {
       "date": "2026-12-30",
-      "updated_tw": "2026-12-30 06:49",
+      "updated_tw": "2026-12-30 07:55",
       "status": "YELLOW",
-      "headline": "美元強勢與地緣政治風險升溫，市場關注 FOMC 會議紀要與流動性變化",
+      "headline": "TGA單日大幅抽水逾70B且地緣政治牽動美債殖利率走揚，需留意流動性與通膨傳導",
       "countdown_events": [
         "12/31 03:00 TW USD | FOMC Meeting Minutes"
       ],
       "items": [
         {
           "tag": "流動性",
-          "title_zh": "TGA 帳戶單日大幅吸水 702.3 億美元",
-          "summary_zh": "TGA 餘額單日變動超過 30B 門檻，顯示財政部大規模回收市場流動性，可能對短期資金面造成壓力。",
+          "title_zh": "TGA 帳戶單日大幅抽水逾 700 億美元",
+          "summary_zh": "美國財政部 TGA 帳戶餘額單日暴增 70.23B 美元至 947.6B 美元，對短期銀行體系美元淨流動性造成顯著吸水效應。",
           "detail_points": [
-            "TGA 餘額升至 947.6B 美元，單日變動 +70.23B 美元。",
-            "流動性收緊可能加劇市場對資金成本的敏感度。"
+            "TGA 極端抽放水警報顯示單日變動達 +70.23B 美元",
+            "短線可能對金融機構資金調度與利率帶來額外緊縮壓力"
           ],
           "sources": [],
           "jump_to_chart": 5
         },
         {
-          "tag": "極端異動 / 黑天鵝",
-          "title_zh": "地緣政治風險：美軍空襲古巴與荷姆茲海峽油輪遇襲",
-          "summary_zh": "美軍對古巴採取軍事行動及荷姆茲海峽油輪遇襲，導致美元避險需求上升，市場情緒轉趨謹慎。",
+          "tag": "政策轉折",
+          "title_zh": "美元攀升至 22 個月高點，市場聚焦 Fed 會議紀錄",
+          "summary_zh": "受地緣政治與強勢美元打壓，黃金與風險資產承壓，市場高度關注即將公布的聯準會會議紀錄以尋找利率動向線索。",
           "detail_points": [
-            "美元指數觸及 22 個月高點，壓抑黃金與風險資產表現。",
-            "荷姆茲海峽為全球能源運輸要道，後續需密切觀察對原油供給的實質影響。"
+            "美元指數創 22 個月新高，強勢美元與升息預期壓抑金價與部分股市表現",
+            "美東時間周二將公布 FOMC 會議紀錄，牽動後續資金利率定價"
           ],
           "sources": [
+            {
+              "title": "Gold falls as dollar firms, traders eye Fed minutes - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOMzlOR0lBbU9PZ1ppODd2R3BRalNsU0VkRUtUNDNPYzNFSWhRREVuVlA4YklzZ3l5UEtDQzRCREcta0dmTUhoR21WMlBPSUpKSFo1UHJsTGlQNlJkRW5TRENJT2pKbWljSjltSzBTVnRZcXc5Q3B6Z0tabXdjQlJ6SnY0cVpncjNlQ1d5LVVuVkpleV8xOVhjaDFNTWZXVjBxT3A2cW8wSVU?oc=5",
+              "date": "Tue, 29 Dec 2026 19:42:48 GMT"
+            },
+            {
+              "title": "Gold slides over 1% as strong dollar, Fed hike bets weigh - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOYkdWMmhTeWFpN0YyUVVyTVBZd1BZbUhSVGxRNUVaN0pHemVLQ1JjY1FpamZCTVVLd2FDZkxMYWpVeU43QVFGSlJJQXhZc0NVdHZiZGFUNi1Vck4yd3ZCVWFyQlVQRGJXa0pFQmt2YUI2X3ktQXFodnpydDZtcWhIMnZUV20wRzE0MF8zTHprMFFQMkJuY2hGQ2dodw?oc=5",
+              "date": "Mon, 28 Dec 2026 19:45:46 GMT"
+            },
             {
               "title": "Dollar reaches 22-month high as Fed minutes loom - Reuters",
               "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOLUpxcXQyY1N1MjQ4TURQYm1IUndMR1pUUF8yWHBMNmVvcU9ueXAxV1VnOElfYmtlRW5maUdabndsZUZ4ZGNWMUNtazZ3TS1hbWRzUGtSaW5sc0ZvbnBwMGVvSUJSME1ZNmpaTFZlM2RQMUNfUFhvcHZGX2lyNGZza3FJNlMzZUw4YW5sWFFSUHVKeGVEVTZXbzFZejVkSm1sbjBFYkZlMV9oNHlrZU0xNDBFZjVyQ3Uy?oc=5",
               "date": "Tue, 29 Dec 2026 19:31:43 GMT"
-            },
-            {
-              "title": "Two tankers struck by projectiles near Oman while transiting Hormuz, UKMTO says - Reuters",
-              "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNTU45RTZ6ZDlZNnNxX0RiWWxDbUpBSktnT0RsX2hXRWdIcDRyY3hBdXFMR0stdTYzcFJPVHFTTzhaT295SU5teUVlTkJfcUhUX3VIaWNteUFxQWoyQmhzT0V3WFdTZ1gtSExYOVYzY2p1MVU2czJ6aGVSLXl3enNLc3VkdWtvQlE1S01jeGtHWk9LTUZyX0FaRWpwMVRJcDBMSWNIbkJDTTEyVkg5NldEbGd1cWUyb1hNX2FTWjZyYXJ2QXRyRVB5cEx6MVY?oc=5",
-              "date": "Mon, 28 Dec 2026 21:51:53 GMT"
-            },
-            {
-              "title": "World stocks under pressure, dollar gains after US strike on Cuba - Reuters",
-              "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82MzlvOHBXY25VaWdIY3lHWWdYUmpBRm84aXpVLVBCTEtidHdwdFBqZFNSU19WbGhyNG5yT3ZhVVVnUWpXR3dqWmc5cXJBQXNoOFdZTkkwS0VuX09iVFo0SnMzTGd0eW9SX1RiX3laXzVvX3Zya1NIc3M1MA?oc=5",
-              "date": "Mon, 28 Dec 2026 21:58:25 GMT"
             }
           ],
           "jump_to_chart": null
         },
         {
           "tag": "通膨溫度計",
-          "title_zh": "BDI 航運指數年增率達 77.4%",
-          "summary_zh": "BDI 指數年增率逼近 80% 大關，反映全球航運成本與供應鏈壓力，需留意通膨傳導風險。",
+          "title_zh": "地緣衝突與中東局勢增添原油與美債殖利率壓力",
+          "summary_zh": "中東荷莫茲海峽油輪遇襲與美軍對古巴行動引發地緣政治擔憂，推升美債殖利率全面走揚，增添通膨隱憂。",
           "detail_points": [
-            "BDI 代理 (BDRY) 一年期漲幅達 77.4%，顯示大宗商品運輸成本維持高檔。",
-            "需持續監控是否進一步推升終端商品通膨壓力。"
+            "美債 10 年期殖利率 10 日內跳升幅度顯著（10日變動 +20.5bp）",
+            "WTI 原油與中東航運安全受地緣政治干擾，牽動輸入性通膨與債市定價"
           ],
-          "sources": [],
-          "jump_to_chart": null
+          "sources": [
+            {
+              "title": "《美債》地緣衝突添通膨疑慮 殖利率全面走揚",
+              "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=656ea6c1-75ac-4ddc-b16f-534c98e8dc39&c=MB020000",
+              "date": "MoneyDJ 國際財經"
+            },
+            {
+              "title": "Oil prices settle lower, shaking off US strike on Cuba - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWmFwNFh2THdWeVR2em1ZZjhqbklYa3E0bmpEZDI1TWtVV05YVmdZbDdkai1NdU1aRENSQ19CLVN3cDh2Qy1WVFlJUGhvZDljSmlSWlpac0hjNmNqZEtwcjhhVWRieVRIVERVaGN5WlRka0Q0bHNuWEpYVExfcGh0dTJnVno5MHdHZWYxd3FfZnBLaXJ6Sjc5Y1RGdFhwNlZVaFJENERlV2gyYW1pMTJTRHVaTExDeVBzeUVVVEtR?oc=5",
+              "date": "Mon, 28 Dec 2026 20:40:17 GMT"
+            },
+            {
+              "title": "Two tankers struck by projectiles near Oman while transiting Hormuz, UKMTO says - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNTU45RTZ6ZDlZNnNxX0RiWWxDbUpBSktnT0RsX2hXRWdIcDRyY3hBdXFMR0stdTYzcFJPVHFTTzhaT295SU5teUVlTkJfcUhUX3VIaWNteUFxQWoyQmhzT0V3WFdTZ1gtSExYOVYzY2p1MVU2czJ6aGVSLXl3enNLc3VkdWtvQlE1S01jeGtHWk9LTUZyX0FaRWpwMVRJcDBMSWNIbkJDTTEyVkg5NldEbGd1cWUyb1hNX2FTWjZyYXJ2QXRyRVB5cEx6MVY?oc=5",
+              "date": "Mon, 28 Dec 2026 21:51:53 GMT"
+            }
+          ],
+          "jump_to_chart": 2
         }
       ]
     },
