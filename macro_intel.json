@@ -1,23 +1,28 @@
 {
-  "updated_tw": "2026-12-31 06:49",
+  "updated_tw": "2026-12-31 07:55",
   "today_date": "2026-12-31",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "聯準會12月會議記錄顯露偏鷹立場與通膨憂慮，伴隨TGA帳戶單日大幅抽水與美債殖利率跳升，持續牽動全球風險偏好",
+    "headline": "Fed公布偏鷹派會議紀要且美債殖利率維持5%高檔，搭配TGA單日大幅抽水，流動性與利率壓力持續牽動市場",
     "countdown_events": [
-      "12/31 03:00 TW 美國 FOMC 會議記錄"
+      "12/31 03:00 TW USD | FOMC Meeting Minutes"
     ]
   },
   "modal_items": [
     {
-      "tag": "政策轉折",
-      "title_zh": "聯準會12月會議記錄釋發鷹派訊號，聚焦通膨與升息討論",
-      "summary_zh": "Fed 12月會議記錄顯示官員對通膨高度警戒並強烈傾向進一步升息，壓抑全球股市及黃金走勢，推升美元維持高檔，對流動性與債市評價形成緊縮壓力。",
+      "tag": "政策轉折 / 流動性",
+      "title_zh": "Fed 12月會議紀要顯示強烈鷹派傾向，高度關注通膨風險",
+      "summary_zh": "聯準會最新公布的會議紀要展現偏鷹立場，暗示未來可能進一步升息並對通膨保持高度警惕，推動美元走強、黃金回落，並對全球風險資產評價構成壓力。",
       "detail_points": [
-        "Fed 12月會議記錄顯示強烈傾向更多升息並擔憂通膨黏著性。",
-        "美元指數持穩於高檔，金價則跌至五周低點。"
+        "Fed 12月會議紀要顯示官員對通膨黏著度感到擔憂，強烈傾向採取更多升息措施。",
+        "受鷹派紀要與殖利率高檔影響，全球股市承壓，美元指數維持強勢。"
       ],
       "sources": [
+        {
+          "title": "Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNOEVIUWxKaG53UXROWGlEUllCOU5lZWZiX1JVbGFTZHVxN21rNGRUR0gxd0g3c3hHWEUtcmU3SWFEQi16VUNJNmJQSWFCSllxRFdrTmRRekhsd0xwRWM0THo2RUgwaTJzSVJwa2FyTWc0WC1kSTB5LTJpZEZQS19iR0I0TFE2Q1E1TTNUNTVCMlg0OE5VbV9iSkplY3dlczVqdVdOaGMwbUtYVjdhNHB4NHZGMlk?oc=5",
+          "date": "Wed, 30 Dec 2026 20:50:41 GMT"
+        },
         {
           "title": "Dollar holds gains after Fed meeting minutes - Reuters",
           "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOQnNxSmpVUXJyMmh2MHZlanRpM2VMSWVySlM2WTVwSnhzSjMyUGRtcUU5UUlaUE1vSThkbkQ1QnZaM0psallsWUowc3l4RnR5bGJyckpEMHBxVXM4Z2xtX3NJdS00ZXVvemZCOVZZVm1iRGVHdldyU0hTWnZFZF9SVjhCcnA3aEZkU0FpWmdrWDNrZm1BSVc0MU5HcDc5czJpUUE?oc=5",
@@ -27,46 +32,68 @@
           "title": "Gold wallows at five-week low on Fed's hawkish tilt, dollar strength - Reuters",
           "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMkRPS2diRjlvVkpKdlBydDFvbkxaSDEta00xOFJqa2tMVHM0TC1vMFJHX3FsLTJ6RlF5RzZrLVNxNFlERGlRZVY5VWtraWFwSXlzS0RiRjVyenVXU1R0UmhTY1p6WGtTczdrTS1Ga0txQUNsUzNUZXBXUTdSWFhPYnNHM3BOZWRLM216RjJnVUJDbDZfSnZtRER5bllxanhodWllcg?oc=5",
           "date": "Wed, 30 Dec 2026 20:03:46 GMT"
-        },
-        {
-          "title": "Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNOEVIUWxKaG53UXROWGlEUllCOU5lZWZiX1JVbGFTZHVxN21rNGRUR0gxd0g3c3hHWEUtcmU3SWFEQi16VUNJNmJQSWFCSllxRFdrTmRRekhsd0xwRWM0THo2RUgwaTJzSVJwa2FyTWc0WC1kSTB5LTJpZEZQS19iR0I0TFE2Q1E1TTNUNTVCMlg0OE5VbV9iSkplY3dlczVqdVdOaGMwbUtYVjdhNHB4NHZGMlk?oc=5",
-          "date": "Wed, 30 Dec 2026 20:50:41 GMT"
         }
       ],
       "jump_to_chart": null
     },
     {
       "tag": "流動性",
-      "title_zh": "美國 TGA 帳戶單日顯著抽水，變動幅度超過 300 億美元",
-      "summary_zh": "美國財政部 TGA 帳戶餘額大減 33.62 億美元降至 913.9B，單日大幅資金變動影響短線銀行體系準備金與美元淨流動性分配。",
+      "title_zh": "美財政部 TGA 帳戶單日大幅抽水 336.2億美元",
+      "summary_zh": "美國財政部一般帳戶（TGA）餘額單日變動達到 -33.62B 美元（總餘額高達 913.9B 美元），顯示財政部積極進行資金調度與吸水，對短線金融市場流動性造成顯著變動。",
       "detail_points": [
-        "TGA 餘額報 913.9B 美元，單日大幅變動 -33.62B 美元。",
-        "需持續觀察財政部資金調度對金融體系流動性水管的後續衝擊。"
+        "TGA 餘額單日大幅變動 -33.62B 美元，需持續監控後續資金回填對銀行儲備與隔夜拆款利率的干擾。",
+        "目前美元淨流動性 20 日變化維持在 45.5B 左右，整體流動性水管持續受到財政收支與 QT 縮表夾擊。"
       ],
       "sources": [],
       "jump_to_chart": 5
+    },
+    {
+      "tag": "極端異動 / 政策轉折",
+      "title_zh": "美國 10 年期公債殖利率全年封關站穩 5% 大關，寫下 25 年首見紀錄",
+      "summary_zh": "美債 10 年期殖利率在封關前夕維持在 5.06% 高檔，且 10 日內跳升超過 21bp，反映美債標售需求偏弱以及市場對長期高利率與通膨預期的重新定價。",
+      "detail_points": [
+        "10年期美債殖利率高達 5.06%，為 25 年來首度以超過 5% 的水準封關。",
+        "美債拍賣需求疲弱並伴隨全球公債市場賣壓，對高本益比的科技股及半導體族群評價帶來壓抑。"
+      ],
+      "sources": [
+        {
+          "title": "《美債》10年債殖利率料逾5%封關 25年來首見",
+          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=386fa426-ae86-4391-8564-059bf929007d&c=MB020000",
+          "date": "MoneyDJ 國際財經"
+        },
+        {
+          "title": "美債標售需求疲弱 全球公債市場掀賣壓",
+          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=59da5d61-f61a-49b1-b53e-7cd941d31880&c=MB020000",
+          "date": "MoneyDJ 國際財經"
+        }
+      ],
+      "jump_to_chart": 2
     }
   ],
   "history": [
     {
       "date": "2026-12-31",
-      "updated_tw": "2026-12-31 06:49",
+      "updated_tw": "2026-12-31 07:55",
       "status": "YELLOW",
-      "headline": "聯準會12月會議記錄顯露偏鷹立場與通膨憂慮，伴隨TGA帳戶單日大幅抽水與美債殖利率跳升，持續牽動全球風險偏好",
+      "headline": "Fed公布偏鷹派會議紀要且美債殖利率維持5%高檔，搭配TGA單日大幅抽水，流動性與利率壓力持續牽動市場",
       "countdown_events": [
-        "12/31 03:00 TW 美國 FOMC 會議記錄"
+        "12/31 03:00 TW USD | FOMC Meeting Minutes"
       ],
       "items": [
         {
-          "tag": "政策轉折",
-          "title_zh": "聯準會12月會議記錄釋發鷹派訊號，聚焦通膨與升息討論",
-          "summary_zh": "Fed 12月會議記錄顯示官員對通膨高度警戒並強烈傾向進一步升息，壓抑全球股市及黃金走勢，推升美元維持高檔，對流動性與債市評價形成緊縮壓力。",
+          "tag": "政策轉折 / 流動性",
+          "title_zh": "Fed 12月會議紀要顯示強烈鷹派傾向，高度關注通膨風險",
+          "summary_zh": "聯準會最新公布的會議紀要展現偏鷹立場，暗示未來可能進一步升息並對通膨保持高度警惕，推動美元走強、黃金回落，並對全球風險資產評價構成壓力。",
           "detail_points": [
-            "Fed 12月會議記錄顯示強烈傾向更多升息並擔憂通膨黏著性。",
-            "美元指數持穩於高檔，金價則跌至五周低點。"
+            "Fed 12月會議紀要顯示官員對通膨黏著度感到擔憂，強烈傾向採取更多升息措施。",
+            "受鷹派紀要與殖利率高檔影響，全球股市承壓，美元指數維持強勢。"
           ],
           "sources": [
+            {
+              "title": "Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNOEVIUWxKaG53UXROWGlEUllCOU5lZWZiX1JVbGFTZHVxN21rNGRUR0gxd0g3c3hHWEUtcmU3SWFEQi16VUNJNmJQSWFCSllxRFdrTmRRekhsd0xwRWM0THo2RUgwaTJzSVJwa2FyTWc0WC1kSTB5LTJpZEZQS19iR0I0TFE2Q1E1TTNUNTVCMlg0OE5VbV9iSkplY3dlczVqdVdOaGMwbUtYVjdhNHB4NHZGMlk?oc=5",
+              "date": "Wed, 30 Dec 2026 20:50:41 GMT"
+            },
             {
               "title": "Dollar holds gains after Fed meeting minutes - Reuters",
               "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOQnNxSmpVUXJyMmh2MHZlanRpM2VMSWVySlM2WTVwSnhzSjMyUGRtcUU5UUlaUE1vSThkbkQ1QnZaM0psallsWUowc3l4RnR5bGJyckpEMHBxVXM4Z2xtX3NJdS00ZXVvemZCOVZZVm1iRGVHdldyU0hTWnZFZF9SVjhCcnA3aEZkU0FpWmdrWDNrZm1BSVc0MU5HcDc5czJpUUE?oc=5",
@@ -76,25 +103,42 @@
               "title": "Gold wallows at five-week low on Fed's hawkish tilt, dollar strength - Reuters",
               "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMkRPS2diRjlvVkpKdlBydDFvbkxaSDEta00xOFJqa2tMVHM0TC1vMFJHX3FsLTJ6RlF5RzZrLVNxNFlERGlRZVY5VWtraWFwSXlzS0RiRjVyenVXU1R0UmhTY1p6WGtTczdrTS1Ga0txQUNsUzNUZXBXUTdSWFhPYnNHM3BOZWRLM216RjJnVUJDbDZfSnZtRER5bllxanhodWllcg?oc=5",
               "date": "Wed, 30 Dec 2026 20:03:46 GMT"
-            },
-            {
-              "title": "Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern - Reuters",
-              "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNOEVIUWxKaG53UXROWGlEUllCOU5lZWZiX1JVbGFTZHVxN21rNGRUR0gxd0g3c3hHWEUtcmU3SWFEQi16VUNJNmJQSWFCSllxRFdrTmRRekhsd0xwRWM0THo2RUgwaTJzSVJwa2FyTWc0WC1kSTB5LTJpZEZQS19iR0I0TFE2Q1E1TTNUNTVCMlg0OE5VbV9iSkplY3dlczVqdVdOaGMwbUtYVjdhNHB4NHZGMlk?oc=5",
-              "date": "Wed, 30 Dec 2026 20:50:41 GMT"
             }
           ],
           "jump_to_chart": null
         },
         {
           "tag": "流動性",
-          "title_zh": "美國 TGA 帳戶單日顯著抽水，變動幅度超過 300 億美元",
-          "summary_zh": "美國財政部 TGA 帳戶餘額大減 33.62 億美元降至 913.9B，單日大幅資金變動影響短線銀行體系準備金與美元淨流動性分配。",
+          "title_zh": "美財政部 TGA 帳戶單日大幅抽水 336.2億美元",
+          "summary_zh": "美國財政部一般帳戶（TGA）餘額單日變動達到 -33.62B 美元（總餘額高達 913.9B 美元），顯示財政部積極進行資金調度與吸水，對短線金融市場流動性造成顯著變動。",
           "detail_points": [
-            "TGA 餘額報 913.9B 美元，單日大幅變動 -33.62B 美元。",
-            "需持續觀察財政部資金調度對金融體系流動性水管的後續衝擊。"
+            "TGA 餘額單日大幅變動 -33.62B 美元，需持續監控後續資金回填對銀行儲備與隔夜拆款利率的干擾。",
+            "目前美元淨流動性 20 日變化維持在 45.5B 左右，整體流動性水管持續受到財政收支與 QT 縮表夾擊。"
           ],
           "sources": [],
           "jump_to_chart": 5
+        },
+        {
+          "tag": "極端異動 / 政策轉折",
+          "title_zh": "美國 10 年期公債殖利率全年封關站穩 5% 大關，寫下 25 年首見紀錄",
+          "summary_zh": "美債 10 年期殖利率在封關前夕維持在 5.06% 高檔，且 10 日內跳升超過 21bp，反映美債標售需求偏弱以及市場對長期高利率與通膨預期的重新定價。",
+          "detail_points": [
+            "10年期美債殖利率高達 5.06%，為 25 年來首度以超過 5% 的水準封關。",
+            "美債拍賣需求疲弱並伴隨全球公債市場賣壓，對高本益比的科技股及半導體族群評價帶來壓抑。"
+          ],
+          "sources": [
+            {
+              "title": "《美債》10年債殖利率料逾5%封關 25年來首見",
+              "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=386fa426-ae86-4391-8564-059bf929007d&c=MB020000",
+              "date": "MoneyDJ 國際財經"
+            },
+            {
+              "title": "美債標售需求疲弱 全球公債市場掀賣壓",
+              "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=59da5d61-f61a-49b1-b53e-7cd941d31880&c=MB020000",
+              "date": "MoneyDJ 國際財經"
+            }
+          ],
+          "jump_to_chart": 2
         }
       ]
     },
