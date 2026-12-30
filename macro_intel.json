@@ -1,81 +1,103 @@
 {
-  "updated_tw": "2026-12-30 07:55",
-  "today_date": "2026-12-30",
+  "updated_tw": "2026-12-31 06:49",
+  "today_date": "2026-12-31",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "TGA單日大幅抽水逾70B且地緣政治牽動美債殖利率走揚，需留意流動性與通膨傳導",
+    "headline": "聯準會12月會議記錄顯露偏鷹立場與通膨憂慮，伴隨TGA帳戶單日大幅抽水與美債殖利率跳升，持續牽動全球風險偏好",
     "countdown_events": [
-      "12/31 03:00 TW USD | FOMC Meeting Minutes"
+      "12/31 03:00 TW 美國 FOMC 會議記錄"
     ]
   },
   "modal_items": [
     {
-      "tag": "流動性",
-      "title_zh": "TGA 帳戶單日大幅抽水逾 700 億美元",
-      "summary_zh": "美國財政部 TGA 帳戶餘額單日暴增 70.23B 美元至 947.6B 美元，對短期銀行體系美元淨流動性造成顯著吸水效應。",
-      "detail_points": [
-        "TGA 極端抽放水警報顯示單日變動達 +70.23B 美元",
-        "短線可能對金融機構資金調度與利率帶來額外緊縮壓力"
-      ],
-      "sources": [],
-      "jump_to_chart": 5
-    },
-    {
       "tag": "政策轉折",
-      "title_zh": "美元攀升至 22 個月高點，市場聚焦 Fed 會議紀錄",
-      "summary_zh": "受地緣政治與強勢美元打壓，黃金與風險資產承壓，市場高度關注即將公布的聯準會會議紀錄以尋找利率動向線索。",
+      "title_zh": "聯準會12月會議記錄釋發鷹派訊號，聚焦通膨與升息討論",
+      "summary_zh": "Fed 12月會議記錄顯示官員對通膨高度警戒並強烈傾向進一步升息，壓抑全球股市及黃金走勢，推升美元維持高檔，對流動性與債市評價形成緊縮壓力。",
       "detail_points": [
-        "美元指數創 22 個月新高，強勢美元與升息預期壓抑金價與部分股市表現",
-        "美東時間周二將公布 FOMC 會議紀錄，牽動後續資金利率定價"
+        "Fed 12月會議記錄顯示強烈傾向更多升息並擔憂通膨黏著性。",
+        "美元指數持穩於高檔，金價則跌至五周低點。"
       ],
       "sources": [
         {
-          "title": "Gold falls as dollar firms, traders eye Fed minutes - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOMzlOR0lBbU9PZ1ppODd2R3BRalNsU0VkRUtUNDNPYzNFSWhRREVuVlA4YklzZ3l5UEtDQzRCREcta0dmTUhoR21WMlBPSUpKSFo1UHJsTGlQNlJkRW5TRENJT2pKbWljSjltSzBTVnRZcXc5Q3B6Z0tabXdjQlJ6SnY0cVpncjNlQ1d5LVVuVkpleV8xOVhjaDFNTWZXVjBxT3A2cW8wSVU?oc=5",
-          "date": "Tue, 29 Dec 2026 19:42:48 GMT"
+          "title": "Dollar holds gains after Fed meeting minutes - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOQnNxSmpVUXJyMmh2MHZlanRpM2VMSWVySlM2WTVwSnhzSjMyUGRtcUU5UUlaUE1vSThkbkQ1QnZaM0psallsWUowc3l4RnR5bGJyckpEMHBxVXM4Z2xtX3NJdS00ZXVvemZCOVZZVm1iRGVHdldyU0hTWnZFZF9SVjhCcnA3aEZkU0FpWmdrWDNrZm1BSVc0MU5HcDc5czJpUUE?oc=5",
+          "date": "Wed, 30 Dec 2026 20:02:24 GMT"
         },
         {
-          "title": "Gold slides over 1% as strong dollar, Fed hike bets weigh - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOYkdWMmhTeWFpN0YyUVVyTVBZd1BZbUhSVGxRNUVaN0pHemVLQ1JjY1FpamZCTVVLd2FDZkxMYWpVeU43QVFGSlJJQXhZc0NVdHZiZGFUNi1Vck4yd3ZCVWFyQlVQRGJXa0pFQmt2YUI2X3ktQXFodnpydDZtcWhIMnZUV20wRzE0MF8zTHprMFFQMkJuY2hGQ2dodw?oc=5",
-          "date": "Mon, 28 Dec 2026 19:45:46 GMT"
+          "title": "Gold wallows at five-week low on Fed's hawkish tilt, dollar strength - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMkRPS2diRjlvVkpKdlBydDFvbkxaSDEta00xOFJqa2tMVHM0TC1vMFJHX3FsLTJ6RlF5RzZrLVNxNFlERGlRZVY5VWtraWFwSXlzS0RiRjVyenVXU1R0UmhTY1p6WGtTczdrTS1Ga0txQUNsUzNUZXBXUTdSWFhPYnNHM3BOZWRLM216RjJnVUJDbDZfSnZtRER5bllxanhodWllcg?oc=5",
+          "date": "Wed, 30 Dec 2026 20:03:46 GMT"
         },
         {
-          "title": "Dollar reaches 22-month high as Fed minutes loom - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOLUpxcXQyY1N1MjQ4TURQYm1IUndMR1pUUF8yWHBMNmVvcU9ueXAxV1VnOElfYmtlRW5maUdabndsZUZ4ZGNWMUNtazZ3TS1hbWRzUGtSaW5sc0ZvbnBwMGVvSUJSME1ZNmpaTFZlM2RQMUNfUFhvcHZGX2lyNGZza3FJNlMzZUw4YW5sWFFSUHVKeGVEVTZXbzFZejVkSm1sbjBFYkZlMV9oNHlrZU0xNDBFZjVyQ3Uy?oc=5",
-          "date": "Tue, 29 Dec 2026 19:31:43 GMT"
+          "title": "Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNOEVIUWxKaG53UXROWGlEUllCOU5lZWZiX1JVbGFTZHVxN21rNGRUR0gxd0g3c3hHWEUtcmU3SWFEQi16VUNJNmJQSWFCSllxRFdrTmRRekhsd0xwRWM0THo2RUgwaTJzSVJwa2FyTWc0WC1kSTB5LTJpZEZQS19iR0I0TFE2Q1E1TTNUNTVCMlg0OE5VbV9iSkplY3dlczVqdVdOaGMwbUtYVjdhNHB4NHZGMlk?oc=5",
+          "date": "Wed, 30 Dec 2026 20:50:41 GMT"
         }
       ],
       "jump_to_chart": null
     },
     {
-      "tag": "通膨溫度計",
-      "title_zh": "地緣衝突與中東局勢增添原油與美債殖利率壓力",
-      "summary_zh": "中東荷莫茲海峽油輪遇襲與美軍對古巴行動引發地緣政治擔憂，推升美債殖利率全面走揚，增添通膨隱憂。",
+      "tag": "流動性",
+      "title_zh": "美國 TGA 帳戶單日顯著抽水，變動幅度超過 300 億美元",
+      "summary_zh": "美國財政部 TGA 帳戶餘額大減 33.62 億美元降至 913.9B，單日大幅資金變動影響短線銀行體系準備金與美元淨流動性分配。",
       "detail_points": [
-        "美債 10 年期殖利率 10 日內跳升幅度顯著（10日變動 +20.5bp）",
-        "WTI 原油與中東航運安全受地緣政治干擾，牽動輸入性通膨與債市定價"
+        "TGA 餘額報 913.9B 美元，單日大幅變動 -33.62B 美元。",
+        "需持續觀察財政部資金調度對金融體系流動性水管的後續衝擊。"
       ],
-      "sources": [
-        {
-          "title": "《美債》地緣衝突添通膨疑慮 殖利率全面走揚",
-          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=656ea6c1-75ac-4ddc-b16f-534c98e8dc39&c=MB020000",
-          "date": "MoneyDJ 國際財經"
-        },
-        {
-          "title": "Oil prices settle lower, shaking off US strike on Cuba - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWmFwNFh2THdWeVR2em1ZZjhqbklYa3E0bmpEZDI1TWtVV05YVmdZbDdkai1NdU1aRENSQ19CLVN3cDh2Qy1WVFlJUGhvZDljSmlSWlpac0hjNmNqZEtwcjhhVWRieVRIVERVaGN5WlRka0Q0bHNuWEpYVExfcGh0dTJnVno5MHdHZWYxd3FfZnBLaXJ6Sjc5Y1RGdFhwNlZVaFJENERlV2gyYW1pMTJTRHVaTExDeVBzeUVVVEtR?oc=5",
-          "date": "Mon, 28 Dec 2026 20:40:17 GMT"
-        },
-        {
-          "title": "Two tankers struck by projectiles near Oman while transiting Hormuz, UKMTO says - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNTU45RTZ6ZDlZNnNxX0RiWWxDbUpBSktnT0RsX2hXRWdIcDRyY3hBdXFMR0stdTYzcFJPVHFTTzhaT295SU5teUVlTkJfcUhUX3VIaWNteUFxQWoyQmhzT0V3WFdTZ1gtSExYOVYzY2p1MVU2czJ6aGVSLXl3enNLc3VkdWtvQlE1S01jeGtHWk9LTUZyX0FaRWpwMVRJcDBMSWNIbkJDTTEyVkg5NldEbGd1cWUyb1hNX2FTWjZyYXJ2QXRyRVB5cEx6MVY?oc=5",
-          "date": "Mon, 28 Dec 2026 21:51:53 GMT"
-        }
-      ],
-      "jump_to_chart": 2
+      "sources": [],
+      "jump_to_chart": 5
     }
   ],
   "history": [
+    {
+      "date": "2026-12-31",
+      "updated_tw": "2026-12-31 06:49",
+      "status": "YELLOW",
+      "headline": "聯準會12月會議記錄顯露偏鷹立場與通膨憂慮，伴隨TGA帳戶單日大幅抽水與美債殖利率跳升，持續牽動全球風險偏好",
+      "countdown_events": [
+        "12/31 03:00 TW 美國 FOMC 會議記錄"
+      ],
+      "items": [
+        {
+          "tag": "政策轉折",
+          "title_zh": "聯準會12月會議記錄釋發鷹派訊號，聚焦通膨與升息討論",
+          "summary_zh": "Fed 12月會議記錄顯示官員對通膨高度警戒並強烈傾向進一步升息，壓抑全球股市及黃金走勢，推升美元維持高檔，對流動性與債市評價形成緊縮壓力。",
+          "detail_points": [
+            "Fed 12月會議記錄顯示強烈傾向更多升息並擔憂通膨黏著性。",
+            "美元指數持穩於高檔，金價則跌至五周低點。"
+          ],
+          "sources": [
+            {
+              "title": "Dollar holds gains after Fed meeting minutes - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOQnNxSmpVUXJyMmh2MHZlanRpM2VMSWVySlM2WTVwSnhzSjMyUGRtcUU5UUlaUE1vSThkbkQ1QnZaM0psallsWUowc3l4RnR5bGJyckpEMHBxVXM4Z2xtX3NJdS00ZXVvemZCOVZZVm1iRGVHdldyU0hTWnZFZF9SVjhCcnA3aEZkU0FpWmdrWDNrZm1BSVc0MU5HcDc5czJpUUE?oc=5",
+              "date": "Wed, 30 Dec 2026 20:02:24 GMT"
+            },
+            {
+              "title": "Gold wallows at five-week low on Fed's hawkish tilt, dollar strength - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMkRPS2diRjlvVkpKdlBydDFvbkxaSDEta00xOFJqa2tMVHM0TC1vMFJHX3FsLTJ6RlF5RzZrLVNxNFlERGlRZVY5VWtraWFwSXlzS0RiRjVyenVXU1R0UmhTY1p6WGtTczdrTS1Ga0txQUNsUzNUZXBXUTdSWFhPYnNHM3BOZWRLM216RjJnVUJDbDZfSnZtRER5bllxanhodWllcg?oc=5",
+              "date": "Wed, 30 Dec 2026 20:03:46 GMT"
+            },
+            {
+              "title": "Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNOEVIUWxKaG53UXROWGlEUllCOU5lZWZiX1JVbGFTZHVxN21rNGRUR0gxd0g3c3hHWEUtcmU3SWFEQi16VUNJNmJQSWFCSllxRFdrTmRRekhsd0xwRWM0THo2RUgwaTJzSVJwa2FyTWc0WC1kSTB5LTJpZEZQS19iR0I0TFE2Q1E1TTNUNTVCMlg0OE5VbV9iSkplY3dlczVqdVdOaGMwbUtYVjdhNHB4NHZGMlk?oc=5",
+              "date": "Wed, 30 Dec 2026 20:50:41 GMT"
+            }
+          ],
+          "jump_to_chart": null
+        },
+        {
+          "tag": "流動性",
+          "title_zh": "美國 TGA 帳戶單日顯著抽水，變動幅度超過 300 億美元",
+          "summary_zh": "美國財政部 TGA 帳戶餘額大減 33.62 億美元降至 913.9B，單日大幅資金變動影響短線銀行體系準備金與美元淨流動性分配。",
+          "detail_points": [
+            "TGA 餘額報 913.9B 美元，單日大幅變動 -33.62B 美元。",
+            "需持續觀察財政部資金調度對金融體系流動性水管的後續衝擊。"
+          ],
+          "sources": [],
+          "jump_to_chart": 5
+        }
+      ]
+    },
     {
       "date": "2026-12-30",
       "updated_tw": "2026-12-30 07:55",
