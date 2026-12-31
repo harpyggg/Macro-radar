@@ -1,19 +1,21 @@
 {
-  "updated_tw": "2027-01-01 06:49",
+  "updated_tw": "2027-01-01 07:55",
   "today_date": "2027-01-01",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "美債10Y殖利率跳升突破警報，原油與銅價因地緣與關稅因素急漲",
-    "countdown_events": []
+    "headline": "地緣政治風險推升原油與銅價急漲，聯準會會議紀要偏鷹帶動美債殖利率跳升",
+    "countdown_events": [
+      "[12/31 03:00 TW] USD | FOMC Meeting Minutes"
+    ]
   },
   "modal_items": [
     {
-      "tag": "極端異動 / 通膨溫度計",
-      "title_zh": "原油與銅價強勢飆漲，受川普重啟中東打擊與關稅政策影響",
-      "summary_zh": "WTI原油單日大漲逾5%，紐約期銅漲逾10%，地緣政治風險與新關稅引發市場對輸入性通膨的擔憂，推升長端殖利率壓力。",
+      "tag": "實質通膨 / 供給衝擊",
+      "title_zh": "川普考慮恢復對伊朗打擊，WTI原油與期銅單日強勢飆升",
+      "summary_zh": "受地緣政治與美國新關稅政策影響，WTI原油大漲5.61%至80.64美元，紐約期銅跳升10.92%，增添實質輸入性通膨壓力。",
       "detail_points": [
-        "WTI原油單日上揚 5.61% 至 80.64 美元，主因川普考慮恢復對伊朗打擊以及地緣政治衝突升溫。",
-        "紐約期銅單日暴衝 10.92%，反映美國實質關稅法案推動下的原物料搶購與成本推動效應。"
+        "WTI原油單日大漲5.61%，報80.64美元/桶；紐約期銅單日大漲10.92%，報6.03。",
+        "市場擔憂中東局勢與美國關稅政策對原物料供給造成實質衝擊，牽動全球通膨預期與降息路徑。"
       ],
       "sources": [
         {
@@ -31,27 +33,22 @@
     },
     {
       "tag": "政策轉折 / 流動性",
-      "title_zh": "聯準會最新會議紀要偏鷹，官員擔憂通膨黏性並預期持續升息",
-      "summary_zh": "Fed 12月會議紀要顯示官員對通膨滑落存疑，市場交易員甚至預期至明年6月可能有多達三次升息，帶動美債殖利率跳升。",
+      "title_zh": "Fed會議紀要偏鷹且交易員預期升息，美債10Y殖利率顯著彈升",
+      "summary_zh": "聯準會會議紀要顯示官員擔憂通膨難降並傾向持續升息，帶動美債10年期殖利率10日內大幅跳升超過30個基點。",
       "detail_points": [
-        "美債10Y 10日內跳升幅度達 30.5bp，觸及副圖警報紅線。",
-        "會議紀要與通膨預期升溫壓抑全球風險資產表現，美股與費半指數承壓。"
+        "Fed會議紀要偏鷹，官員憂心通膨黏著度，市場交易員甚至預期至明年6月可能出現三次升息。",
+        "美債10年期殖利率10日內彈升30.5個基點，對風險資產估值與跨市場資金流動產生緊縮效應。"
       ],
       "sources": [
         {
-          "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
-          "date": "Wed, 30 Dec 2026 19:00:00 GMT"
+          "title": "China's diesel exports to surge in January, gasoline to dip, sources say - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQdE03QU5oa00wNzZtWFpGTkFrZnVjWXB0dV9Ca2s4TS1UMFB5Z0RSbGNLZHE1Z1pxX0owNC01ZkVNeTlNZ1BPRUNtOXVWSmFDejByVko1TzdpTzFfME55QXFHX0FEbmZDN1JUdFNCc0h2SHVTOE1SZFh5SEhMSEtJMGRDR0RXcWtHZFdCcHFoUmttbUxtRUxOOUcwY2pyWmVvVGZKWjJ5VkpLMkhEZmtYUm1n?oc=5",
+          "date": "Wed, 30 Dec 2026 11:51:24 GMT"
         },
         {
           "title": "Traders expect three Fed rate hikes by June as inflation risks rise - Reuters",
           "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPTFRvOTJDZmJIemJfN0M3OHNkaWNsZmExUklvWUxuRGN2RmNnNmpTVzVjQUVORE54UnNkN0tsZHRoejhkYjdGWnJjT2ZvRFlJZDJ3Z1Y1S1lNS3F1OElTX3Qzc0pmcmttMmF5NHhkand4MHFlR1UxOWwwcXdtbzRqV0ljMVctYlRES2Q2ZEttMnVpdmVWTXBqd2JwalFtN2RuY1JnbXd4cUhZWGpYVFE?oc=5",
           "date": "Thu, 31 Dec 2026 19:20:48 GMT"
-        },
-        {
-          "title": "Fed會議紀要偏鷹 官員憂通膨難降、支持續升息",
-          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=4ef4bd5f-dc33-4365-9b2a-a338a3240f80&c=MB020000",
-          "date": "MoneyDJ 國際財經"
         }
       ],
       "jump_to_chart": 2
@@ -60,18 +57,20 @@
   "history": [
     {
       "date": "2027-01-01",
-      "updated_tw": "2027-01-01 06:49",
+      "updated_tw": "2027-01-01 07:55",
       "status": "YELLOW",
-      "headline": "美債10Y殖利率跳升突破警報，原油與銅價因地緣與關稅因素急漲",
-      "countdown_events": [],
+      "headline": "地緣政治風險推升原油與銅價急漲，聯準會會議紀要偏鷹帶動美債殖利率跳升",
+      "countdown_events": [
+        "[12/31 03:00 TW] USD | FOMC Meeting Minutes"
+      ],
       "items": [
         {
-          "tag": "極端異動 / 通膨溫度計",
-          "title_zh": "原油與銅價強勢飆漲，受川普重啟中東打擊與關稅政策影響",
-          "summary_zh": "WTI原油單日大漲逾5%，紐約期銅漲逾10%，地緣政治風險與新關稅引發市場對輸入性通膨的擔憂，推升長端殖利率壓力。",
+          "tag": "實質通膨 / 供給衝擊",
+          "title_zh": "川普考慮恢復對伊朗打擊，WTI原油與期銅單日強勢飆升",
+          "summary_zh": "受地緣政治與美國新關稅政策影響，WTI原油大漲5.61%至80.64美元，紐約期銅跳升10.92%，增添實質輸入性通膨壓力。",
           "detail_points": [
-            "WTI原油單日上揚 5.61% 至 80.64 美元，主因川普考慮恢復對伊朗打擊以及地緣政治衝突升溫。",
-            "紐約期銅單日暴衝 10.92%，反映美國實質關稅法案推動下的原物料搶購與成本推動效應。"
+            "WTI原油單日大漲5.61%，報80.64美元/桶；紐約期銅單日大漲10.92%，報6.03。",
+            "市場擔憂中東局勢與美國關稅政策對原物料供給造成實質衝擊，牽動全球通膨預期與降息路徑。"
           ],
           "sources": [
             {
@@ -89,27 +88,22 @@
         },
         {
           "tag": "政策轉折 / 流動性",
-          "title_zh": "聯準會最新會議紀要偏鷹，官員擔憂通膨黏性並預期持續升息",
-          "summary_zh": "Fed 12月會議紀要顯示官員對通膨滑落存疑，市場交易員甚至預期至明年6月可能有多達三次升息，帶動美債殖利率跳升。",
+          "title_zh": "Fed會議紀要偏鷹且交易員預期升息，美債10Y殖利率顯著彈升",
+          "summary_zh": "聯準會會議紀要顯示官員擔憂通膨難降並傾向持續升息，帶動美債10年期殖利率10日內大幅跳升超過30個基點。",
           "detail_points": [
-            "美債10Y 10日內跳升幅度達 30.5bp，觸及副圖警報紅線。",
-            "會議紀要與通膨預期升溫壓抑全球風險資產表現，美股與費半指數承壓。"
+            "Fed會議紀要偏鷹，官員憂心通膨黏著度，市場交易員甚至預期至明年6月可能出現三次升息。",
+            "美債10年期殖利率10日內彈升30.5個基點，對風險資產估值與跨市場資金流動產生緊縮效應。"
           ],
           "sources": [
             {
-              "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
-              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
-              "date": "Wed, 30 Dec 2026 19:00:00 GMT"
+              "title": "China's diesel exports to surge in January, gasoline to dip, sources say - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQdE03QU5oa00wNzZtWFpGTkFrZnVjWXB0dV9Ca2s4TS1UMFB5Z0RSbGNLZHE1Z1pxX0owNC01ZkVNeTlNZ1BPRUNtOXVWSmFDejByVko1TzdpTzFfME55QXFHX0FEbmZDN1JUdFNCc0h2SHVTOE1SZFh5SEhMSEtJMGRDR0RXcWtHZFdCcHFoUmttbUxtRUxOOUcwY2pyWmVvVGZKWjJ5VkpLMkhEZmtYUm1n?oc=5",
+              "date": "Wed, 30 Dec 2026 11:51:24 GMT"
             },
             {
               "title": "Traders expect three Fed rate hikes by June as inflation risks rise - Reuters",
               "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPTFRvOTJDZmJIemJfN0M3OHNkaWNsZmExUklvWUxuRGN2RmNnNmpTVzVjQUVORE54UnNkN0tsZHRoejhkYjdGWnJjT2ZvRFlJZDJ3Z1Y1S1lNS3F1OElTX3Qzc0pmcmttMmF5NHhkand4MHFlR1UxOWwwcXdtbzRqV0ljMVctYlRES2Q2ZEttMnVpdmVWTXBqd2JwalFtN2RuY1JnbXd4cUhZWGpYVFE?oc=5",
               "date": "Thu, 31 Dec 2026 19:20:48 GMT"
-            },
-            {
-              "title": "Fed會議紀要偏鷹 官員憂通膨難降、支持續升息",
-              "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=4ef4bd5f-dc33-4365-9b2a-a338a3240f80&c=MB020000",
-              "date": "MoneyDJ 國際財經"
             }
           ],
           "jump_to_chart": 2
