@@ -1,69 +1,56 @@
 {
-  "updated_tw": "2026-12-31 07:55",
-  "today_date": "2026-12-31",
+  "updated_tw": "2027-01-01 06:49",
+  "today_date": "2027-01-01",
   "alert_card": {
     "status": "YELLOW",
-    "headline": "Fed公布偏鷹派會議紀要且美債殖利率維持5%高檔，搭配TGA單日大幅抽水，流動性與利率壓力持續牽動市場",
-    "countdown_events": [
-      "12/31 03:00 TW USD | FOMC Meeting Minutes"
-    ]
+    "headline": "美債10Y殖利率跳升突破警報，原油與銅價因地緣與關稅因素急漲",
+    "countdown_events": []
   },
   "modal_items": [
     {
-      "tag": "政策轉折 / 流動性",
-      "title_zh": "Fed 12月會議紀要顯示強烈鷹派傾向，高度關注通膨風險",
-      "summary_zh": "聯準會最新公布的會議紀要展現偏鷹立場，暗示未來可能進一步升息並對通膨保持高度警惕，推動美元走強、黃金回落，並對全球風險資產評價構成壓力。",
+      "tag": "極端異動 / 通膨溫度計",
+      "title_zh": "原油與銅價強勢飆漲，受川普重啟中東打擊與關稅政策影響",
+      "summary_zh": "WTI原油單日大漲逾5%，紐約期銅漲逾10%，地緣政治風險與新關稅引發市場對輸入性通膨的擔憂，推升長端殖利率壓力。",
       "detail_points": [
-        "Fed 12月會議紀要顯示官員對通膨黏著度感到擔憂，強烈傾向採取更多升息措施。",
-        "受鷹派紀要與殖利率高檔影響，全球股市承壓，美元指數維持強勢。"
+        "WTI原油單日上揚 5.61% 至 80.64 美元，主因川普考慮恢復對伊朗打擊以及地緣政治衝突升溫。",
+        "紐約期銅單日暴衝 10.92%，反映美國實質關稅法案推動下的原物料搶購與成本推動效應。"
       ],
       "sources": [
         {
-          "title": "Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNOEVIUWxKaG53UXROWGlEUllCOU5lZWZiX1JVbGFTZHVxN21rNGRUR0gxd0g3c3hHWEUtcmU3SWFEQi16VUNJNmJQSWFCSllxRFdrTmRRekhsd0xwRWM0THo2RUgwaTJzSVJwa2FyTWc0WC1kSTB5LTJpZEZQS19iR0I0TFE2Q1E1TTNUNTVCMlg0OE5VbV9iSkplY3dlczVqdVdOaGMwbUtYVjdhNHB4NHZGMlk?oc=5",
-          "date": "Wed, 30 Dec 2026 20:50:41 GMT"
+          "title": "Oil surges 7% as Trump weighs resuming Iran strikes - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5",
+          "date": "Thu, 31 Dec 2026 20:03:15 GMT"
         },
         {
-          "title": "Dollar holds gains after Fed meeting minutes - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOQnNxSmpVUXJyMmh2MHZlanRpM2VMSWVySlM2WTVwSnhzSjMyUGRtcUU5UUlaUE1vSThkbkQ1QnZaM0psallsWUowc3l4RnR5bGJyckpEMHBxVXM4Z2xtX3NJdS00ZXVvemZCOVZZVm1iRGVHdldyU0hTWnZFZF9SVjhCcnA3aEZkU0FpWmdrWDNrZm1BSVc0MU5HcDc5czJpUUE?oc=5",
-          "date": "Wed, 30 Dec 2026 20:02:24 GMT"
-        },
-        {
-          "title": "Gold wallows at five-week low on Fed's hawkish tilt, dollar strength - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMkRPS2diRjlvVkpKdlBydDFvbkxaSDEta00xOFJqa2tMVHM0TC1vMFJHX3FsLTJ6RlF5RzZrLVNxNFlERGlRZVY5VWtraWFwSXlzS0RiRjVyenVXU1R0UmhTY1p6WGtTczdrTS1Ga0txQUNsUzNUZXBXUTdSWFhPYnNHM3BOZWRLM216RjJnVUJDbDZfSnZtRER5bllxanhodWllcg?oc=5",
-          "date": "Wed, 30 Dec 2026 20:03:46 GMT"
+          "title": "Oil and copper jump as Trump imposes tariffs, US stocks pull back - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPNWlWNlRCQmtCM2ZVcUh1UXFremZKQUFPVk5DUHBBOTVWVnp6QkR3TEpsdmFmc1JNR3N1UEZWV0hPcnRYQlhKVTYyTUI1ZXNFVEVETXdrZnhXcEpONWJtUVJrSnlnZ3FsaVB1eVR4YVJrUmNPSEhVU3BValJTOVB4ZlQ4bw?oc=5",
+          "date": "Thu, 31 Dec 2026 17:38:19 GMT"
         }
       ],
-      "jump_to_chart": null
+      "jump_to_chart": 7
     },
     {
-      "tag": "流動性",
-      "title_zh": "美財政部 TGA 帳戶單日大幅抽水 336.2億美元",
-      "summary_zh": "美國財政部一般帳戶（TGA）餘額單日變動達到 -33.62B 美元（總餘額高達 913.9B 美元），顯示財政部積極進行資金調度與吸水，對短線金融市場流動性造成顯著變動。",
+      "tag": "政策轉折 / 流動性",
+      "title_zh": "聯準會最新會議紀要偏鷹，官員擔憂通膨黏性並預期持續升息",
+      "summary_zh": "Fed 12月會議紀要顯示官員對通膨滑落存疑，市場交易員甚至預期至明年6月可能有多達三次升息，帶動美債殖利率跳升。",
       "detail_points": [
-        "TGA 餘額單日大幅變動 -33.62B 美元，需持續監控後續資金回填對銀行儲備與隔夜拆款利率的干擾。",
-        "目前美元淨流動性 20 日變化維持在 45.5B 左右，整體流動性水管持續受到財政收支與 QT 縮表夾擊。"
-      ],
-      "sources": [],
-      "jump_to_chart": 5
-    },
-    {
-      "tag": "極端異動 / 政策轉折",
-      "title_zh": "美國 10 年期公債殖利率全年封關站穩 5% 大關，寫下 25 年首見紀錄",
-      "summary_zh": "美債 10 年期殖利率在封關前夕維持在 5.06% 高檔，且 10 日內跳升超過 21bp，反映美債標售需求偏弱以及市場對長期高利率與通膨預期的重新定價。",
-      "detail_points": [
-        "10年期美債殖利率高達 5.06%，為 25 年來首度以超過 5% 的水準封關。",
-        "美債拍賣需求疲弱並伴隨全球公債市場賣壓，對高本益比的科技股及半導體族群評價帶來壓抑。"
+        "美債10Y 10日內跳升幅度達 30.5bp，觸及副圖警報紅線。",
+        "會議紀要與通膨預期升溫壓抑全球風險資產表現，美股與費半指數承壓。"
       ],
       "sources": [
         {
-          "title": "《美債》10年債殖利率料逾5%封關 25年來首見",
-          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=386fa426-ae86-4391-8564-059bf929007d&c=MB020000",
-          "date": "MoneyDJ 國際財經"
+          "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+          "date": "Wed, 30 Dec 2026 19:00:00 GMT"
         },
         {
-          "title": "美債標售需求疲弱 全球公債市場掀賣壓",
-          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=59da5d61-f61a-49b1-b53e-7cd941d31880&c=MB020000",
+          "title": "Traders expect three Fed rate hikes by June as inflation risks rise - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPTFRvOTJDZmJIemJfN0M3OHNkaWNsZmExUklvWUxuRGN2RmNnNmpTVzVjQUVORE54UnNkN0tsZHRoejhkYjdGWnJjT2ZvRFlJZDJ3Z1Y1S1lNS3F1OElTX3Qzc0pmcmttMmF5NHhkand4MHFlR1UxOWwwcXdtbzRqV0ljMVctYlRES2Q2ZEttMnVpdmVWTXBqd2JwalFtN2RuY1JnbXd4cUhZWGpYVFE?oc=5",
+          "date": "Thu, 31 Dec 2026 19:20:48 GMT"
+        },
+        {
+          "title": "Fed會議紀要偏鷹 官員憂通膨難降、支持續升息",
+          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=4ef4bd5f-dc33-4365-9b2a-a338a3240f80&c=MB020000",
           "date": "MoneyDJ 國際財經"
         }
       ],
@@ -71,6 +58,64 @@
     }
   ],
   "history": [
+    {
+      "date": "2027-01-01",
+      "updated_tw": "2027-01-01 06:49",
+      "status": "YELLOW",
+      "headline": "美債10Y殖利率跳升突破警報，原油與銅價因地緣與關稅因素急漲",
+      "countdown_events": [],
+      "items": [
+        {
+          "tag": "極端異動 / 通膨溫度計",
+          "title_zh": "原油與銅價強勢飆漲，受川普重啟中東打擊與關稅政策影響",
+          "summary_zh": "WTI原油單日大漲逾5%，紐約期銅漲逾10%，地緣政治風險與新關稅引發市場對輸入性通膨的擔憂，推升長端殖利率壓力。",
+          "detail_points": [
+            "WTI原油單日上揚 5.61% 至 80.64 美元，主因川普考慮恢復對伊朗打擊以及地緣政治衝突升溫。",
+            "紐約期銅單日暴衝 10.92%，反映美國實質關稅法案推動下的原物料搶購與成本推動效應。"
+          ],
+          "sources": [
+            {
+              "title": "Oil surges 7% as Trump weighs resuming Iran strikes - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5",
+              "date": "Thu, 31 Dec 2026 20:03:15 GMT"
+            },
+            {
+              "title": "Oil and copper jump as Trump imposes tariffs, US stocks pull back - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPNWlWNlRCQmtCM2ZVcUh1UXFremZKQUFPVk5DUHBBOTVWVnp6QkR3TEpsdmFmc1JNR3N1UEZWV0hPcnRYQlhKVTYyTUI1ZXNFVEVETXdrZnhXcEpONWJtUVJrSnlnZ3FsaVB1eVR4YVJrUmNPSEhVU3BValJTOVB4ZlQ4bw?oc=5",
+              "date": "Thu, 31 Dec 2026 17:38:19 GMT"
+            }
+          ],
+          "jump_to_chart": 7
+        },
+        {
+          "tag": "政策轉折 / 流動性",
+          "title_zh": "聯準會最新會議紀要偏鷹，官員擔憂通膨黏性並預期持續升息",
+          "summary_zh": "Fed 12月會議紀要顯示官員對通膨滑落存疑，市場交易員甚至預期至明年6月可能有多達三次升息，帶動美債殖利率跳升。",
+          "detail_points": [
+            "美債10Y 10日內跳升幅度達 30.5bp，觸及副圖警報紅線。",
+            "會議紀要與通膨預期升溫壓抑全球風險資產表現，美股與費半指數承壓。"
+          ],
+          "sources": [
+            {
+              "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+              "date": "Wed, 30 Dec 2026 19:00:00 GMT"
+            },
+            {
+              "title": "Traders expect three Fed rate hikes by June as inflation risks rise - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPTFRvOTJDZmJIemJfN0M3OHNkaWNsZmExUklvWUxuRGN2RmNnNmpTVzVjQUVORE54UnNkN0tsZHRoejhkYjdGWnJjT2ZvRFlJZDJ3Z1Y1S1lNS3F1OElTX3Qzc0pmcmttMmF5NHhkand4MHFlR1UxOWwwcXdtbzRqV0ljMVctYlRES2Q2ZEttMnVpdmVWTXBqd2JwalFtN2RuY1JnbXd4cUhZWGpYVFE?oc=5",
+              "date": "Thu, 31 Dec 2026 19:20:48 GMT"
+            },
+            {
+              "title": "Fed會議紀要偏鷹 官員憂通膨難降、支持續升息",
+              "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=4ef4bd5f-dc33-4365-9b2a-a338a3240f80&c=MB020000",
+              "date": "MoneyDJ 國際財經"
+            }
+          ],
+          "jump_to_chart": 2
+        }
+      ]
+    },
     {
       "date": "2026-12-31",
       "updated_tw": "2026-12-31 07:55",
